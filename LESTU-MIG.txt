@@ -1,0 +1,20 @@
+ISLANDCOMICS.ORG
+
+Ein síða: Atlantshafið sem langur sjór, frá Grænlandi niður til Falklandseyja. Eyjarnar eru teiknaðar
+stórar (ekki í réttum hlutföllum), siglingaleiðin blekast inn þegar skrollað er og breiddargráðan
+fylgir vinstra megin. Eyja með samstarfsaðila er fyllt bleki; hinar eru útlínur sem bíða.
+
+SKRÁR
+  index.html, styles.css, app.js   síðan (engin smíð; GitHub Pages birtir main beint)
+  data/islands.json                efnið: nafn, heiti heimamanna, staða (home / connected / open),
+                                   texti, staðsetning í sjónum (y = röð niður, x = % á breidd,
+                                   xm = hlið í síma) og stærð. Breyttu hér þegar eyja fær samstarfsaðila.
+  data/shapes.json                 útlínur eyjanna, smíðaðar með tools/shapes.py (ekki handbreyta)
+  assets/fonts/lif-latina.ttf      Líf-letrið 0.76.4, vefútgáfa úr aron.dad/kynningarefni/letur
+                                   (smidi/vefletur.py), OFL
+
+ÚTLÍNURNAR
+  Natural Earth 10m (almenningseign) og OpenStreetMap-strandlínur fyrir Achill, Aran, Bermúda og
+  Færeyjar (© OpenStreetMap contributors, ODbL; tilvísun í fæti síðunnar). Engin mynd á síðunni er
+  teiknuð af gervigreind; útlínurnar eru kortagögn. Sjá skjalastrenginn efst í tools/shapes.py.
+  Eldri eyjaklessurnar (kóðateikningar) eru í git-merkinu island-fyrir-hreinsun-2026-12-18.

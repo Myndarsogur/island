@@ -2,89 +2,112 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Island Comics</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Island Comics · Comics from the islands of the Atlantic</title>
+    <meta name="description" content="Island Comics is looking for one comics partner on every island of the Atlantic, to make an anthology with a story from each island." />
+    <meta property="og:title" content="Island Comics" />
+    <meta property="og:description" content="Comics from the islands of the Atlantic, drawn by the people who live on them." />
+    <meta property="og:url" content="https://islandcomics.org/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/" />
+    <link rel="preload" href="assets/fonts/lif-latina.ttf?v=4" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
-    <a class="skip-link" href="#island-field">Skip to island field</a>
+    <a class="skip-link" href="#ocean">Skip to the islands</a>
 
-    <header class="hero section" id="top">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero__content">
-          <p class="hero__eyebrow">Atlantic Comics Anthology</p>
-          <h1>Island Comics</h1>
-          <p class="hero__subtitle">
-            Island Comics is a collaborative comics anthology, connecting island cultures across the Atlantic through visual storytelling.
-          </p>
-          <a class="cta" href="#island-field">Explore the islands</a>
+    <header class="hero">
+      <div class="wrap hero__inner">
+        <p class="eyebrow">An Atlantic comics collaboration</p>
+        <h1>Island Comics</h1>
+        <p class="lead">Comics from the islands of the Atlantic, drawn by the people who live on them.</p>
+        <p class="goal">
+          We are looking for one comics partner on every island: an artist, a writer, a publisher, a festival,
+          a library or a school. Together we will make an anthology with a story from each island.
+          When an island joins, we ink it in.
+        </p>
+        <div class="actions">
+          <a class="button button--ink" data-mail href="mailto:myndarsogur@gmail.com">Bring your island</a>
+          <a class="button" href="#ocean">Sail down the Atlantic</a>
         </div>
       </div>
     </header>
 
     <main>
-      <div class="layout container">
-        <section class="field section" id="island-field" aria-labelledby="field-title">
-          <div class="field__header">
-            <h2 id="field-title">An ocean of stories</h2>
+      <section class="ocean" id="ocean" aria-labelledby="ocean-title">
+        <div class="ocean__head wrap">
+          <h2 id="ocean-title">The islands</h2>
+          <p class="tally" data-tally></p>
+          <ul class="legend">
+            <li><span class="key key--home" aria-hidden="true"></span> Partner on board</li>
+            <li><span class="key key--connected" aria-hidden="true"></span> Connected</li>
+            <li><span class="key key--open" aria-hidden="true"></span> Looking for a partner</li>
+          </ul>
+        </div>
+
+        <div class="sea" data-sea>
+          <p class="latitude" data-latitude aria-hidden="true"></p>
+          <svg class="sea__routes" data-routes aria-hidden="true"></svg>
+          <ol class="stops" data-stops></ol>
+        </div>
+
+        <p class="ocean__end wrap">Is your island missing? <a data-mail href="mailto:myndarsogur@gmail.com">Write to us</a> and we will add it to the map.</p>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">How it works</h2>
+          <ol class="strip">
+            <li class="panel">
+              <span class="panel__no">1</span>
+              <h3>Say hello</h3>
+              <p>Tell us who you are, which island you are on and what you do with comics. One email is enough.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">2</span>
+              <h3>Swap a few comics</h3>
+              <p>We send a handful of comics from Iceland and you pick a few from your island, so we all see what the others are making.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">3</span>
+              <h3>Draw your island</h3>
+              <p>Artists on each island make a short comic about a place they know: a story, a legend or an ordinary day.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">4</span>
+              <h3>One book, many islands</h3>
+              <p>The stories come together in the Island Comics anthology, with one from every island.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="wrap about__inner">
+          <h2 id="about-title">Who we are</h2>
+          <div>
             <p>
-              
-Each island represents a distinct narrative voice, tradition, and visual language that will appear in our shared publication.
+              Island Comics is run by <a href="https://myndarsogur.is/">Myndarsögur</a>, an independent comics
+              association and publisher in Reykjavík, Iceland. Our sister project,
+              <a href="https://arcticcomics.org/">The Arctic Comics Journal</a>, gathers comics from the North.
             </p>
+            <p>Write to us at <a data-mail href="mailto:myndarsogur@gmail.com">myndarsogur@gmail.com</a>.</p>
           </div>
-
-          <div class="field__stage" data-field>
-            <svg class="field__lines" aria-hidden="true"></svg>
-            <div class="field__nodes" data-nodes></div>
-            <div class="field__aura" aria-hidden="true"></div>
-          </div>
-        </section>
-
-        <aside class="panel" id="island-panel" data-panel aria-live="polite" aria-label="Island details" aria-hidden="true">
-          <button class="panel__close" type="button" data-panel-close aria-label="Close panel">
-            Close
-          </button>
-          <div class="panel__content" data-panel-content>
-            <div class="panel__stripe" data-panel-stripe></div>
-            <h3 data-panel-title>Explore the stories</h3>
-            <p data-panel-description>
-              Select an island to reveal the contributors and partners in the project.
-            </p>
-            <div class="panel__section">
-              <h4>Collaborators</h4>
-              <ul class="panel__partners" data-panel-partners></ul>
-            </div>
-            <div class="panel__section">
-              <h4>Themes</h4>
-              <ul class="panel__signals" data-panel-signals>
-                <li>Oral histories adapted into short comics</li>
-                <li>Landscape-driven page structures</li>
-              </ul>
-            </div>
-            <a
-            class="panel__cta"
-            href="mailto:myndarsogur@gmail.com?subject=Island%20Comics%20%E2%80%94%20Collaboration&body=Hi%20Myndars%C3%B6gur%2C%0D%0A%0D%0AI%27d%20like%20to%20collaborate%20on%20Island%20Comics.%0D%0A%0D%0AName%3A%20%0D%0AIsland%20%2F%20Region%3A%20%0D%0AWebsite%20%2F%20Portfolio%3A%20%0D%0AIdea%20%2F%20Contribution%3A%20%0D%0A%0D%0AThanks%2C%0D%0A"
-          >
-            Contact / Collaborate
-          </a>
-                    </div>
-        </aside>
-      </div>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer section">
-      <div class="container footer__inner">
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
         <p>
-          Island Comics is a collaboration
-          between island-based artists, writers, and publishers across the Atlantic.
+          Island outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Not to scale.
         </p>
-        <a class="footer__cta" href="mailto:myndarsogur@gmail.com?subject=Island%20Comics%20%E2%80%94%20Collaboration">
-          Start a collaboration
-        </a>
-              </div>
+      </div>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=4" defer></script>
   </body>
 </html>
