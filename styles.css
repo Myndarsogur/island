@@ -1,7 +1,7 @@
 /* Island Comics: the Atlantic as one long sea. Islands with a partner are inked in; the rest wait in outline. */
 @font-face {
   font-family: Lif;
-  src: url("assets/fonts/lif-latina.ttf?v=4") format("truetype");
+  src: url("/assets/fonts/lif-latina.ttf?v=5") format("truetype");
   font-display: swap;
 }
 
@@ -41,9 +41,22 @@ a:hover { text-decoration-style: wavy; text-decoration-color: var(--signal); }
 }
 .skip-link:focus { top: 12px; }
 
+/* Languages: the islanders' own names for their languages, top right */
+.langs { padding-top: 14px; }
+.langs ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; font-size: 14px;
+}
+.langs a { text-decoration: none; color: var(--sea-ink); }
+.langs a:hover { text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--signal); }
+.langs a[aria-current="page"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* A translation still waiting for a native speaker (drafts only, never published) */
+.draft { margin: 0; padding: 10px clamp(20px, 4vw, 56px); background: var(--ink); color: var(--sheet); font-size: 15px; text-align: center; }
+
 /* Hero */
-.hero { padding: clamp(56px, 9vw, 112px) 0 clamp(44px, 6vw, 72px); }
-.hero__inner { max-width: 900px; text-align: center; }
+.hero { padding: 0 0 clamp(44px, 6vw, 72px); }
+.hero__inner { max-width: 900px; padding-top: clamp(40px, 7vw, 92px); text-align: center; }
 .eyebrow { margin: 0 0 6px; font-size: 18px; color: var(--sea-ink); }
 .hero h1 {
   margin: 0; font-size: clamp(58px, 10vw, 128px); line-height: 1;
@@ -64,6 +77,8 @@ a:hover { text-decoration-style: wavy; text-decoration-color: var(--signal); }
 .button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; }
 .button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .button--ink { background: var(--ink); color: var(--sheet); box-shadow: 3px 3px 0 var(--sea-ink); }
+.button--small { min-height: 40px; padding: 7px 16px; font-size: 15px; cursor: pointer; }
+.button:disabled { opacity: 0.6; cursor: progress; transform: none; }
 
 h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 
@@ -142,7 +157,12 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 .stop__status { margin: 6px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--sea-ink); }
 .stop[data-status="open"] .stop__status { color: var(--signal); }
 .stop__note { margin: 8px 0 0; font-size: 15px; }
-.stop__mail { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; }
+.stop__mail {
+  display: inline-block; margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: inherit; font: 600 15px/1.4 ui-rounded, system-ui, sans-serif; text-align: inherit;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.stop__mail:hover { text-decoration-style: wavy; text-decoration-color: var(--signal); }
 
 .ocean__end { padding-bottom: clamp(36px, 5vw, 64px); margin: 0 auto; text-align: center; font-size: 17px; }
 
@@ -167,6 +187,53 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 .footer { border-top: 2px solid var(--ink); padding: 26px 0 40px; color: var(--sea-ink); font-size: 13px; }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .footer p { margin: 0; }
+
+/* The window: bring your island */
+.send {
+  width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0;
+  border: 2px solid var(--ink); border-radius: 3px; background: var(--sheet); color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink); overflow: auto;
+}
+.send::backdrop { background: rgba(29, 56, 66, 0.5); }
+.send__sheet { position: relative; padding: clamp(22px, 4vw, 36px); }
+.send__close {
+  position: absolute; top: 14px; right: 16px; padding: 4px 2px; border: 0; background: none; cursor: pointer;
+  color: var(--sea-ink); font: 600 15px ui-rounded, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px;
+}
+.send h2 { margin: 0 0 18px; padding-right: 70px; font-size: clamp(30px, 5vw, 40px); transform: rotate(-0.8deg); }
+.send h2:focus { outline: none; }
+.field { margin: 0 0 16px; display: grid; gap: 6px; }
+.field label, .field legend { font-weight: 700; font-size: 15px; }
+.field input, .field textarea {
+  width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 3px;
+  background: #fff; color: var(--ink); font: 17px/1.4 ui-rounded, system-ui, sans-serif;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px dashed var(--sea-ink); outline-offset: 2px; }
+.work { border: 2px dashed var(--sea-ink); border-radius: 3px; padding: 14px 16px 16px; }
+.work legend { padding: 0 6px; }
+.work .button { justify-self: start; box-shadow: 2px 2px 0 var(--ink); }
+.work__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.work__input:focus-visible + label { outline: 3px dashed var(--sea-ink); outline-offset: 4px; }
+.work__note { color: var(--sea-ink); font-size: 14px; }
+.work label[for="f-link"] { margin-top: 8px; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.files:empty { display: none; }
+.files li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline;
+  padding: 6px 10px; background: var(--paper); border-radius: 3px; font-size: 15px;
+}
+.files__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files__size { color: var(--sea-ink); font-size: 13px; }
+.files__remove {
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--signal);
+  font: 600 14px ui-rounded, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px;
+}
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.send__error { margin: 0 0 14px; padding: 10px 12px; border-left: 4px solid var(--signal); background: #fbe9e3; font-size: 15px; }
+.send__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.send__progress { flex: 1; min-width: 140px; height: 10px; accent-color: var(--ink); }
+.send__done p { margin: 0 0 18px; font-size: 18px; }
 
 @media (max-width: 1000px) {
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

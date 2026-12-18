@@ -1,0 +1,13 @@
+// Island Comics · móttakan á Cloudflare (Myndarsögu-reikningurinn). Innsendingar af islandcomics.org.
+// Birting: npx wrangler@4 deploy        Gagnagrunnur: npx wrangler@4 d1 migrations apply islandcomics --remote
+// Leyndarmál: STJORN_LYKILL (sami lykill og Keychain is.stjornbord / islandcomics á Studio), sett með wrangler secret put.
+// Staðbundið: npx wrangler@4 dev --var LEYFA_STADBUNDID:1
+{
+  "name": "islandcomics",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "islandcomics", "database_id": "3ac30ecc-21bc-4dd8-af36-ae3a748fd485", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "SKRAR", "bucket_name": "islandcomics" }],
+  "vars": { "LEYFA_STADBUNDID": "0" },
+  "observability": { "enabled": true }
+}

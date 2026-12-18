@@ -1,0 +1,108 @@
+{
+ "lang": "is",
+ "name": "Íslenska",
+ "birt": true,
+ "path": "/is/",
+ "t": {
+  "title": "Island Comics · Myndasögur frá eyjum Atlantshafsins",
+  "description": "Island Comics leitar að einum samstarfsaðila í myndasögum á hverri eyju í Atlantshafi, til að gera safnrit með sögu frá hverri eyju.",
+  "skip": "Beint að eyjunum",
+  "eyebrow": "Myndasögusamstarf um Atlantshafið",
+  "lead": "Myndasögur frá eyjum Atlantshafsins, teiknaðar af fólkinu sem býr þar.",
+  "goal": "Við leitum að einum samstarfsaðila í myndasögum á hverri eyju: listamanni, höfundi, útgefanda, hátíð, bókasafni eða skóla. Saman gerum við safnrit með sögu frá hverri eyju. Þegar eyja bætist í hópinn fyllum við hana bleki.",
+  "bring": "Komdu með eyjuna þína",
+  "sail": "Siglum niður Atlantshafið",
+  "islands_title": "Eyjarnar",
+  "home": "Samstarfsaðili kominn",
+  "connected": "Tengd",
+  "open": "Leitum að samstarfsaðila",
+  "tally": "{n} eyjar. Samstarfsaðili kominn: {home}. Tengdar: {connected}. Leitum að samstarfsaðila: {open}.",
+  "missing": "Vantar eyjuna þína? {link:Skrifaðu okkur} og við bætum henni á kortið.",
+  "how_title": "Svona virkar þetta",
+  "s1_t": "Heilsaðu",
+  "s1_p": "Segðu okkur hver þú ert, á hvaða eyju þú býrð og hvað þú gerir með myndasögur. Ein skilaboð duga.",
+  "s2_t": "Skiptumst á myndasögum",
+  "s2_p": "Við sendum nokkrar myndasögur frá Íslandi og þú velur nokkrar frá þinni eyju, svo við sjáum öll hvað hin eru að gera.",
+  "s3_t": "Teiknaðu eyjuna þína",
+  "s3_p": "Listafólk á hverri eyju gerir stutta myndasögu um stað sem það þekkir: sögu, þjóðsögu eða venjulegan dag.",
+  "s4_t": "Ein bók, margar eyjar",
+  "s4_p": "Sögurnar koma saman í safnriti Island Comics, ein frá hverri eyju.",
+  "about_title": "Hver við erum",
+  "about_p1": "Island Comics er rekið af {myndarsogur}, sjálfstæðu myndasögufélagi og útgáfu í Reykjavík. Systurverkefnið okkar, {arctic}, safnar myndasögum frá norðurslóðum.",
+  "about_p2": "Skrifaðu okkur á {email}.",
+  "footer_right": "Útlínur eyjanna úr {ne} og {osm}. Ekki í réttum hlutföllum.",
+  "lang_label": "Tungumál",
+  "write_home": "Skrifaðu okkur",
+  "write_island": "Skrifaðu okkur um {name}",
+  "equator": "Miðbaugur",
+  "load_error": "Ekki tókst að sækja eyjarnar. Reyndu aftur síðar.",
+  "form_title": "Komdu með eyjuna þína",
+  "f_name": "Nafnið þitt",
+  "f_email": "Netfang",
+  "f_island": "Eyjan þín",
+  "f_what": "Hvað langar þig að gera?",
+  "f_work": "Verkin þín",
+  "f_files": "Bæta við skrám",
+  "f_files_note": "Myndir eða PDF, allt að 90 MB hver.",
+  "f_link": "Hlekkur á verkin þín",
+  "f_remove": "Fjarlægja",
+  "f_send": "Senda",
+  "f_close": "Loka",
+  "thanks_t": "Takk fyrir!",
+  "thanks_p": "Skilaboðin eru komin til okkar. Við svörum á {address}.",
+  "err_send": "Eitthvað fór úrskeiðis. Reyndu aftur eða skrifaðu á {email}.",
+  "err_big": "Þetta er of mikið. Hver skrá má vera allt að 90 MB og allar saman 300 MB.",
+  "err_type": "Sendu myndir (JPG, PNG, WebP, GIF, TIFF, HEIC) eða PDF-skrár.",
+  "err_count": "Þú getur sent allt að 8 skrár.",
+  "err_often": "Mörg skilaboð hafa komið héðan síðustu klukkustundina. Reyndu aftur aðeins síðar.",
+  "err_link": "Athugaðu hlekkinn.",
+  "err_partial": "Skilaboðin komust til okkar en ekki allar skrárnar. Þú getur sent hlekk í staðinn."
+ },
+ "islands": {
+  "greenland": {
+   "name": "Grænland",
+   "note": "Arctic Comics-verkefnið okkar er þegar með samstarfsaðila í Nuuk og Narsaq. Við viljum líka gjarnan fá grænlenskt listafólk í safnritið."
+  },
+  "iceland": {
+   "name": "Ísland",
+   "note": "Island Comics byrjar hér, hjá Myndarsögum, sjálfstæðu myndasögufélagi og útgáfu í Reykjavík."
+  },
+  "faroe": {
+   "name": "Færeyjar"
+  },
+  "shetland": {
+   "name": "Hjaltland"
+  },
+  "orkney": {
+   "name": "Orkneyjar"
+  },
+  "achill": {
+   "name": "Achill"
+  },
+  "aran": {
+   "name": "Aran-eyjar"
+  },
+  "azores": {
+   "name": "Asoreyjar"
+  },
+  "bermuda": {
+   "name": "Bermúdaeyjar"
+  },
+  "madeira": {
+   "name": "Madeira",
+   "about": "Madeiru"
+  },
+  "canary": {
+   "name": "Kanaríeyjar"
+  },
+  "cabo-verde": {
+   "name": "Grænhöfðaeyjar"
+  },
+  "sao-tome": {
+   "name": "Saó Tóme og Prinsípe"
+  },
+  "falklands": {
+   "name": "Islas Malvinas"
+  }
+ }
+}

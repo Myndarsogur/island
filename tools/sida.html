@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/sida.html og i18n/{{@lang}}.json. Breyttu þar, ekki hér. -->
+<html lang="{{@lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:title" content="Island Comics" />
+    <meta property="og:description" content="{{lead}}" />
+    <meta property="og:url" content="{{@canonical}}" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="{{@canonical}}" />
+{{@alternates}}
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=5" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=5" />
+  </head>
+  <body>
+    <a class="skip-link" href="#ocean">{{skip}}</a>
+{{@draft}}
+    <header class="hero">
+{{@switcher}}
+      <div class="wrap hero__inner">
+        <p class="eyebrow">{{eyebrow}}</p>
+        <h1>Island Comics</h1>
+        <p class="lead">{{lead}}</p>
+        <p class="goal">{{goal}}</p>
+        <div class="actions">
+          <a class="button button--ink" data-send-open href="mailto:myndarsogur@gmail.com">{{bring}}</a>
+          <a class="button" href="#ocean">{{sail}}</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="ocean" id="ocean" aria-labelledby="ocean-title">
+        <div class="ocean__head wrap">
+          <h2 id="ocean-title">{{islands_title}}</h2>
+          <p class="tally" data-tally></p>
+          <ul class="legend">
+            <li><span class="key key--home" aria-hidden="true"></span> {{home}}</li>
+            <li><span class="key key--connected" aria-hidden="true"></span> {{connected}}</li>
+            <li><span class="key key--open" aria-hidden="true"></span> {{open}}</li>
+          </ul>
+        </div>
+
+        <div class="sea" data-sea>
+          <p class="latitude" data-latitude aria-hidden="true"></p>
+          <svg class="sea__routes" data-routes aria-hidden="true"></svg>
+          <ol class="stops" data-stops></ol>
+        </div>
+
+        <p class="ocean__end wrap">{{missing}}</p>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">{{how_title}}</h2>
+          <ol class="strip">
+            <li class="panel">
+              <span class="panel__no">1</span>
+              <h3>{{s1_t}}</h3>
+              <p>{{s1_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">2</span>
+              <h3>{{s2_t}}</h3>
+              <p>{{s2_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">3</span>
+              <h3>{{s3_t}}</h3>
+              <p>{{s3_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">4</span>
+              <h3>{{s4_t}}</h3>
+              <p>{{s4_p}}</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="wrap about__inner">
+          <h2 id="about-title">{{about_title}}</h2>
+          <div>
+            <p>{{about_p1}}</p>
+            <p>{{about_p2}}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>{{footer_right}}</p>
+      </div>
+    </footer>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>{{f_close}}</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">{{form_title}}</h2>
+          <p class="field">
+            <label for="f-name">{{f_name}}</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">{{f_email}}</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">{{f_island}}</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">{{f_what}}</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>{{f_work}}</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">{{f_files}}</label>
+            <span class="work__note">{{f_files_note}}</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">{{f_link}}</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>{{f_send}}</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">{{thanks_t}}</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>{{f_close}}</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{{@strings}}</script>
+    <script src="/app.js?v=5" defer></script>
+  </body>
+</html>

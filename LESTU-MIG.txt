@@ -4,11 +4,31 @@ Ein síða: Atlantshafið sem langur sjór, frá Grænlandi niður til Islas Mal
 stórar (ekki í réttum hlutföllum), siglingaleiðin blekast inn þegar skrollað er og breiddargráðan
 fylgir vinstra megin. Eyja með samstarfsaðila er fyllt bleki; hinar eru útlínur sem bíða.
 
+TUNGUMÁL
+  Síðan er á ensku (/), íslensku (/is/), dönsku (/da/), portúgölsku (/pt/) og spænsku (/es/).
+  Færeyska, írska og grænlenska eru tilbúnar en óbirtar ("birt": false) þar til einhver með
+  málið að móðurmáli hefur lesið þær yfir. Þá er "birt" sett á true og smíðað aftur.
+
+  i18n/<mál>.json                  allur texti síðunnar og heiti eyjanna á hverju máli
+  tools/sida.html                  sniðmátið
+  tools/build.py                   smíðar index.html og <mál>/index.html:  python3 tools/build.py
+                                   --drog smíðar líka óbirtu málin í _drog/ (git hunsar möppuna)
+  Breyttu aldrei index.html eða <mál>/index.html beint; breyttu i18n/ eða sniðmátinu og smíðaðu.
+
+INNSENDINGAR
+  „Bring your island“ og hnappar eyjanna opna okkar eigin glugga: nafn, netfang, eyja, hvað fólk
+  langar að gera, og verk sem skrár (myndir eða PDF, 90 MB hver, 8 mest) og/eða hlekkur.
+  thjonn/                          Workerinn „islandcomics“ á Cloudflare: D1 (texti) og R2 (verk).
+                                   Prófanir: cd thjonn && npm test. Birting: npx wrangler@4 deploy
+  Stjórnborð                       flipinn Island Comics (lib/islandcomics.mjs) les þaðan með
+                                   lyklinum í Keychain á Studio (is.stjornbord / islandcomics).
+
 SKRÁR
-  index.html, styles.css, app.js   síðan (engin smíð; GitHub Pages birtir main beint)
-  data/islands.json                efnið: nafn, heiti heimamanna, staða (home / connected / open),
-                                   texti, staðsetning í sjónum (y = röð niður, x = % á breidd,
+  index.html, styles.css, app.js   síðan (GitHub Pages birtir main beint; index.html er smíðað)
+  data/islands.json                heiti heimamanna, staða (home / connected / open),
+                                   staðsetning í sjónum (y = röð niður, x = % á breidd,
                                    xm = hlið í síma) og stærð. Breyttu hér þegar eyja fær samstarfsaðila.
+                                   Nöfn og texti eyjanna eru í i18n/.
   data/shapes.json                 útlínur eyjanna, smíðaðar með tools/shapes.py (ekki handbreyta)
   assets/fonts/lif-latina.ttf      Líf-letrið 0.76.4, vefútgáfa úr aron.dad/kynningarefni/letur
                                    (smidi/vefletur.py), OFL

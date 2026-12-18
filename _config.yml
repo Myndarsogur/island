@@ -1,0 +1,6 @@
+# GitHub Pages: það sem fer ekki á vefinn. Móttakan (thjonn/) keyrir á Cloudflare; tools/ og i18n/ eru smíðaefni.
+exclude:
+  - thjonn
+  - tools
+  - i18n
+  - LESTU-MIG.txt

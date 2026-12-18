@@ -1,0 +1,108 @@
+{
+ "lang": "fo",
+ "name": "Føroyskt",
+ "birt": false,
+ "path": "/fo/",
+ "t": {
+  "title": "Island Comics · Teknirøðir úr oyggjunum í Atlantshavinum",
+  "description": "Island Comics leitar eftir einum samstarvsfelaga innan teknirøðir á hvørjari oyggj í Atlantshavinum, fyri at gera eitt savnrit við einari søgu úr hvørjari oyggj.",
+  "skip": "Beint til oyggjarnar",
+  "eyebrow": "Eitt samstarv um teknirøðir í Atlantshavinum",
+  "lead": "Teknirøðir úr oyggjunum í Atlantshavinum, teknaðar av fólkinum, sum býr har.",
+  "goal": "Vit leita eftir einum samstarvsfelaga innan teknirøðir á hvørjari oyggj: einum listafólki, einum rithøvundi, einum forlagi, einari hátíð, einum bókasavni ella einum skúla. Saman gera vit eitt savnrit við einari søgu úr hvørjari oyggj. Tá ið ein oyggj kemur við, fylla vit hana við bleki.",
+  "bring": "Kom við tíni oyggj",
+  "sail": "Sigl suður gjøgnum Atlantshavið",
+  "islands_title": "Oyggjarnar",
+  "home": "Samstarvsfelagi umborð",
+  "connected": "Tengd",
+  "open": "Leita eftir samstarvsfelaga",
+  "tally": "{n} oyggjar. Samstarvsfelagi umborð: {home}. Tengdar: {connected}. Leita eftir samstarvsfelaga: {open}.",
+  "missing": "Vantar tína oyggj? {link:Skriva til okkara}, so seta vit hana á kortið.",
+  "how_title": "Soleiðis virkar tað",
+  "s1_t": "Sig hey",
+  "s1_p": "Sig okkum, hvør tú ert, hvørjari oyggj tú býrt á, og hvat tú gert við teknirøðir. Eitt boð er nóg mikið.",
+  "s2_t": "Být nakrar teknirøðir",
+  "s2_p": "Vit senda nakrar teknirøðir úr Íslandi, og tú velur nakrar úr tíni oyggj, so vit øll síggja, hvat hini gera.",
+  "s3_t": "Tekna tína oyggj",
+  "s3_p": "Listafólk á hvørjari oyggj gera eina stutta teknirøð um ein stað, tey kenna: eina søgu, eina sagnu ella ein vanligan dag.",
+  "s4_t": "Ein bók, nógvar oyggjar",
+  "s4_p": "Søgurnar koma saman í savnritinum Island Comics, ein úr hvørjari oyggj.",
+  "about_title": "Hvørji vit eru",
+  "about_p1": "Island Comics verður rikið av {myndarsogur}, einum sjálvstøðugum teknirøðafelag og forlag í Reykjavík í Íslandi. Systurverkætlan okkara, {arctic}, savnar teknirøðir úr norðri.",
+  "about_p2": "Skriva til okkara á {email}.",
+  "footer_right": "Útlinjur av oyggjunum úr {ne} og {osm}. Ikki í røttum lutfalli.",
+  "lang_label": "Mál",
+  "write_home": "Skriva til okkara",
+  "write_island": "Skriva til okkara um {name}",
+  "equator": "Miðjarðarlinjan",
+  "load_error": "Tað eydnaðist ikki at heinta oyggjarnar. Royn aftur seinni.",
+  "draft_note": "Henda umseting er enn ikki lisin av einum, ið hevur føroyskt sum móðurmál. Hjálp okkum at gera hana betri: {email}",
+  "form_title": "Kom við tíni oyggj",
+  "f_name": "Títt navn",
+  "f_email": "Teldupostur",
+  "f_island": "Tín oyggj",
+  "f_what": "Hvat hevur tú hug at gera?",
+  "f_work": "Tíni verk",
+  "f_files": "Legg fílur afturat",
+  "f_files_note": "Myndir ella PDF, upp til 90 MB hvør.",
+  "f_link": "Leinki til tíni verk",
+  "f_remove": "Tak burtur",
+  "f_send": "Send",
+  "f_close": "Lat aftur",
+  "thanks_t": "Takk fyri!",
+  "thanks_p": "Boðini eru komin til okkara. Vit svara til {address}.",
+  "err_send": "Okkurt gekk galið. Royn aftur ella skriva til {email}.",
+  "err_big": "Hetta er ov nógv. Hvør fíla kann vera upp til 90 MB og allar saman 300 MB.",
+  "err_type": "Send myndir (JPG, PNG, WebP, GIF, TIFF, HEIC) ella PDF-fílur.",
+  "err_count": "Tú kanst senda upp til 8 fílur.",
+  "err_often": "Nógv boð eru komin herfrá seinasta tíman. Royn aftur eitt sindur seinni.",
+  "err_link": "Kanna leinkið.",
+  "err_partial": "Boðini komu til okkara, men ikki allar fílurnar. Tú kanst senda eitt leinki ístaðin."
+ },
+ "islands": {
+  "greenland": {
+   "name": "Grønland",
+   "note": "Arctic Comics-verkætlan okkara hevur longu samstarvsfelagar í Nuuk og Narsaq. Vit vilja eisini fegin hava grønlendsk listafólk í savnritinum."
+  },
+  "iceland": {
+   "name": "Ísland",
+   "note": "Island Comics byrjar her, hjá Myndarsögur, einum sjálvstøðugum teknirøðafelag og forlag í Reykjavík."
+  },
+  "faroe": {
+   "name": "Føroyar"
+  },
+  "shetland": {
+   "name": "Hetland"
+  },
+  "orkney": {
+   "name": "Orknoyggjar"
+  },
+  "achill": {
+   "name": "Achill"
+  },
+  "aran": {
+   "name": "Aran-oyggjarnar"
+  },
+  "azores": {
+   "name": "Azorurnar"
+  },
+  "bermuda": {
+   "name": "Bermuda"
+  },
+  "madeira": {
+   "name": "Madeira"
+  },
+  "canary": {
+   "name": "Kanarisku oyggjarnar"
+  },
+  "cabo-verde": {
+   "name": "Grønhøvdaoyggjarnar"
+  },
+  "sao-tome": {
+   "name": "São Tomé og Príncipe"
+  },
+  "falklands": {
+   "name": "Islas Malvinas"
+  }
+ }
+}

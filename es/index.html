@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/sida.html og i18n/es.json. Breyttu þar, ekki hér. -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Island Comics · Cómics de las islas del Atlántico</title>
+    <meta name="description" content="Island Comics busca un socio de cómic en cada isla del Atlántico para hacer una antología con una historia de cada isla." />
+    <meta property="og:title" content="Island Comics" />
+    <meta property="og:description" content="Cómics de las islas del Atlántico, dibujados por la gente que vive en ellas." />
+    <meta property="og:url" content="https://islandcomics.org/es/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/es/" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=5" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=5" />
+  </head>
+  <body>
+    <a class="skip-link" href="#ocean">Ir a las islas</a>
+
+    <header class="hero">
+      <nav class="langs wrap" aria-label="Idioma">
+        <ul>
+          <li><a href="/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/is/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/" hreflang="da" lang="da">Dansk</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/" hreflang="es" lang="es" aria-current="page">Español</a></li>
+        </ul>
+      </nav>
+      <div class="wrap hero__inner">
+        <p class="eyebrow">Una colaboración de cómic en el Atlántico</p>
+        <h1>Island Comics</h1>
+        <p class="lead">Cómics de las islas del Atlántico, dibujados por la gente que vive en ellas.</p>
+        <p class="goal">Buscamos un socio de cómic en cada isla: un artista, un guionista, una editorial, un festival, una biblioteca o una escuela. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.</p>
+        <div class="actions">
+          <a class="button button--ink" data-send-open href="mailto:myndarsogur@gmail.com">Trae tu isla</a>
+          <a class="button" href="#ocean">Baja por el Atlántico</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="ocean" id="ocean" aria-labelledby="ocean-title">
+        <div class="ocean__head wrap">
+          <h2 id="ocean-title">Las islas</h2>
+          <p class="tally" data-tally></p>
+          <ul class="legend">
+            <li><span class="key key--home" aria-hidden="true"></span> Socio a bordo</li>
+            <li><span class="key key--connected" aria-hidden="true"></span> Conectada</li>
+            <li><span class="key key--open" aria-hidden="true"></span> Buscamos socio</li>
+          </ul>
+        </div>
+
+        <div class="sea" data-sea>
+          <p class="latitude" data-latitude aria-hidden="true"></p>
+          <svg class="sea__routes" data-routes aria-hidden="true"></svg>
+          <ol class="stops" data-stops></ol>
+        </div>
+
+        <p class="ocean__end wrap">¿Falta tu isla? <a data-send-open href="mailto:myndarsogur@gmail.com">Escríbenos</a> y la añadimos al mapa.</p>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title">Cómo funciona</h2>
+          <ol class="strip">
+            <li class="panel">
+              <span class="panel__no">1</span>
+              <h3>Saluda</h3>
+              <p>Cuéntanos quién eres, en qué isla vives y qué haces con el cómic. Basta con un mensaje.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">2</span>
+              <h3>Intercambia unos cómics</h3>
+              <p>Te enviamos un puñado de cómics de Islandia y tú eliges algunos de tu isla, para que todos veamos lo que hacen los demás.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">3</span>
+              <h3>Dibuja tu isla</h3>
+              <p>Los artistas de cada isla hacen un cómic corto sobre un lugar que conocen: una historia, una leyenda o un día cualquiera.</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">4</span>
+              <h3>Un libro, muchas islas</h3>
+              <p>Las historias se reúnen en la antología Island Comics, una de cada isla.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="wrap about__inner">
+          <h2 id="about-title">Quiénes somos</h2>
+          <div>
+            <p>Island Comics lo impulsa <a href="https://myndarsogur.is/">Myndarsögur</a>, una asociación y editorial independiente de cómic en Reikiavik, Islandia. Nuestro proyecto hermano, <a href="https://arcticcomics.org/">The Arctic Comics Journal</a>, reúne cómics del Norte.</p>
+            <p>Escríbenos a <a href="mailto:myndarsogur@gmail.com">myndarsogur@gmail.com</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>Contornos de las islas de <a href="https://www.naturalearthdata.com/">Natural Earth</a> y <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Sin escala.</p>
+      </div>
+    </footer>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Cerrar</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Trae tu isla</h2>
+          <p class="field">
+            <label for="f-name">Tu nombre</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">Correo electrónico</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">Tu isla</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">¿Qué te gustaría hacer?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Tu obra</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Añadir archivos</label>
+            <span class="work__note">Imágenes o PDF, hasta 90 MB cada uno.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Enlace a tu obra</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Enviar</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">¡Gracias!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"es","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Cómics de las islas del Atlántico","description":"Island Comics busca un socio de cómic en cada isla del Atlántico para hacer una antología con una historia de cada isla.","skip":"Ir a las islas","eyebrow":"Una colaboración de cómic en el Atlántico","lead":"Cómics de las islas del Atlántico, dibujados por la gente que vive en ellas.","goal":"Buscamos un socio de cómic en cada isla: un artista, un guionista, una editorial, un festival, una biblioteca o una escuela. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.","bring":"Trae tu isla","sail":"Baja por el Atlántico","islands_title":"Las islas","home":"Socio a bordo","connected":"Conectada","open":"Buscamos socio","tally":"{n} islas. Socio a bordo: {home}. Conectadas: {connected}. Buscamos socio: {open}.","missing":"¿Falta tu isla? {link:Escríbenos} y la añadimos al mapa.","how_title":"Cómo funciona","s1_t":"Saluda","s1_p":"Cuéntanos quién eres, en qué isla vives y qué haces con el cómic. Basta con un mensaje.","s2_t":"Intercambia unos cómics","s2_p":"Te enviamos un puñado de cómics de Islandia y tú eliges algunos de tu isla, para que todos veamos lo que hacen los demás.","s3_t":"Dibuja tu isla","s3_p":"Los artistas de cada isla hacen un cómic corto sobre un lugar que conocen: una historia, una leyenda o un día cualquiera.","s4_t":"Un libro, muchas islas","s4_p":"Las historias se reúnen en la antología Island Comics, una de cada isla.","about_title":"Quiénes somos","about_p1":"Island Comics lo impulsa {myndarsogur}, una asociación y editorial independiente de cómic en Reikiavik, Islandia. Nuestro proyecto hermano, {arctic}, reúne cómics del Norte.","about_p2":"Escríbenos a {email}.","footer_right":"Contornos de las islas de {ne} y {osm}. Sin escala.","lang_label":"Idioma","write_home":"Escríbenos","equator":"Ecuador","load_error":"No se pudieron cargar las islas. Inténtalo más tarde.","form_title":"Trae tu isla","f_name":"Tu nombre","f_email":"Correo electrónico","f_island":"Tu isla","f_what":"¿Qué te gustaría hacer?","f_work":"Tu obra","f_files":"Añadir archivos","f_files_note":"Imágenes o PDF, hasta 90 MB cada uno.","f_link":"Enlace a tu obra","f_remove":"Quitar","f_send":"Enviar","f_close":"Cerrar","thanks_t":"¡Gracias!","thanks_p":"Tu mensaje nos ha llegado. Te responderemos a {address}.","err_send":"Algo salió mal. Inténtalo de nuevo o escribe a {email}.","err_big":"Es demasiado. Cada archivo puede pesar hasta 90 MB y todos juntos 300 MB.","err_type":"Envía imágenes (JPG, PNG, WebP, GIF, TIFF, HEIC) o archivos PDF.","err_count":"Puedes enviar hasta 8 archivos.","err_often":"Han llegado muchos mensajes desde aquí en la última hora. Inténtalo de nuevo un poco más tarde.","err_link":"Revisa el enlace.","err_partial":"Tu mensaje nos ha llegado, pero no todos los archivos. Puedes enviar un enlace en su lugar."},"islands":{"greenland":{"name":"Groenlandia","note":"Nuestro proyecto Arctic Comics ya tiene socios en Nuuk y Narsaq. Nos encantaría tener también artistas groenlandeses en la antología."},"iceland":{"name":"Islandia","note":"Island Comics empieza aquí, con Myndarsögur, una asociación y editorial independiente de cómic en Reikiavik."},"faroe":{"name":"Islas Feroe"},"shetland":{"name":"Shetland"},"orkney":{"name":"Orcadas"},"achill":{"name":"Achill"},"aran":{"name":"Islas de Aran"},"azores":{"name":"Azores"},"bermuda":{"name":"Bermudas"},"madeira":{"name":"Madeira"},"canary":{"name":"Canarias"},"cabo-verde":{"name":"Cabo Verde"},"sao-tome":{"name":"Santo Tomé y Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=5" defer></script>
+  </body>
+</html>

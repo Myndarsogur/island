@@ -1,0 +1,7 @@
+{
+  "name": "islandcomics-thjonn",
+  "private": true,
+  "type": "module",
+  "description": "Móttaka innsendinga af islandcomics.org á Cloudflare",
+  "scripts": { "test": "node --test test/*.test.mjs", "deploy": "npx wrangler@4 deploy" }
+}

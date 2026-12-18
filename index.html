@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Smíðað með tools/build.py úr tools/sida.html og i18n/en.json. Breyttu þar, ekki hér. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -11,24 +12,35 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f2eee3" />
     <link rel="canonical" href="https://islandcomics.org/" />
-    <link rel="preload" href="assets/fonts/lif-latina.ttf?v=4" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=5" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=5" />
   </head>
   <body>
     <a class="skip-link" href="#ocean">Skip to the islands</a>
 
     <header class="hero">
+      <nav class="langs wrap" aria-label="Language">
+        <ul>
+          <li><a href="/" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="/is/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/" hreflang="da" lang="da">Dansk</a></li>
+          <li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/" hreflang="es" lang="es">Español</a></li>
+        </ul>
+      </nav>
       <div class="wrap hero__inner">
         <p class="eyebrow">An Atlantic comics collaboration</p>
         <h1>Island Comics</h1>
         <p class="lead">Comics from the islands of the Atlantic, drawn by the people who live on them.</p>
-        <p class="goal">
-          We are looking for one comics partner on every island: an artist, a writer, a publisher, a festival,
-          a library or a school. Together we will make an anthology with a story from each island.
-          When an island joins, we ink it in.
-        </p>
+        <p class="goal">We are looking for one comics partner on every island: an artist, a writer, a publisher, a festival, a library or a school. Together we will make an anthology with a story from each island. When an island joins, we ink it in.</p>
         <div class="actions">
-          <a class="button button--ink" data-mail href="mailto:myndarsogur@gmail.com">Bring your island</a>
+          <a class="button button--ink" data-send-open href="mailto:myndarsogur@gmail.com">Bring your island</a>
           <a class="button" href="#ocean">Sail down the Atlantic</a>
         </div>
       </div>
@@ -52,7 +64,7 @@
           <ol class="stops" data-stops></ol>
         </div>
 
-        <p class="ocean__end wrap">Is your island missing? <a data-mail href="mailto:myndarsogur@gmail.com">Write to us</a> and we will add it to the map.</p>
+        <p class="ocean__end wrap">Is your island missing? <a data-send-open href="mailto:myndarsogur@gmail.com">Write to us</a> and we will add it to the map.</p>
       </section>
 
       <section class="how" aria-labelledby="how-title">
@@ -62,7 +74,7 @@
             <li class="panel">
               <span class="panel__no">1</span>
               <h3>Say hello</h3>
-              <p>Tell us who you are, which island you are on and what you do with comics. One email is enough.</p>
+              <p>Tell us who you are, which island you are on and what you do with comics. One message is enough.</p>
             </li>
             <li class="panel">
               <span class="panel__no">2</span>
@@ -87,12 +99,8 @@
         <div class="wrap about__inner">
           <h2 id="about-title">Who we are</h2>
           <div>
-            <p>
-              Island Comics is run by <a href="https://myndarsogur.is/">Myndarsögur</a>, an independent comics
-              association and publisher in Reykjavík, Iceland. Our sister project,
-              <a href="https://arcticcomics.org/">The Arctic Comics Journal</a>, gathers comics from the North.
-            </p>
-            <p>Write to us at <a data-mail href="mailto:myndarsogur@gmail.com">myndarsogur@gmail.com</a>.</p>
+            <p>Island Comics is run by <a href="https://myndarsogur.is/">Myndarsögur</a>, an independent comics association and publisher in Reykjavík, Iceland. Our sister project, <a href="https://arcticcomics.org/">The Arctic Comics Journal</a>, gathers comics from the North.</p>
+            <p>Write to us at <a href="mailto:myndarsogur@gmail.com">myndarsogur@gmail.com</a>.</p>
           </div>
         </div>
       </section>
@@ -101,13 +109,61 @@
     <footer class="footer">
       <div class="wrap footer__inner">
         <p>Island Comics · Myndarsögur, Reykjavík</p>
-        <p>
-          Island outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and
-          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Not to scale.
-        </p>
+        <p>Island outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Not to scale.</p>
       </div>
     </footer>
 
-    <script src="app.js?v=4" defer></script>
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Close</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Bring your island</h2>
+          <p class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">Your island</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">What would you like to do?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Your work</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Add files</label>
+            <span class="work__note">Images or PDF, up to 90 MB each.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Link to your work</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Send</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">Thank you!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"en","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Comics from the islands of the Atlantic","description":"Island Comics is looking for one comics partner on every island of the Atlantic, to make an anthology with a story from each island.","skip":"Skip to the islands","eyebrow":"An Atlantic comics collaboration","lead":"Comics from the islands of the Atlantic, drawn by the people who live on them.","goal":"We are looking for one comics partner on every island: an artist, a writer, a publisher, a festival, a library or a school. Together we will make an anthology with a story from each island. When an island joins, we ink it in.","bring":"Bring your island","sail":"Sail down the Atlantic","islands_title":"The islands","home":"Partner on board","connected":"Connected","open":"Looking for a partner","tally":"{n} islands. Partner on board: {home}. Connected: {connected}. Looking for a partner: {open}.","missing":"Is your island missing? {link:Write to us} and we will add it to the map.","how_title":"How it works","s1_t":"Say hello","s1_p":"Tell us who you are, which island you are on and what you do with comics. One message is enough.","s2_t":"Swap a few comics","s2_p":"We send a handful of comics from Iceland and you pick a few from your island, so we all see what the others are making.","s3_t":"Draw your island","s3_p":"Artists on each island make a short comic about a place they know: a story, a legend or an ordinary day.","s4_t":"One book, many islands","s4_p":"The stories come together in the Island Comics anthology, with one from every island.","about_title":"Who we are","about_p1":"Island Comics is run by {myndarsogur}, an independent comics association and publisher in Reykjavík, Iceland. Our sister project, {arctic}, gathers comics from the North.","about_p2":"Write to us at {email}.","footer_right":"Island outlines from {ne} and {osm}. Not to scale.","lang_label":"Language","write_home":"Write to us","write_island":"Write to us about {name}","equator":"Equator","load_error":"The islands could not be loaded. Please try again later.","form_title":"Bring your island","f_name":"Your name","f_email":"Email","f_island":"Your island","f_what":"What would you like to do?","f_work":"Your work","f_files":"Add files","f_files_note":"Images or PDF, up to 90 MB each.","f_link":"Link to your work","f_remove":"Remove","f_send":"Send","f_close":"Close","thanks_t":"Thank you!","thanks_p":"Your message has reached us. We will write back to {address}.","err_send":"Something went wrong. Please try again, or write to {email}.","err_big":"That is too much. Files can be up to 90 MB each and 300 MB in all.","err_type":"Please send images (JPG, PNG, WebP, GIF, TIFF, HEIC) or PDF files.","err_count":"You can send up to 8 files.","err_often":"Many messages have come from here in the last hour. Please try again a little later.","err_link":"Please check the link.","err_partial":"Your message reached us, but not all the files did. You can send a link instead."},"islands":{"greenland":{"name":"Greenland","note":"Our Arctic Comics project already has partners in Nuuk and Narsaq. We would love Greenlandic artists in the anthology too."},"iceland":{"name":"Iceland","note":"Island Comics starts here, with Myndarsögur, an independent comics association and publisher in Reykjavík."},"faroe":{"name":"Faroe Islands"},"shetland":{"name":"Shetland"},"orkney":{"name":"Orkney"},"achill":{"name":"Achill"},"aran":{"name":"Aran Islands"},"azores":{"name":"Azores"},"bermuda":{"name":"Bermuda"},"madeira":{"name":"Madeira"},"canary":{"name":"Canary Islands"},"cabo-verde":{"name":"Cabo Verde"},"sao-tome":{"name":"São Tomé and Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=5" defer></script>
   </body>
 </html>

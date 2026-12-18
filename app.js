@@ -1,14 +1,14 @@
-// Island Comics: the Atlantic as one long sea, from Greenland down to the Falklands.
+// Island Comics: the Atlantic as one long sea, from Greenland down to Islas Malvinas.
 // The islands are drawn large (not to scale); the voyage between them inks itself in as you scroll.
-const MAIL = "myndarsogur@gmail.com";
-
-const STATUS = {
-  home: "Partner on board",
-  connected: "Connected",
-  open: "Looking for a partner"
-};
+// Words come from the page itself (tools/build.py puts each language's strings in #strings).
+// "Bring your island" opens our own window: name, email, island, what they want to do, and their work
+// as files and/or a link. It goes to the islandcomics Worker (thjonn/) and on to Stjórnborð.
+const S = JSON.parse(document.getElementById("strings").textContent);
+const T = S.t;
+const WORKER = "https://islandcomics.myndarsogur.workers.dev";
 
 const LATITUDES = [60, 40, 20, 0, -20, -40];
+const LOCAL_LANG = { greenland: "kl", iceland: "is", faroe: "fo", achill: "ga", aran: "ga", azores: "pt", canary: "es", "sao-tome": "pt" };
 
 const sea = document.querySelector("[data-sea]");
 const stopsList = document.querySelector("[data-stops]");
@@ -20,29 +20,33 @@ const NS = "http://www.w3.org/2000/svg";
 
 let islands = [];
 let shapes = {};
-let voyage = null;
 let trail = null;
 let length = 0;
 let marks = [];
 
-const mailto = (island) => {
-  const subject = island ? `Island Comics: ${island.name}` : "Island Comics";
-  const lines = [
-    "Hi Myndarsögur,",
-    "",
-    island ? `I am writing from ${island.name}.` : "I would like to bring my island to Island Comics.",
-    "",
-    "My name:"
-  ];
-  if (!island) lines.push("My island:");
-  lines.push("What I do with comics:", "A link to my work:", "", "");
-  return `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
-};
+// "{name}" style fill-ins. Values may be text or nodes (a mailto link inside an error, for example).
+const fill = (text, values = {}) => text.split(/\{(\w+)\}/).map((part, i) => {
+  if (i % 2 === 0) return part;
+  return part in values ? values[part] : `{${part}}`;
+});
+const fillText = (text, values) => fill(text, values).join("");
+
+const word = (id) => S.islands[id] || {};
+const nameOf = (island) => word(island.id).name || island.id;
 
 const el = (name, attrs = {}, parent) => {
   const node = document.createElementNS(NS, name);
   Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
   if (parent) parent.appendChild(node);
+  return node;
+};
+const html = (name, attrs = {}, ...children) => {
+  const node = document.createElement(name);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  });
+  node.append(...children);
   return node;
 };
 
@@ -62,6 +66,8 @@ const render = () => {
   sea.style.setProperty("--rows", rows);
 
   islands.forEach((island) => {
+    const words = word(island.id);
+    const name = nameOf(island);
     const li = document.createElement("li");
     li.className = `stop stop--${island.x > 55 ? "left" : "right"} stop--m${island.xm > 50 ? "left" : "right"}`;
     li.dataset.status = island.status;
@@ -79,34 +85,17 @@ const render = () => {
       li.appendChild(svg);
     }
 
-    const text = document.createElement("div");
-    text.className = "stop__text";
-    const name = document.createElement("h3");
-    name.className = "stop__name";
-    name.textContent = island.name;
-    text.appendChild(name);
-    if (island.local) {
-      const local = document.createElement("p");
-      local.className = "stop__local";
-      local.lang = { greenland: "kl", iceland: "is", faroe: "fo", achill: "ga", aran: "ga", azores: "pt", canary: "es", "sao-tome": "pt" }[island.id] || "";
-      local.textContent = island.local;
-      text.appendChild(local);
+    const text = html("div", { class: "stop__text" }, html("h3", { class: "stop__name", text: name }));
+    // The islanders' own name, unless it is the name this page already uses.
+    if (island.local && island.local.toLocaleLowerCase() !== name.toLocaleLowerCase()) {
+      text.append(html("p", { class: "stop__local", lang: LOCAL_LANG[island.id] || "", text: island.local }));
     }
-    const status = document.createElement("p");
-    status.className = "stop__status";
-    status.textContent = STATUS[island.status];
-    text.appendChild(status);
-    if (island.note) {
-      const note = document.createElement("p");
-      note.className = "stop__note";
-      note.textContent = island.note;
-      text.appendChild(note);
-    }
-    const mail = document.createElement("a");
-    mail.className = "stop__mail";
-    mail.href = mailto(island);
-    mail.textContent = island.status === "home" ? "Write to us" : `Write to us about ${island.name}`;
-    text.appendChild(mail);
+    text.append(html("p", { class: "stop__status", text: T[island.status] }));
+    if (words.note) text.append(html("p", { class: "stop__note", text: words.note }));
+    const label = island.status !== "home" && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
+    const write = html("button", { class: "stop__mail", type: "button", text: label });
+    write.addEventListener("click", () => openSend(island.status === "home" ? "" : name));
+    text.append(write);
     li.appendChild(text);
 
     stopsList.appendChild(li);
@@ -160,7 +149,7 @@ const drawSea = () => {
     if (y === null) return;
     el("line", { class: "parallel", x1: 0, x2: box.width, y1: y, y2: y }, routes);
     const label = el("text", { class: "parallel__label", x: box.width - 12, y: y - 8, "text-anchor": "end" }, routes);
-    label.textContent = lat === 0 ? "Equator" : formatLat(lat);
+    label.textContent = lat === 0 ? T.equator : formatLat(lat);
   });
 
   // The voyage through every island, north to south: dotted ahead, inked behind.
@@ -174,7 +163,7 @@ const drawSea = () => {
     const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
     d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
   }
-  voyage = el("path", { class: "voyage", d }, routes);
+  el("path", { class: "voyage", d }, routes);
   trail = el("path", { class: "trail", d }, routes);
   length = trail.getTotalLength();
   trail.style.strokeDasharray = `${length}`;
@@ -210,16 +199,178 @@ const watch = () => {
 };
 
 const tally = () => {
-  const count = (status) => islands.filter((island) => island.status === status).length;
-  const parts = [
-    [count("home"), "partner on board", "partners on board"],
-    [count("connected"), "connected", "connected"],
-    [count("open"), "looking for a partner", "looking for a partner"]
-  ].filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`);
-  document.querySelector("[data-tally]").textContent = `${islands.length} islands so far: ${parts.join(", ")}.`;
+  const count = (status) => String(islands.filter((island) => island.status === status).length);
+  document.querySelector("[data-tally]").textContent = fillText(T.tally, {
+    n: String(islands.length), home: count("home"), connected: count("connected"), open: count("open")
+  });
 };
 
-document.querySelectorAll("[data-mail]").forEach((link) => (link.href = mailto(null)));
+// --- the window: bring your island --------------------------------------------------------------------------
+
+const MB = 1024 * 1024;
+const MOST_FILE = 90 * MB;
+const MOST_ALL = 300 * MB;
+const MOST_FILES = 8;
+const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/tiff", "image/heic", "application/pdf"];
+const BY_END = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", tif: "image/tiff", tiff: "image/tiff", heic: "image/heic", heif: "image/heic", pdf: "application/pdf" };
+const ERRORS = { "of-stor": "err_big", tegund: "err_type", "of-margar-skrar": "err_count", "of-oft": "err_often" };
+
+const dialog = document.querySelector("[data-send]");
+const form = document.querySelector("[data-send-form]");
+const filesInput = document.querySelector("[data-files-input]");
+const filesList = document.querySelector("[data-files]");
+const errorBox = document.querySelector("[data-send-error]");
+const sendButton = document.querySelector("[data-send-button]");
+const progress = document.querySelector("[data-send-progress]");
+const done = document.querySelector("[data-send-done]");
+let chosen = [];
+let busy = false;
+
+const typeOf = (file) => {
+  const t = (file.type || "").toLowerCase();
+  if (t === "image/heif") return "image/heic";
+  if (TYPES.includes(t)) return t;
+  return BY_END[file.name.split(".").pop().toLowerCase()] || null;
+};
+const size = (bytes) => (bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+const mailLink = () => html("a", { href: `mailto:${S.email}`, text: S.email });
+
+const showError = (key) => {
+  errorBox.replaceChildren(...fill(T[key] || T.err_send, { email: mailLink() }));
+  errorBox.hidden = false;
+};
+const hideError = () => {
+  errorBox.hidden = true;
+  errorBox.replaceChildren();
+};
+
+const drawFiles = () => {
+  filesList.replaceChildren(...chosen.map((item, i) => {
+    const remove = html("button", { type: "button", class: "files__remove", text: T.f_remove });
+    remove.setAttribute("aria-label", `${T.f_remove}: ${item.file.name}`);
+    remove.addEventListener("click", () => {
+      chosen.splice(i, 1);
+      drawFiles();
+      filesInput.focus();
+    });
+    return html("li", {}, html("span", { class: "files__name", text: item.file.name }), html("span", { class: "files__size", text: size(item.file.size) }), remove);
+  }));
+};
+
+filesInput.addEventListener("change", () => {
+  hideError();
+  for (const file of filesInput.files) {
+    const type = typeOf(file);
+    const total = chosen.reduce((sum, item) => sum + item.file.size, 0) + file.size;
+    if (!type) showError("err_type");
+    else if (chosen.length >= MOST_FILES) showError("err_count");
+    else if (file.size > MOST_FILE || total > MOST_ALL) showError("err_big");
+    else if (file.size > 0) chosen.push({ file, type });
+  }
+  filesInput.value = "";
+  drawFiles();
+});
+
+const reset = () => {
+  form.reset();
+  chosen = [];
+  drawFiles();
+  hideError();
+  done.hidden = true;
+  form.hidden = false;
+};
+
+const islandList = document.querySelector("[data-island-list]");
+const openSend = (island = "") => {
+  if (!done.hidden) reset();
+  if (!islandList.children.length) {
+    islandList.append(...Object.values(S.islands).map((w) => html("option", { value: w.name })));
+  }
+  if (island) form.elements.eyja.value = island;
+  dialog.showModal();
+  const first = [...form.querySelectorAll("input[required], textarea[required]")].find((f) => !f.value.trim());
+  (first || form.elements.hvad).focus();
+};
+
+document.querySelectorAll("[data-send-open]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    openSend();
+  });
+});
+document.querySelectorAll("[data-send-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+
+// One file at a time, straight to storage, so large PDFs go through and the bar can follow them.
+const upload = (id, key, n, item, onProgress) => new Promise((resolve, reject) => {
+  const request = new XMLHttpRequest();
+  request.open("PUT", `${WORKER}/v1/innsending/${id}/skra/${n}`);
+  request.setRequestHeader("Authorization", `Upphal ${key}`);
+  request.setRequestHeader("Content-Type", item.type);
+  request.upload.addEventListener("progress", (event) => onProgress(event.loaded));
+  request.addEventListener("load", () => (request.status < 300 ? resolve() : reject(new Error(String(request.status)))));
+  request.addEventListener("error", () => reject(new Error("net")));
+  request.send(item.file);
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (busy) return;
+  hideError();
+  const field = (name) => form.elements[name].value;
+  const body = {
+    nafn: field("nafn"), netfang: field("netfang"), eyja: field("eyja"), hvad: field("hvad"),
+    hlekkur: field("hlekkur"), vefsida: field("vefsida"), tungumal: S.lang,
+    skrar: chosen.map((item) => ({ nafn: item.file.name, tegund: item.type, staerd: item.file.size }))
+  };
+  busy = true;
+  sendButton.disabled = true;
+  progress.value = 0;
+  progress.hidden = !chosen.length;
+  try {
+    const answer = await fetch(`${WORKER}/v1/innsending`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+    });
+    const sent = await answer.json().catch(() => ({}));
+    if (!answer.ok) {
+      if (sent.villa === "ogilt" && sent.reitur === "hlekkur") {
+        showError("err_link");
+        form.elements.hlekkur.focus();
+      } else showError(ERRORS[sent.villa] || "err_send");
+      return;
+    }
+    let missing = false;
+    if (sent.lykill) {
+      const total = chosen.reduce((sum, item) => sum + item.file.size, 0);
+      let before = 0;
+      for (const [n, item] of chosen.entries()) {
+        try {
+          await upload(sent.id, sent.lykill, n, item, (loaded) => (progress.value = (before + loaded) / total));
+        } catch {
+          missing = true;
+        }
+        before += item.file.size;
+      }
+      const end = await fetch(`${WORKER}/v1/innsending/${sent.id}/lok`, { method: "POST", headers: { Authorization: `Upphal ${sent.lykill}` } })
+        .then((r) => r.json()).catch(() => ({ ok: false }));
+      if (!end.ok) missing = true;
+    }
+    form.hidden = true;
+    done.hidden = false;
+    done.querySelector("[data-send-thanks]").textContent = fillText(T.thanks_p, { address: body.netfang.trim() });
+    const partial = done.querySelector("[data-send-partial]");
+    partial.textContent = missing ? T.err_partial : "";
+    partial.hidden = !missing;
+    done.querySelector("h2").focus();
+  } catch {
+    showError("err_send");
+  } finally {
+    busy = false;
+    sendButton.disabled = false;
+    progress.hidden = true;
+  }
+});
+
+// --- start --------------------------------------------------------------------------------------------------
 
 const frames = new Map();
 const later = (fn) => {
@@ -231,8 +382,8 @@ const later = (fn) => {
 };
 
 Promise.all([
-  fetch("data/islands.json?v=5").then((r) => r.json()),
-  fetch("data/shapes.json?v=4").then((r) => r.json())
+  fetch("/data/islands.json?v=6").then((r) => r.json()),
+  fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;
   shapes = outlines;
@@ -245,5 +396,5 @@ Promise.all([
   narrow.addEventListener("change", () => later(drawSea));
   if (document.fonts) document.fonts.ready.then(() => later(drawSea));
 }).catch(() => {
-  document.querySelector("[data-tally]").textContent = "The islands could not be loaded. Please try again later.";
+  document.querySelector("[data-tally]").textContent = T.load_error;
 });

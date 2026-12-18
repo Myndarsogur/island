@@ -1,10 +1,8 @@
 [
   {
     "id": "greenland",
-    "name": "Greenland",
     "local": "Kalaallit Nunaat",
     "status": "connected",
-    "note": "Our Arctic Comics project already has partners in Nuuk and Narsaq. We would love Greenlandic artists in the anthology too.",
     "y": 0.55,
     "x": 22,
     "xm": 30,
@@ -12,10 +10,8 @@
   },
   {
     "id": "iceland",
-    "name": "Iceland",
     "local": "Ísland",
     "status": "home",
-    "note": "Island Comics starts here, with Myndarsögur, an independent comics association and publisher in Reykjavík.",
     "y": 1.25,
     "x": 55,
     "xm": 70,
@@ -23,7 +19,6 @@
   },
   {
     "id": "faroe",
-    "name": "Faroe Islands",
     "local": "Føroyar",
     "status": "open",
     "y": 2.25,
@@ -33,7 +28,6 @@
   },
   {
     "id": "shetland",
-    "name": "Shetland",
     "status": "open",
     "y": 3.0,
     "x": 62,
@@ -42,7 +36,6 @@
   },
   {
     "id": "orkney",
-    "name": "Orkney",
     "status": "open",
     "y": 3.7,
     "x": 84,
@@ -51,7 +44,6 @@
   },
   {
     "id": "achill",
-    "name": "Achill",
     "local": "Acaill",
     "status": "open",
     "y": 4.45,
@@ -61,7 +53,6 @@
   },
   {
     "id": "aran",
-    "name": "Aran Islands",
     "local": "Oileáin Árann",
     "status": "open",
     "y": 5.15,
@@ -71,7 +62,6 @@
   },
   {
     "id": "azores",
-    "name": "Azores",
     "local": "Açores",
     "status": "open",
     "y": 6.2,
@@ -81,7 +71,6 @@
   },
   {
     "id": "bermuda",
-    "name": "Bermuda",
     "status": "open",
     "y": 6.9,
     "x": 16,
@@ -90,7 +79,6 @@
   },
   {
     "id": "madeira",
-    "name": "Madeira",
     "status": "open",
     "y": 7.7,
     "x": 70,
@@ -99,7 +87,6 @@
   },
   {
     "id": "canary",
-    "name": "Canary Islands",
     "local": "Islas Canarias",
     "status": "open",
     "y": 8.45,
@@ -109,7 +96,6 @@
   },
   {
     "id": "cabo-verde",
-    "name": "Cabo Verde",
     "status": "open",
     "y": 9.5,
     "x": 46,
@@ -118,7 +104,6 @@
   },
   {
     "id": "sao-tome",
-    "name": "São Tomé and Príncipe",
     "local": "São Tomé e Príncipe",
     "status": "open",
     "y": 10.7,
@@ -128,7 +113,6 @@
   },
   {
     "id": "falklands",
-    "name": "Islas Malvinas",
     "status": "open",
     "y": 12.1,
     "x": 24,
