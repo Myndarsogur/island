@@ -5,9 +5,9 @@ stórar (ekki í réttum hlutföllum), siglingaleiðin blekast inn þegar skroll
 fylgir vinstra megin. Eyja með samstarfsaðila er fyllt bleki; hinar eru útlínur sem bíða.
 
 TUNGUMÁL
-  Síðan er á ensku (/), íslensku (/is/), dönsku (/da/), portúgölsku (/pt/) og spænsku (/es/).
-  Færeyska, írska og grænlenska eru tilbúnar en óbirtar ("birt": false) þar til einhver með
-  málið að móðurmáli hefur lesið þær yfir. Þá er "birt" sett á true og smíðað aftur.
+  Síðan er á ensku (/), íslensku (/is/), dönsku (/da/), færeysku (/fo/), grænlensku (/kl/),
+  írsku (/ga/), portúgölsku (/pt/) og spænsku (/es/). Færeyska, írska og grænlenska fóru í loftið
+  18. des. 2026 án yfirlestrar móðurmálsfólks; það er eftir. Mál með "birt": false fer ekki á vefinn.
 
   i18n/<mál>.json                  allur texti síðunnar og heiti eyjanna á hverju máli
   tools/sida.html                  sniðmátið

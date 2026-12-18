@@ -1,7 +1,7 @@
 {
  "lang": "ga",
  "name": "Gaeilge",
- "birt": false,
+ "birt": true,
  "path": "/ga/",
  "t": {
   "title": "Island Comics · Greannáin ó oileáin an Atlantaigh",

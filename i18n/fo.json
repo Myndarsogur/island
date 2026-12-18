@@ -1,7 +1,7 @@
 {
  "lang": "fo",
  "name": "Føroyskt",
- "birt": false,
+ "birt": true,
  "path": "/fo/",
  "t": {
   "title": "Island Comics · Teknirøðir úr oyggjunum í Atlantshavinum",
