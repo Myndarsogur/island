@@ -91,10 +91,14 @@ const render = () => {
       text.append(html("p", { class: "stop__local", lang: LOCAL_LANG[island.id] || "", text: island.local }));
     }
     text.append(html("p", { class: "stop__status", text: T[island.status] }));
-    if (words.note) text.append(html("p", { class: "stop__note", text: words.note }));
-    const label = island.status !== "home" && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
+    // A partner island's note links the partner where it says {partner}.
+    const partner = island.partner ? html("a", { href: island.partner.url, rel: "noopener", text: island.partner.name }) : "";
+    if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, { partner })));
+    // Only Iceland, the home of the project, has the general button; every other island has its own.
+    const general = island.status === "home" && !island.partner;
+    const label = !general && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
     const write = html("button", { class: "stop__mail", type: "button", text: label });
-    write.addEventListener("click", () => openSend(island.status === "home" ? "" : name));
+    write.addEventListener("click", () => openSend(general ? "" : name));
     text.append(write);
     li.appendChild(text);
 
@@ -382,7 +386,7 @@ const later = (fn) => {
 };
 
 Promise.all([
-  fetch("/data/islands.json?v=6").then((r) => r.json()),
+  fetch("/data/islands.json?v=7").then((r) => r.json()),
   fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;

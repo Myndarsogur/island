@@ -90,7 +90,8 @@
    "name": "Bermuda"
   },
   "madeira": {
-   "name": "Madeira"
+   "name": "Madeira",
+   "note": "Okkara samstarvsfelagi á Madeira er {partner}, eitt teknirøðaforlag í Funchal."
   },
   "canary": {
    "name": "Kanarisku oyggjarnar"

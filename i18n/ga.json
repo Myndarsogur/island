@@ -89,7 +89,8 @@
    "name": "Beirmiúda"
   },
   "madeira": {
-   "name": "Maidéara"
+   "name": "Maidéara",
+   "note": "Ár bpáirtí i Maidéara: {partner}, foilsitheoir greannán i bhFunchal."
   },
   "canary": {
    "name": "Na hOileáin Chanáracha"

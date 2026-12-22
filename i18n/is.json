@@ -90,7 +90,8 @@
   },
   "madeira": {
    "name": "Madeira",
-   "about": "Madeiru"
+   "about": "Madeiru",
+   "note": "Samstarfsaðili okkar á Madeiru er {partner}, myndasöguforlag í Funchal."
   },
   "canary": {
    "name": "Kanaríeyjar"

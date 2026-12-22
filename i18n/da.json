@@ -89,7 +89,8 @@
    "name": "Bermuda"
   },
   "madeira": {
-   "name": "Madeira"
+   "name": "Madeira",
+   "note": "Vores partner på Madeira er {partner}, et tegneserieforlag i Funchal."
   },
   "canary": {
    "name": "De Kanariske Øer"

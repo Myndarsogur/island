@@ -79,7 +79,8 @@
   },
   {
     "id": "madeira",
-    "status": "open",
+    "status": "home",
+    "partner": { "name": "Sétima Dimensão", "url": "https://www.setimadimensao.com" },
     "y": 7.7,
     "x": 70,
     "xm": 70,

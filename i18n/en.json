@@ -89,7 +89,8 @@
    "name": "Bermuda"
   },
   "madeira": {
-   "name": "Madeira"
+   "name": "Madeira",
+   "note": "Our partner on Madeira is {partner}, a comics publisher in Funchal."
   },
   "canary": {
    "name": "Canary Islands"
