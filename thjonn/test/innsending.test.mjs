@@ -160,3 +160,17 @@ test('Stjórnborðið þarf lykil, merkir og eyðir', async () => {
   assert.equal((await (await stjorn(env, '/v1/stjorn/innsendingar')).json()).innsendingar.length, 0);
   assert.equal((await stjorn(env, `/v1/stjorn/innsendingar/${'a'.repeat(32)}`, { method: 'PATCH', gogn: { lesid: true } })).status, 404);
 });
+
+test('sími Stjórnborðsins hefur eigin lykil; hvorum má loka án hins', async () => {
+  const SIMI = 'simi-lykill-til-profunar-0987654321';
+  const sima = (env, slod, opt = {}) => kalla(env, slod, { origin: null, ...opt, hausar: { Authorization: 'Bearer ' + SIMI } });
+  const env = { ...umhverfi(), SIMI_LYKILL: SIMI };
+  const { id } = await (await kalla(env, '/v1/innsending', { method: 'POST', gogn: grunnur })).json();
+  assert.equal((await (await sima(env, '/v1/stjorn/innsendingar')).json()).innsendingar[0].id, id);
+  assert.equal((await (await sima(env, `/v1/stjorn/innsendingar/${id}`, { method: 'PATCH', gogn: { safnad: true } })).json()).innsending.safnad, true);
+  assert.equal((await stjorn(env, '/v1/stjorn/innsendingar')).status, 200, 'lykill tölvunnar virkar áfram');
+  assert.equal((await sima({ ...env, SIMI_LYKILL: undefined }, '/v1/stjorn/innsendingar')).status, 401, 'án SIMI_LYKILL er símalykillinn ógildur');
+  assert.equal((await stjorn({ ...env, STJORN_LYKILL: undefined }, '/v1/stjorn/innsendingar')).status, 401, 'án STJORN_LYKILL er tölvulykillinn ógildur');
+  assert.equal((await sima({ ...env, SIMI_LYKILL: 'stutt' }, '/v1/stjorn/innsendingar')).status, 401, 'of stuttur lykill gildir ekki');
+  assert.equal((await kalla({ ...env, STJORN_LYKILL: undefined, SIMI_LYKILL: undefined }, '/v1/stjorn/innsendingar', { origin: null, hausar: { Authorization: 'Bearer ' + SIMI } })).status, 503);
+});

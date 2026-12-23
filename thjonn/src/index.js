@@ -1,12 +1,13 @@
 // Island Comics · móttakan. Fólk á eyjunum sendir inn af islandcomics.org: nafn, netfang, eyju, hvað það langar
 // að gera, og verk sem skrár, hlekk eða hvort tveggja. Gögnin fara í D1, skrárnar streyma beint í R2.
-// Stjórnborðið (lib/islandcomics.mjs, flipinn Island Comics) les með STJORN_LYKILL.
+// Stjórnborðið (lib/islandcomics.mjs, flipinn Island Comics) les með STJORN_LYKILL. Stjórnborðsappið í símanum
+// (appþjónninn á post.líf.is) hefur eigin lykil, SIMI_LYKILL, með sömu aðgerðum; hvorum má loka án hins.
 //
 //  POST   /v1/innsending                  {nafn, netfang, eyja, hvad, hlekkur, tungumal, skrar:[{nafn,tegund,staerd}]}
 //                                         → {id, lykill?}  (lykill aðeins ef skrár fylgja)
 //  PUT    /v1/innsending/<id>/skra/<n>    Authorization: Upphal <lykill>; meginmálið er skráin sjálf
 //  POST   /v1/innsending/<id>/lok         Authorization: Upphal <lykill> → {ok, vantar}
-//  GET    /v1/stjorn/innsendingar          Authorization: Bearer <STJORN_LYKILL> → {innsendingar, olesnar}
+//  GET    /v1/stjorn/innsendingar          Authorization: Bearer <STJORN_LYKILL eða SIMI_LYKILL> → {innsendingar, olesnar}
 //  PATCH  /v1/stjorn/innsendingar/<id>     {lesid, svarad, safnad}
 //  DELETE /v1/stjorn/innsendingar/<id>     eyðir færslunni og skránum
 //  GET    /v1/stjorn/skra/<id>/<n>         skráin, með upprunalegu nafni
@@ -163,9 +164,12 @@ async function lok(req, env, id) {
 // --- Stjórnborðið --------------------------------------------------------------------------------------------
 
 async function stjorn(req, env) {
-  if (typeof env.STJORN_LYKILL !== 'string' || env.STJORN_LYKILL.length < 16) throw new Villa(503, 'ekki-uppsett');
+  const lyklar = [env.STJORN_LYKILL, env.SIMI_LYKILL].filter(l => typeof l === 'string' && l.length >= 16);
+  if (!lyklar.length) throw new Villa(503, 'ekki-uppsett');
   const k = (req.headers.get('Authorization') || '').match(/^Bearer (\S+)$/)?.[1] || '';
-  if (!k || !(await jafnt(k, env.STJORN_LYKILL))) throw new Villa(401, 'lykill');
+  let rett = false;
+  for (const l of lyklar) if (k && await jafnt(k, l)) rett = true;
+  if (!rett) throw new Villa(401, 'lykill');
 }
 
 const birta = (r, skrar) => ({
