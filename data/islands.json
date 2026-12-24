@@ -12,6 +12,10 @@
     "id": "iceland",
     "local": "Ísland",
     "status": "home",
+    "partner": {
+      "name": "Myndarsögur",
+      "url": "https://myndarsogur.is/"
+    },
     "y": 1.25,
     "x": 55,
     "xm": 70,

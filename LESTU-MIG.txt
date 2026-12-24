@@ -28,6 +28,9 @@ SKRÁR
   data/islands.json                heiti heimamanna, staða (home / connected / open),
                                    staðsetning í sjónum (y = röð niður, x = % á breidd,
                                    xm = hlið í síma) og stærð. Breyttu hér þegar eyja fær samstarfsaðila.
+                                   "partner": {name, url} gerir {partner} í texta eyjunnar að hlekk;
+                                   {partner:orð} ræður orðmyndinni (hjá {partner:Myndarsögum}). Ísland hefur
+                                   Myndarsögur sem samstarfsaðila en heldur almenna hnappnum „Write to us“.
                                    Nöfn og texti eyjanna eru í i18n/.
   data/shapes.json                 útlínur eyjanna, smíðaðar með tools/shapes.py (ekki handbreyta)
   assets/fonts/lif-latina.ttf      Líf-letrið 0.76.4, vefútgáfa úr aron.dad/kynningarefni/letur

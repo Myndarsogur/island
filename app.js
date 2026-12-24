@@ -25,10 +25,21 @@ let length = 0;
 let marks = [];
 
 // "{name}" style fill-ins. Values may be text or nodes (a mailto link inside an error, for example).
-const fill = (text, values = {}) => text.split(/\{(\w+)\}/).map((part, i) => {
-  if (i % 2 === 0) return part;
-  return part in values ? values[part] : `{${part}}`;
-});
+// A value may also be a function of the words after a colon, so a link can take the case its sentence needs:
+// "hjá {partner:Myndarsögum}" links the word Myndarsögum; a plain "{partner}" gets the partner's own name.
+const fill = (text, values = {}) => {
+  const parts = text.split(/\{(\w+)(?::([^}]*))?\}/);
+  const out = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    out.push(parts[i]);
+    if (i + 1 >= parts.length) break;
+    const [key, words] = [parts[i + 1], parts[i + 2]];
+    const value = values[key];
+    if (value === undefined) out.push(words === undefined ? `{${key}}` : `{${key}:${words}}`);
+    else out.push(typeof value === "function" ? value(words) : value);
+  }
+  return out;
+};
 const fillText = (text, values) => fill(text, values).join("");
 
 const word = (id) => S.islands[id] || {};
@@ -91,11 +102,14 @@ const render = () => {
       text.append(html("p", { class: "stop__local", lang: LOCAL_LANG[island.id] || "", text: island.local }));
     }
     text.append(html("p", { class: "stop__status", text: T[island.status] }));
-    // A partner island's note links the partner where it says {partner}.
-    const partner = island.partner ? html("a", { href: island.partner.url, rel: "noopener", text: island.partner.name }) : "";
+    // A partner island's note links the partner where it says {partner}, or {partner:words} where the sentence
+    // needs another form of the name (Icelandic "hjá {partner:Myndarsögum}").
+    const partner = island.partner
+      ? (wording) => html("a", { href: island.partner.url, rel: "noopener", text: wording || island.partner.name })
+      : "";
     if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, { partner })));
     // Only Iceland, the home of the project, has the general button; every other island has its own.
-    const general = island.status === "home" && !island.partner;
+    const general = island.id === "iceland";
     const label = !general && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
     const write = html("button", { class: "stop__mail", type: "button", text: label });
     write.addEventListener("click", () => openSend(general ? "" : name));
