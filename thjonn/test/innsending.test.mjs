@@ -125,6 +125,7 @@ test('reitir eru staðfestir og villur bera kóða', async () => {
   assert.equal(hlekkurinn(''), '');
   assert.equal(skraarnafn('../../etc/passwd'), '-..-etc-passwd');
   assert.equal(lesaInnsendingu({ ...grunnur, tungumal: 'xx' }).tungumal, 'en');
+  assert.equal(lesaInnsendingu({ ...grunnur, tungumal: 'fr' }).tungumal, 'fr');
 });
 
 test('aðrir uppruna fá ekki að senda; forflug svarar', async () => {

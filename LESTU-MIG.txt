@@ -51,5 +51,5 @@ til á frönsku. Efnið sjálft (sögukortið, frásagnirnar, heimildirnar) er �
 Innsending af verkefnasíðu fær "1627 · " framan við staðinn (eyja-reiturinn), svo hún þekkist í Stjórnborði.
 Aðalsíðan vísar á verkefnið í kaflanum "Across the sea" (proj_* í i18n/<mál>.json). Á grænlensku
 stendur enskan þar til lesandi með grænlensku að móðurmáli fer yfir.
-Workerinn (thjonn/) þekkir ekki "fr" sem tungumál enn; franskar innsendingar skrást sem "en".
+Workerinn (thjonn/) þekkir "fr" (frá 24. des. 2026), svo franskar innsendingar merkjast rétt.
 

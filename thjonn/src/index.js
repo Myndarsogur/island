@@ -21,7 +21,7 @@ export const MEST_ALLS = 300 * MB;
 export const MEST_SKRAR = 8;
 export const KLST_HAMARK = 6; // innsendingar frá sama stað á klukkustund
 const LYKILL_GILDIR = 6 * 3600_000;
-const TUNGUMAL = ['en', 'is', 'da', 'pt', 'es', 'fo', 'ga', 'kl'];
+const TUNGUMAL = ['en', 'is', 'da', 'pt', 'es', 'fo', 'ga', 'kl', 'fr']; // fr: verkefnasíðan /fr/1627/
 const UPPRUNAR = ['https://islandcomics.org', 'https://www.islandcomics.org'];
 export const TEGUNDIR = {
   'image/jpeg': b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
