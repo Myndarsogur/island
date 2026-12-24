@@ -41,3 +41,15 @@ SKRÁR
   Færeyjar (© OpenStreetMap contributors, ODbL; tilvísun í fæti síðunnar). Engin mynd á síðunni er
   teiknuð af gervigreind; útlínurnar eru kortagögn. Sjá skjalastrenginn efst í tools/shapes.py.
   Eldri eyjaklessurnar (kóðateikningar) eru í git-merkinu island-fyrir-hreinsun-2026-12-18.
+
+Verkefnasíður
+-------------
+/1627/ (enska), /fr/1627/ og /is/1627/ eru verkefnasíða Tyrkjaránsins: "The 1627 Corsair Raid".
+Þær smíðast með build.py úr tools/verkefni.html og i18n/1627/<mál>.json. Strengir aðalsíðunnar á
+sama máli fylla gluggann og villuboðin; franskan hefur alla sína strengi sjálf, því aðalsíðan er ekki
+til á frönsku. Efnið sjálft (sögukortið, frásagnirnar, heimildirnar) er á myndarsogur.is/island/tyrkjaran/.
+Innsending af verkefnasíðu fær "1627 · " framan við staðinn (eyja-reiturinn), svo hún þekkist í Stjórnborði.
+Aðalsíðan vísar á verkefnið í kaflanum "Across the sea" (proj_* í i18n/<mál>.json). Á grænlensku
+stendur enskan þar til lesandi með grænlensku að móðurmáli fer yfir.
+Workerinn (thjonn/) þekkir ekki "fr" sem tungumál enn; franskar innsendingar skrást sem "en".
+

@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/verkefni.html og i18n/{{@project}}/{{@lang}}.json. Breyttu þar, ekki hér. -->
+<html lang="{{@lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta property="og:title" content="{{p_title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="{{@canonical}}" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="{{@canonical}}" />
+{{@alternates}}
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=5" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=6" />
+  </head>
+  <body data-project="{{@project}}">
+    <a class="skip-link" href="#sea">{{p_skip}}</a>
+    <header class="hero hero--project">
+{{@switcher}}
+      <div class="wrap hero__inner">
+        <p class="eyebrow"><a href="{{@home}}">Island Comics</a></p>
+        <h1>{{p_title}}</h1>
+        <p class="lead">{{p_lead}}</p>
+        <p class="goal">{{p_goal}}</p>
+        <div class="actions">
+          <a class="button button--ink" href="{{@accounts}}">{{p_choose}}</a>
+          <a class="button" data-send-open href="mailto:myndarsogur@gmail.com">{{write_home}}</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="how" id="sea" aria-labelledby="sea-title">
+        <div class="wrap">
+          <h2 id="sea-title">{{p_sea_title}}</h2>
+          <ol class="strip strip--years">
+            <li class="panel">
+              <span class="panel__no">1617</span>
+              <h3>{{y1_t}}</h3>
+              <p>{{y1_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">1618</span>
+              <h3>{{y2_t}}</h3>
+              <p>{{y2_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">1627</span>
+              <h3>{{y3_t}}</h3>
+              <p>{{y3_p}}</p>
+            </li>
+            <li class="panel">
+              <span class="panel__no">1631</span>
+              <h3>{{y4_t}}</h3>
+              <p>{{y4_p}}</p>
+            </li>
+          </ol>
+          <p class="strip__note">{{p_sea_note}}</p>
+        </div>
+      </section>
+
+      <section class="about about--call" aria-labelledby="call-title">
+        <div class="wrap about__inner">
+          <h2 id="call-title">{{p_call_title}}</h2>
+          <div>
+            <p>{{p_call_p1}}</p>
+            <p>{{p_call_p2}}</p>
+            <ul class="links">
+{{@links}}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="shores-title">
+        <div class="wrap about__inner">
+          <h2 id="shores-title">{{p_shores_title}}</h2>
+          <div>
+            <p>{{p_shores_p1}}</p>
+            <p>{{p_shores_p2}}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>{{p_footer}}</p>
+      </div>
+    </footer>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>{{f_close}}</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">{{write_home}}</h2>
+          <p class="field">
+            <label for="f-name">{{f_name}}</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">{{f_email}}</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">{{p_f_where}}</label>
+            <input id="f-island" name="eyja" maxlength="100" autocomplete="address-level2" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">{{f_what}}</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>{{f_work}}</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">{{f_files}}</label>
+            <span class="work__note">{{f_files_note}}</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">{{f_link}}</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>{{f_send}}</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">{{thanks_t}}</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>{{f_close}}</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{{@strings}}</script>
+    <script src="/app.js?v=7" defer></script>
+  </body>
+</html>

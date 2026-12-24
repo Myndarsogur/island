@@ -1,0 +1,52 @@
+{
+ "lang": "is",
+ "name": "Íslenska",
+ "path": "/is/1627/",
+ "home": "/is/",
+ "links": [
+  [
+   "Frásagnirnar og sögukortið",
+   "https://myndarsogur.is/island/tyrkjaran/#frasagnir"
+  ],
+  [
+   "The raids in context, á ensku",
+   "https://myndarsogur.is/island/tyrkjaran/en/#samhengi"
+  ],
+  [
+   "Le raid corsaire de 1627, á frönsku",
+   "https://myndarsogur.is/island/tyrkjaran/fr/"
+  ],
+  [
+   "Að sjá 1627: rannsóknarhjálp fyrir teiknara",
+   "https://myndarsogur.is/island/tyrkjaran/rannsokn/"
+  ]
+ ],
+ "accounts": "https://myndarsogur.is/island/tyrkjaran/#frasagnir",
+ "t": {
+  "title": "Tyrkjaránið · Island Comics",
+  "description": "Myndasögur um ránin á Íslandi 1627, gerðar með teiknurum beggja vegna hafsins. Þær koma út 4. júlí 2027.",
+  "p_title": "Tyrkjaránið",
+  "p_skip": "Áfram í söguna",
+  "p_lead": "Sumarið 1627 rændu sjóræningjar frá Algeirsborg og Salé á Íslandi og tóku um 400 manns.",
+  "p_goal": "4. júlí 2027, 400 árum eftir ránið á Austfjörðum, gefum við út myndasögur um það. Sögurnar koma af Austfjörðum. Okkur langar að teikna þær með fólki frá stöðunum sem skipin komu frá og þeim sem þau náðu til.",
+  "p_choose": "Veldu frásögn",
+  "p_sea_title": "Sama hafið",
+  "y1_t": "Porto Santo og Madeira",
+  "y1_p": "Skip frá Algeirsborg ræna á eyjunum og taka hundruð manna.",
+  "y2_t": "Lanzarote",
+  "y2_p": "Skip frá Algeirsborg ræna á eyjunni. Hundruð manna eru tekin.",
+  "y3_t": "Ísland",
+  "y3_p": "Skip frá Salé kemur til Grindavíkur í júní. Í júlí ræna skip frá Algeirsborg á Austfjörðum og í Vestmannaeyjum.",
+  "y4_t": "Baltimore",
+  "y4_p": "Jan Janszoon frá Haarlem, sem stýrði Salé-skipinu til Íslands, rænir írska þorpið og tekur yfir hundrað manns.",
+  "p_sea_note": "Margir skipstjóranna voru Evrópumenn sem höfðu tekið íslam. Jan Janszoon var frá Haarlem, og foringinn frá Algeirsborg, Mórað Flaming í íslenskum heimildum, var líklega Murat Flamenco frá Antwerpen. Í Salé bjuggu margir múslimar sem höfðu verið reknir frá Spáni.",
+  "p_call_title": "Teiknaðu frásögn",
+  "p_call_p1": "Frásagnirnar eru þjóðsögur og heimildir af Austfjörðum, tengdar stöðum á sögukorti.",
+  "p_call_p2": "Veldu frásögn fyrir 17. janúar 2027 og sendu ritstjórninni stutta hugmynd. Verkinu á að skila 4. júní og myndasögurnar koma út saman 4. júlí 2027.",
+  "p_shores_title": "Báðum megin hafsins",
+  "p_shores_p1": "Heimildir okkar eru nær allar íslenskar og evrópskar. Okkur langar að heyra frá sagnfræðingum, teiknurum og lesendum í Alsír og Marokkó um hvernig þessir atburðir eru þekktir og sagðir þar, og frá fólki á hinum stöðunum sem skipin komu frá eða náðu til.",
+  "p_shores_p2": "Island Comics tengir myndasögur yfir hafið, milli ólíkra myndasöguheima. Ef þú teiknar, skrifar, gefur út eða heldur utan um myndasögur á einhverjum þessara staða, {link:skrifaðu okkur}.",
+  "p_footer": "{myndarsogur}, samstarfsaðili Island Comics á Íslandi, heldur utan um verkefnið.",
+  "p_f_where": "Hvar ertu?"
+ }
+}

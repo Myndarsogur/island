@@ -316,6 +316,10 @@ document.querySelectorAll("[data-send-open]").forEach((link) => {
     openSend();
   });
 });
+
+// A project page (e.g. /1627/) has no sea, only the window. Its messages are marked with the project
+// in the island field, so Stjórnborð shows "1627 · Algiers" instead of a bare place.
+const PROJECT = document.body.dataset.project || "";
 document.querySelectorAll("[data-send-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
 
 // One file at a time, straight to storage, so large PDFs go through and the bar can follow them.
@@ -336,7 +340,8 @@ form.addEventListener("submit", async (event) => {
   hideError();
   const field = (name) => form.elements[name].value;
   const body = {
-    nafn: field("nafn"), netfang: field("netfang"), eyja: field("eyja"), hvad: field("hvad"),
+    nafn: field("nafn"), netfang: field("netfang"), hvad: field("hvad"),
+    eyja: PROJECT ? `${PROJECT} · ${field("eyja").trim()}`.replace(/ · $/, "") : field("eyja"),
     hlekkur: field("hlekkur"), vefsida: field("vefsida"), tungumal: S.lang,
     skrar: chosen.map((item) => ({ nafn: item.file.name, tegund: item.type, staerd: item.file.size }))
   };
@@ -399,7 +404,7 @@ const later = (fn) => {
   }));
 };
 
-Promise.all([
+if (sea) Promise.all([
   fetch("/data/islands.json?v=7").then((r) => r.json()),
   fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {

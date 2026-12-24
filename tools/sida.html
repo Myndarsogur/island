@@ -14,7 +14,7 @@
     <link rel="canonical" href="{{@canonical}}" />
 {{@alternates}}
     <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=5" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=5" />
+    <link rel="stylesheet" href="/styles.css?v=6" />
   </head>
   <body>
     <a class="skip-link" href="#ocean">{{skip}}</a>
@@ -79,6 +79,17 @@
               <p>{{s4_p}}</p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section class="project" aria-labelledby="project-title">
+        <div class="wrap about__inner">
+          <h2 id="project-title">{{proj_title}}</h2>
+          <div>
+            <h3 class="project__name">{{proj_name}}</h3>
+            <p>{{proj_p}}</p>
+            <a class="button" href="{{@project}}">{{proj_link}}</a>
+          </div>
         </div>
       </section>
 
@@ -151,6 +162,6 @@
     </dialog>
 
     <script type="application/json" id="strings">{{@strings}}</script>
-    <script src="/app.js?v=6" defer></script>
+    <script src="/app.js?v=7" defer></script>
   </body>
 </html>
