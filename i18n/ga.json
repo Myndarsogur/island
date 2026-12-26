@@ -5,11 +5,11 @@
  "path": "/ga/",
  "t": {
   "title": "Island Comics · Greannáin ó oileáin an Atlantaigh",
-  "description": "Tá Island Comics ag lorg páirtí greannán amháin ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.",
+  "description": "Tá Island Comics ag lorg páirtithe greannán ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.",
   "skip": "Léim chuig na hoileáin",
   "eyebrow": "Comhoibriú greannán san Atlantach",
   "lead": "Greannáin ó oileáin an Atlantaigh, tarraingthe ag na daoine a chónaíonn orthu.",
-  "goal": "Táimid ag lorg páirtí greannán amháin ar gach oileán: ealaíontóir, scríbhneoir, foilsitheoir, féile, leabharlann nó scoil. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.",
+  "goal": "Táimid ag lorg páirtithe greannán ar gach oileán: ealaíontóirí, scríbhneoirí, foilsitheoirí, féilte, leabharlanna agus scoileanna. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.",
   "bring": "Tabhair d’oileán leat",
   "sail": "Seol síos an tAtlantach",
   "islands_title": "Na hoileáin",
@@ -88,7 +88,7 @@
   },
   "azores": {
    "name": "Na hAsóir",
-   "note": "Ár bpáirtí sna hAsóir: {partner}, féile greannán ar São Miguel."
+   "note": "Ár bpáirtithe sna hAsóir: {partner}, féile greannán ar São Miguel, agus {partner2} ar Pico."
   },
   "bermuda": {
    "name": "Beirmiúda"

@@ -5,11 +5,11 @@
  "path": "/",
  "t": {
   "title": "Island Comics · Comics from the islands of the Atlantic",
-  "description": "Island Comics is looking for one comics partner on every island of the Atlantic, to make an anthology with a story from each island.",
+  "description": "Island Comics is looking for comics partners on every island of the Atlantic, to make an anthology with a story from each island.",
   "skip": "Skip to the islands",
   "eyebrow": "An Atlantic comics collaboration",
   "lead": "Comics from the islands of the Atlantic, drawn by the people who live on them.",
-  "goal": "We are looking for one comics partner on every island: an artist, a writer, a publisher, a festival, a library or a school. Together we will make an anthology with a story from each island. When an island joins, we ink it in.",
+  "goal": "We are looking for comics partners on every island: artists, writers, publishers, festivals, libraries and schools. Together we will make an anthology with a story from each island. When an island joins, we ink it in.",
   "bring": "Bring your island",
   "sail": "Sail down the Atlantic",
   "islands_title": "The islands",
@@ -88,7 +88,7 @@
   },
   "azores": {
    "name": "Azores",
-   "note": "Our partner on the Azores is {partner}, a comics festival on São Miguel."
+   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, and {partner2} on Pico."
   },
   "bermuda": {
    "name": "Bermuda"

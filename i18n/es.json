@@ -5,11 +5,11 @@
  "path": "/es/",
  "t": {
   "title": "Island Comics · Cómics de las islas del Atlántico",
-  "description": "Island Comics busca un socio de cómic en cada isla del Atlántico para hacer una antología con una historia de cada isla.",
+  "description": "Island Comics busca socios de cómic en cada isla del Atlántico para hacer una antología con una historia de cada isla.",
   "skip": "Ir a las islas",
   "eyebrow": "Una colaboración de cómic en el Atlántico",
   "lead": "Cómics de las islas del Atlántico, dibujados por la gente que vive en ellas.",
-  "goal": "Buscamos un socio de cómic en cada isla: un artista, un guionista, una editorial, un festival, una biblioteca o una escuela. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.",
+  "goal": "Buscamos socios de cómic en cada isla: artistas, guionistas, editoriales, festivales, bibliotecas y escuelas. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.",
   "bring": "Trae tu isla",
   "sail": "Baja por el Atlántico",
   "islands_title": "Las islas",
@@ -87,7 +87,7 @@
   },
   "azores": {
    "name": "Azores",
-   "note": "Nuestro socio en las Azores es {partner}, un festival de cómic en São Miguel."
+   "note": "Nuestros socios en las Azores son {partner}, un festival de cómic en São Miguel, y {partner2}, en Pico."
   },
   "bermuda": {
    "name": "Bermudas"

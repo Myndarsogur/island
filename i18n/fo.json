@@ -5,11 +5,11 @@
  "path": "/fo/",
  "t": {
   "title": "Island Comics · Teknirøðir úr oyggjunum í Atlantshavinum",
-  "description": "Island Comics leitar eftir einum samstarvsfelaga innan teknirøðir á hvørjari oyggj í Atlantshavinum, fyri at gera eitt savnrit við einari søgu úr hvørjari oyggj.",
+  "description": "Island Comics leitar eftir samstarvsfeløgum innan teknirøðir á hvørjari oyggj í Atlantshavinum, fyri at gera eitt savnrit við einari søgu úr hvørjari oyggj.",
   "skip": "Beint til oyggjarnar",
   "eyebrow": "Eitt samstarv um teknirøðir í Atlantshavinum",
   "lead": "Teknirøðir úr oyggjunum í Atlantshavinum, teknaðar av fólkinum, sum býr har.",
-  "goal": "Vit leita eftir einum samstarvsfelaga innan teknirøðir á hvørjari oyggj: einum listafólki, einum rithøvundi, einum forlagi, einari hátíð, einum bókasavni ella einum skúla. Saman gera vit eitt savnrit við einari søgu úr hvørjari oyggj. Tá ið ein oyggj kemur við, fylla vit hana við bleki.",
+  "goal": "Vit leita eftir samstarvsfeløgum innan teknirøðir á hvørjari oyggj: listafólki, rithøvundum, forløgum, hátíðum, bókasøvnum og skúlum. Saman gera vit eitt savnrit við einari søgu úr hvørjari oyggj. Tá ið ein oyggj kemur við, fylla vit hana við bleki.",
   "bring": "Kom við tíni oyggj",
   "sail": "Sigl suður gjøgnum Atlantshavið",
   "islands_title": "Oyggjarnar",
@@ -89,7 +89,7 @@
   },
   "azores": {
    "name": "Azorurnar",
-   "note": "Okkara samstarvsfelagi á Azorunum er {partner}, ein teknirøðahátíð á São Miguel."
+   "note": "Okkara samstarvsfelagar á Azorunum eru {partner}, ein teknirøðahátíð á São Miguel, og {partner2} á Pico."
   },
   "bermuda": {
    "name": "Bermuda"

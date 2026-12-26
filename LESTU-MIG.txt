@@ -28,7 +28,9 @@ SKRÁR
   data/islands.json                heiti heimamanna, staða (home / connected / open),
                                    staðsetning í sjónum (y = röð niður, x = % á breidd,
                                    xm = hlið í síma) og stærð. Breyttu hér þegar eyja fær samstarfsaðila.
-                                   "partner": {name, url} gerir {partner} í texta eyjunnar að hlekk;
+                                   "partner": {name, url} gerir {partner} í texta eyjunnar að hlekk. Eyja má hafa
+                                   marga samstarfsaðila (eigandi, 26. des. 2026: „miklu frekar að hafa fleiri en færri“):
+                                   þá er "partner" listi og {partner2}, {partner3} … eru hlekkir á þann annan, þriðja …;
                                    {partner:orð} ræður orðmyndinni (hjá {partner:Myndarsögum}). Ísland hefur
                                    Myndarsögur sem samstarfsaðila en heldur almenna hnappnum „Write to us“.
                                    Nöfn og texti eyjanna eru í i18n/.

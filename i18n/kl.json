@@ -9,7 +9,7 @@
   "skip": "Qeqertanut ingerlaannarit",
   "eyebrow": "Atlantikumi titartakkanik oqaluttuanik suleqatigiinneq",
   "lead": "Titartakkanik oqaluttuat Atlantikumi qeqertanit, inunnit tassani najugaqartunit titartagaasut.",
-  "goal": "Qeqertami tamani suleqatissamik ataatsimik ujarlerpugut: eqqumiitsuliortoq, allattoq, naqiterisitsisartoq, nalliuttorsiorneq, atuagaateqarfik imaluunniit atuarfik. Suleqatigiilluta atuagaliorumaarpugut qeqertanit tamanit oqaluttuamik ataatsimik imalimmik. Qeqertaq ilanngukkaangat qernertumik qalipattarparput.",
+  "goal": "Qeqertami tamani suleqatissanik ujarlerpugut: eqqumiitsuliortoq, allattoq, naqiterisitsisartoq, nalliuttorsiorneq, atuagaateqarfik imaluunniit atuarfik. Suleqatigiilluta atuagaliorumaarpugut qeqertanit tamanit oqaluttuamik ataatsimik imalimmik. Qeqertaq ilanngukkaangat qernertumik qalipattarparput.",
   "bring": "Qeqertat ilanngukkit",
   "sail": "Atlantikukkut kujammut angalaarit",
   "islands_title": "Qeqertat",
@@ -88,7 +88,7 @@
   },
   "azores": {
    "name": "Azorerne",
-   "note": "Our partner on the Azores is {partner}, a comics festival on São Miguel."
+   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, and {partner2} on Pico."
   },
   "bermuda": {
    "name": "Bermuda"

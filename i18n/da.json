@@ -5,11 +5,11 @@
  "path": "/da/",
  "t": {
   "title": "Island Comics · Tegneserier fra øerne i Atlanterhavet",
-  "description": "Island Comics søger én tegneseriepartner på hver ø i Atlanterhavet for at lave en antologi med en historie fra hver ø.",
+  "description": "Island Comics søger tegneseriepartnere på hver ø i Atlanterhavet for at lave en antologi med en historie fra hver ø.",
   "skip": "Spring til øerne",
   "eyebrow": "Et tegneseriesamarbejde i Atlanterhavet",
   "lead": "Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.",
-  "goal": "Vi søger én tegneseriepartner på hver ø: en tegner, en forfatter, et forlag, en festival, et bibliotek eller en skole. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.",
+  "goal": "Vi søger tegneseriepartnere på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.",
   "bring": "Tag din ø med",
   "sail": "Sejl ned gennem Atlanterhavet",
   "islands_title": "Øerne",
@@ -88,7 +88,7 @@
   },
   "azores": {
    "name": "Azorerne",
-   "note": "Vores partner på Azorerne er {partner}, en tegneseriefestival på São Miguel."
+   "note": "Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, og {partner2} på Pico."
   },
   "bermuda": {
    "name": "Bermuda"

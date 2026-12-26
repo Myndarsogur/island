@@ -102,12 +102,14 @@ const render = () => {
       text.append(html("p", { class: "stop__local", lang: LOCAL_LANG[island.id] || "", text: island.local }));
     }
     text.append(html("p", { class: "stop__status", text: T[island.status] }));
-    // A partner island's note links the partner where it says {partner}, or {partner:words} where the sentence
-    // needs another form of the name (Icelandic "hjá {partner:Myndarsögum}").
-    const partner = island.partner
-      ? (wording) => html("a", { href: island.partner.url, rel: "noopener", text: wording || island.partner.name })
-      : "";
-    if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, { partner })));
+    // An island can have many partners: "partner" is one {name, url} or a list of them. The note links the first
+    // where it says {partner}, the second at {partner2} and so on, or {partner:words} where the sentence needs
+    // another form of the name (Icelandic "hjá {partner:Myndarsögum}").
+    const links = {};
+    [].concat(island.partner || []).forEach((p, i) => {
+      links[i ? `partner${i + 1}` : "partner"] = (wording) => html("a", { href: p.url, rel: "noopener", text: wording || p.name });
+    });
+    if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, links)));
     // Only Iceland, the home of the project, has the general button; every other island has its own.
     const general = island.id === "iceland";
     const label = !general && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
@@ -405,7 +407,7 @@ const later = (fn) => {
 };
 
 if (sea) Promise.all([
-  fetch("/data/islands.json?v=8").then((r) => r.json()),
+  fetch("/data/islands.json?v=9").then((r) => r.json()),
   fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;

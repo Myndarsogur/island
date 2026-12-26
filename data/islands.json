@@ -68,7 +68,10 @@
     "id": "azores",
     "local": "Açores",
     "status": "home",
-    "partner": { "name": "FLOP", "url": "https://silenciosonoro.pt/flop" },
+    "partner": [
+      { "name": "FLOP", "url": "https://silenciosonoro.pt/flop" },
+      { "name": "MiratecArts", "url": "https://www.miratecarts.com/" }
+    ],
     "y": 6.2,
     "x": 46,
     "xm": 70,

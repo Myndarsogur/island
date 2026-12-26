@@ -5,11 +5,11 @@
  "path": "/pt/",
  "t": {
   "title": "Island Comics · Banda desenhada das ilhas do Atlântico",
-  "description": "O Island Comics procura um parceiro de banda desenhada em cada ilha do Atlântico, para fazer uma antologia com uma história de cada ilha.",
+  "description": "O Island Comics procura parceiros de banda desenhada em cada ilha do Atlântico, para fazer uma antologia com uma história de cada ilha.",
   "skip": "Saltar para as ilhas",
   "eyebrow": "Uma colaboração de banda desenhada no Atlântico",
   "lead": "Banda desenhada das ilhas do Atlântico, desenhada por quem lá vive.",
-  "goal": "Procuramos um parceiro de banda desenhada em cada ilha: um artista, um escritor, uma editora, um festival, uma biblioteca ou uma escola. Juntos vamos fazer uma antologia com uma história de cada ilha. Quando uma ilha se junta a nós, enchemo-la de tinta.",
+  "goal": "Procuramos parceiros de banda desenhada em cada ilha: artistas, escritores, editoras, festivais, bibliotecas e escolas. Juntos vamos fazer uma antologia com uma história de cada ilha. Quando uma ilha se junta a nós, enchemo-la de tinta.",
   "bring": "Traga a sua ilha",
   "sail": "Desça o Atlântico connosco",
   "islands_title": "As ilhas",
@@ -87,7 +87,7 @@
   },
   "azores": {
    "name": "Açores",
-   "note": "O nosso parceiro nos Açores é o {partner}, festival de banda desenhada em São Miguel."
+   "note": "Os nossos parceiros nos Açores são o {partner}, festival de banda desenhada em São Miguel, e a {partner2}, no Pico."
   },
   "bermuda": {
    "name": "Bermudas"
