@@ -5,11 +5,11 @@
  "path": "/da/",
  "t": {
   "title": "Island Comics · Tegneserier fra øerne i Atlanterhavet",
-  "description": "Island Comics søger tegneseriepartnere på hver ø i Atlanterhavet for at lave en antologi med en historie fra hver ø.",
+  "description": "Island Comics søger tegneseriepartnere, mindst én på hver ø i Atlanterhavet, for at lave en antologi med en historie fra hver ø.",
   "skip": "Spring til øerne",
   "eyebrow": "Et tegneseriesamarbejde i Atlanterhavet",
   "lead": "Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.",
-  "goal": "Vi søger tegneseriepartnere på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.",
+  "goal": "Vi søger tegneseriepartnere, mindst én på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.",
   "bring": "Tag din ø med",
   "sail": "Sejl ned gennem Atlanterhavet",
   "islands_title": "Øerne",
@@ -18,6 +18,14 @@
   "open": "Søger en partner",
   "tally": "{n} øer. Partner om bord: {home}. Forbundet: {connected}. Søger en partner: {open}.",
   "missing": "Mangler din ø? {link:Skriv til os}, så sætter vi den på kortet.",
+  "partners_open": "Vores partnere",
+  "partners_title": "Partnere i Island Comics",
+  "partners_lead": "Festivaler, forlag, biblioteker og foreninger rundt om Atlanterhavet, som arbejder sammen med os. Vi søger mindst én partner på hver ø, og jo flere, jo bedre.",
+  "partners_more": "Kender du en festival, et bibliotek, et forlag eller en tegner på din ø? {link:Skriv til os}.",
+  "kind_festival": "Tegneseriefestival",
+  "kind_publisher": "Tegneserieforlag",
+  "kind_association": "Tegneserieforening og forlag",
+  "kind_arts": "Kunstforening",
   "how_title": "Sådan foregår det",
   "s1_t": "Sig hej",
   "s1_p": "Fortæl os, hvem du er, hvilken ø du bor på, og hvad du laver med tegneserier. Én besked er nok.",
@@ -65,11 +73,11 @@
  "islands": {
   "greenland": {
    "name": "Grønland",
-   "note": "Vores Arctic Comics-projekt har allerede partnere i Nuuk og Narsaq. Vi vil også meget gerne have grønlandske tegnere med i antologien."
+   "note": "Vores partner i Grønland er {partner}, landsbibliotekets tegneseriefestival i Nuuk i efteråret 2027."
   },
   "iceland": {
    "name": "Island",
-   "note": "Island Comics begynder her, hos {partner}, en uafhængig tegneserieforening og et forlag i Reykjavík."
+   "note": "Island Comics begynder her, hos {partner} i Reykjavík og {partner2}."
   },
   "faroe": {
    "name": "Færøerne"

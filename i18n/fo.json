@@ -5,11 +5,11 @@
  "path": "/fo/",
  "t": {
   "title": "Island Comics · Teknirøðir úr oyggjunum í Atlantshavinum",
-  "description": "Island Comics leitar eftir samstarvsfeløgum innan teknirøðir á hvørjari oyggj í Atlantshavinum, fyri at gera eitt savnrit við einari søgu úr hvørjari oyggj.",
+  "description": "Island Comics leitar eftir samstarvsfeløgum innan teknirøðir, í minsta lagi einum á hvørjari oyggj í Atlantshavinum, fyri at gera eitt savnrit við einari søgu úr hvørjari oyggj.",
   "skip": "Beint til oyggjarnar",
   "eyebrow": "Eitt samstarv um teknirøðir í Atlantshavinum",
   "lead": "Teknirøðir úr oyggjunum í Atlantshavinum, teknaðar av fólkinum, sum býr har.",
-  "goal": "Vit leita eftir samstarvsfeløgum innan teknirøðir á hvørjari oyggj: listafólki, rithøvundum, forløgum, hátíðum, bókasøvnum og skúlum. Saman gera vit eitt savnrit við einari søgu úr hvørjari oyggj. Tá ið ein oyggj kemur við, fylla vit hana við bleki.",
+  "goal": "Vit leita eftir samstarvsfeløgum innan teknirøðir, í minsta lagi einum á hvørjari oyggj: listafólki, rithøvundum, forløgum, hátíðum, bókasøvnum og skúlum. Saman gera vit eitt savnrit við einari søgu úr hvørjari oyggj. Tá ið ein oyggj kemur við, fylla vit hana við bleki.",
   "bring": "Kom við tíni oyggj",
   "sail": "Sigl suður gjøgnum Atlantshavið",
   "islands_title": "Oyggjarnar",
@@ -18,6 +18,14 @@
   "open": "Leita eftir samstarvsfelaga",
   "tally": "{n} oyggjar. Samstarvsfelagi umborð: {home}. Tengdar: {connected}. Leita eftir samstarvsfelaga: {open}.",
   "missing": "Vantar tína oyggj? {link:Skriva til okkara}, so seta vit hana á kortið.",
+  "partners_open": "Okkara samstarvsfelagar",
+  "partners_title": "Samstarvsfelagar í Island Comics",
+  "partners_lead": "Hátíðir, forløg, bókasøvn og feløg kring Atlantshavið, sum arbeiða saman við okkum. Vit leita eftir í minsta lagi einum samstarvsfelaga á hvørjari oyggj, og tess fleiri, tess betri.",
+  "partners_more": "Kennir tú eina hátíð, eitt bókasavn, eitt forlag ella listafólk á tínari oyggj? {link:Skriva okkum}.",
+  "kind_festival": "Teknirøðahátíð",
+  "kind_publisher": "Teknirøðaforlag",
+  "kind_association": "Teknirøðafelag og forlag",
+  "kind_arts": "Listafelag",
   "how_title": "Soleiðis virkar tað",
   "s1_t": "Sig hey",
   "s1_p": "Sig okkum, hvør tú ert, hvørjari oyggj tú býrt á, og hvat tú gert við teknirøðir. Eitt boð er nóg mikið.",
@@ -66,11 +74,11 @@
  "islands": {
   "greenland": {
    "name": "Grønland",
-   "note": "Arctic Comics-verkætlan okkara hevur longu samstarvsfelagar í Nuuk og Narsaq. Vit vilja eisini fegin hava grønlendsk listafólk í savnritinum."
+   "note": "Okkara samstarvsfelagi í Grønlandi er {partner}, teknirøðahátíð landsbókasavnsins í Nuuk á heysti 2027."
   },
   "iceland": {
    "name": "Ísland",
-   "note": "Island Comics byrjar her, hjá {partner}, einum sjálvstøðugum teknirøðafelag og forlag í Reykjavík."
+   "note": "Island Comics byrjar her, hjá {partner} í Reykjavík og {partner2}."
   },
   "faroe": {
    "name": "Føroyar"

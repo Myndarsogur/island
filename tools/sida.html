@@ -14,7 +14,7 @@
     <link rel="canonical" href="{{@canonical}}" />
 {{@alternates}}
     <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=7" />
+    <link rel="stylesheet" href="/styles.css?v=8" />
   </head>
   <body>
     <a class="skip-link" href="#ocean">{{skip}}</a>
@@ -28,6 +28,7 @@
         <p class="goal">{{goal}}</p>
         <div class="actions">
           <a class="button button--ink" data-send-open href="mailto:myndarsogur@gmail.com">{{bring}}</a>
+          <button class="button" type="button" data-partners-open>{{partners_open}}</button>
           <a class="button" href="#ocean">{{sail}}</a>
         </div>
       </div>
@@ -37,11 +38,11 @@
       <section class="ocean" id="ocean" aria-labelledby="ocean-title">
         <div class="ocean__head wrap">
           <h2 id="ocean-title">{{islands_title}}</h2>
-          <p class="tally" data-tally></p>
+          <p class="tally"><span data-tally></span> <button class="tally__partners" type="button" data-partners-open>{{partners_open}}</button></p>
           <ul class="legend">
-            <li><span class="key key--home" aria-hidden="true"></span> {{home}}</li>
-            <li><span class="key key--connected" aria-hidden="true"></span> {{connected}}</li>
-            <li><span class="key key--open" aria-hidden="true"></span> {{open}}</li>
+            <li data-legend="home"><span class="key key--home" aria-hidden="true"></span> {{home}}</li>
+            <li data-legend="connected"><span class="key key--connected" aria-hidden="true"></span> {{connected}}</li>
+            <li data-legend="open"><span class="key key--open" aria-hidden="true"></span> {{open}}</li>
           </ul>
         </div>
 
@@ -161,7 +162,17 @@
       </div>
     </dialog>
 
+    <dialog class="send partners" data-partners aria-labelledby="partners-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-partners-close>{{f_close}}</button>
+        <h2 id="partners-title">{{partners_title}}</h2>
+        <p class="partners__lead">{{partners_lead}}</p>
+        <div class="partners__islands" data-partner-list></div>
+        <p class="partners__more">{{partners_more}}</p>
+      </div>
+    </dialog>
+
     <script type="application/json" id="strings">{{@strings}}</script>
-    <script src="/app.js?v=9" defer></script>
+    <script src="/app.js?v=10" defer></script>
   </body>
 </html>

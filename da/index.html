@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Island Comics · Tegneserier fra øerne i Atlanterhavet</title>
-    <meta name="description" content="Island Comics søger tegneseriepartnere på hver ø i Atlanterhavet for at lave en antologi med en historie fra hver ø." />
+    <meta name="description" content="Island Comics søger tegneseriepartnere, mindst én på hver ø i Atlanterhavet, for at lave en antologi med en historie fra hver ø." />
     <meta property="og:title" content="Island Comics" />
     <meta property="og:description" content="Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der." />
     <meta property="og:url" content="https://islandcomics.org/da/" />
@@ -22,7 +22,7 @@
     <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/" />
     <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/" />
     <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=7" />
+    <link rel="stylesheet" href="/styles.css?v=8" />
   </head>
   <body>
     <a class="skip-link" href="#ocean">Spring til øerne</a>
@@ -44,9 +44,10 @@
         <p class="eyebrow">Et tegneseriesamarbejde i Atlanterhavet</p>
         <h1>Island Comics</h1>
         <p class="lead">Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.</p>
-        <p class="goal">Vi søger tegneseriepartnere på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.</p>
+        <p class="goal">Vi søger tegneseriepartnere, mindst én på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.</p>
         <div class="actions">
           <a class="button button--ink" data-send-open href="mailto:myndarsogur@gmail.com">Tag din ø med</a>
+          <button class="button" type="button" data-partners-open>Vores partnere</button>
           <a class="button" href="#ocean">Sejl ned gennem Atlanterhavet</a>
         </div>
       </div>
@@ -56,11 +57,11 @@
       <section class="ocean" id="ocean" aria-labelledby="ocean-title">
         <div class="ocean__head wrap">
           <h2 id="ocean-title">Øerne</h2>
-          <p class="tally" data-tally></p>
+          <p class="tally"><span data-tally></span> <button class="tally__partners" type="button" data-partners-open>Vores partnere</button></p>
           <ul class="legend">
-            <li><span class="key key--home" aria-hidden="true"></span> Partner om bord</li>
-            <li><span class="key key--connected" aria-hidden="true"></span> Forbundet</li>
-            <li><span class="key key--open" aria-hidden="true"></span> Søger en partner</li>
+            <li data-legend="home"><span class="key key--home" aria-hidden="true"></span> Partner om bord</li>
+            <li data-legend="connected"><span class="key key--connected" aria-hidden="true"></span> Forbundet</li>
+            <li data-legend="open"><span class="key key--open" aria-hidden="true"></span> Søger en partner</li>
           </ul>
         </div>
 
@@ -180,7 +181,17 @@
       </div>
     </dialog>
 
-    <script type="application/json" id="strings">{"lang":"da","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Tegneserier fra øerne i Atlanterhavet","description":"Island Comics søger tegneseriepartnere på hver ø i Atlanterhavet for at lave en antologi med en historie fra hver ø.","skip":"Spring til øerne","eyebrow":"Et tegneseriesamarbejde i Atlanterhavet","lead":"Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.","goal":"Vi søger tegneseriepartnere på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.","bring":"Tag din ø med","sail":"Sejl ned gennem Atlanterhavet","islands_title":"Øerne","home":"Partner om bord","connected":"Forbundet","open":"Søger en partner","tally":"{n} øer. Partner om bord: {home}. Forbundet: {connected}. Søger en partner: {open}.","missing":"Mangler din ø? {link:Skriv til os}, så sætter vi den på kortet.","how_title":"Sådan foregår det","s1_t":"Sig hej","s1_p":"Fortæl os, hvem du er, hvilken ø du bor på, og hvad du laver med tegneserier. Én besked er nok.","s2_t":"Byt et par tegneserier","s2_p":"Vi sender en håndfuld tegneserier fra Island, og du vælger nogle stykker fra din ø, så vi alle kan se, hvad de andre laver.","s3_t":"Tegn din ø","s3_p":"Tegnere på hver ø laver en kort tegneserie om et sted, de kender: en historie, et sagn eller en helt almindelig dag.","s4_t":"Én bog, mange øer","s4_p":"Historierne samles i Island Comics-antologien, med én fra hver ø.","proj_title":"Et partnerprojekt","proj_name":"The 1627 Corsair Raid","proj_p":"Tegneserier om korsarernes angreb på Island i 1627, som udkommer den 4. juli 2027. Vi vil gerne lave dem med tegnere fra de steder, skibene kom fra, og de steder, de nåede.","proj_link":"Om projektet (på engelsk)","about_title":"Hvem vi er","about_p1":"Island Comics drives af {myndarsogur}, en uafhængig tegneserieforening og et forlag i Reykjavík på Island. Vores søsterprojekt, {arctic}, samler tegneserier fra det høje nord.","about_p2":"Skriv til os på {email}.","footer_right":"Øernes omrids fra {ne} og {osm}. Ikke målfast.","lang_label":"Sprog","write_home":"Skriv til os","write_island":"Skriv til os om {name}","equator":"Ækvator","load_error":"Øerne kunne ikke indlæses. Prøv igen senere.","form_title":"Tag din ø med","f_name":"Dit navn","f_email":"E-mail","f_island":"Din ø","f_what":"Hvad har du lyst til at lave?","f_work":"Dit arbejde","f_files":"Tilføj filer","f_files_note":"Billeder eller PDF, op til 90 MB pr. fil.","f_link":"Link til dit arbejde","f_remove":"Fjern","f_send":"Send","f_close":"Luk","thanks_t":"Tak!","thanks_p":"Din besked er nået frem. Vi skriver tilbage til {address}.","err_send":"Noget gik galt. Prøv igen, eller skriv til {email}.","err_big":"Det er for meget. Hver fil må højst fylde 90 MB og alle tilsammen 300 MB.","err_type":"Send billeder (JPG, PNG, WebP, GIF, TIFF, HEIC) eller PDF-filer.","err_count":"Du kan sende op til 8 filer.","err_often":"Der er kommet mange beskeder herfra den sidste time. Prøv igen lidt senere.","err_link":"Tjek venligst linket.","err_partial":"Din besked er nået frem, men ikke alle filerne. Du kan sende et link i stedet."},"islands":{"greenland":{"name":"Grønland","note":"Vores Arctic Comics-projekt har allerede partnere i Nuuk og Narsaq. Vi vil også meget gerne have grønlandske tegnere med i antologien."},"iceland":{"name":"Island","note":"Island Comics begynder her, hos {partner}, en uafhængig tegneserieforening og et forlag i Reykjavík."},"faroe":{"name":"Færøerne"},"shetland":{"name":"Shetland"},"orkney":{"name":"Orkney"},"achill":{"name":"Achill"},"aran":{"name":"Aranøerne"},"azores":{"name":"Azorerne","note":"Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, og {partner2} på Pico."},"bermuda":{"name":"Bermuda"},"madeira":{"name":"Madeira","note":"Vores partner på Madeira er {partner}, et tegneserieforlag i Funchal."},"canary":{"name":"De Kanariske Øer"},"cabo-verde":{"name":"Kap Verde"},"sao-tome":{"name":"São Tomé og Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
-    <script src="/app.js?v=9" defer></script>
+    <dialog class="send partners" data-partners aria-labelledby="partners-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-partners-close>Luk</button>
+        <h2 id="partners-title">Partnere i Island Comics</h2>
+        <p class="partners__lead">Festivaler, forlag, biblioteker og foreninger rundt om Atlanterhavet, som arbejder sammen med os. Vi søger mindst én partner på hver ø, og jo flere, jo bedre.</p>
+        <div class="partners__islands" data-partner-list></div>
+        <p class="partners__more">Kender du en festival, et bibliotek, et forlag eller en tegner på din ø? <a data-send-open href="mailto:myndarsogur@gmail.com">Skriv til os</a>.</p>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"da","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Tegneserier fra øerne i Atlanterhavet","description":"Island Comics søger tegneseriepartnere, mindst én på hver ø i Atlanterhavet, for at lave en antologi med en historie fra hver ø.","skip":"Spring til øerne","eyebrow":"Et tegneseriesamarbejde i Atlanterhavet","lead":"Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.","goal":"Vi søger tegneseriepartnere, mindst én på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.","bring":"Tag din ø med","sail":"Sejl ned gennem Atlanterhavet","islands_title":"Øerne","home":"Partner om bord","connected":"Forbundet","open":"Søger en partner","tally":"{n} øer. Partner om bord: {home}. Forbundet: {connected}. Søger en partner: {open}.","missing":"Mangler din ø? {link:Skriv til os}, så sætter vi den på kortet.","partners_open":"Vores partnere","partners_title":"Partnere i Island Comics","partners_lead":"Festivaler, forlag, biblioteker og foreninger rundt om Atlanterhavet, som arbejder sammen med os. Vi søger mindst én partner på hver ø, og jo flere, jo bedre.","partners_more":"Kender du en festival, et bibliotek, et forlag eller en tegner på din ø? {link:Skriv til os}.","kind_festival":"Tegneseriefestival","kind_publisher":"Tegneserieforlag","kind_association":"Tegneserieforening og forlag","kind_arts":"Kunstforening","how_title":"Sådan foregår det","s1_t":"Sig hej","s1_p":"Fortæl os, hvem du er, hvilken ø du bor på, og hvad du laver med tegneserier. Én besked er nok.","s2_t":"Byt et par tegneserier","s2_p":"Vi sender en håndfuld tegneserier fra Island, og du vælger nogle stykker fra din ø, så vi alle kan se, hvad de andre laver.","s3_t":"Tegn din ø","s3_p":"Tegnere på hver ø laver en kort tegneserie om et sted, de kender: en historie, et sagn eller en helt almindelig dag.","s4_t":"Én bog, mange øer","s4_p":"Historierne samles i Island Comics-antologien, med én fra hver ø.","proj_title":"Et partnerprojekt","proj_name":"The 1627 Corsair Raid","proj_p":"Tegneserier om korsarernes angreb på Island i 1627, som udkommer den 4. juli 2027. Vi vil gerne lave dem med tegnere fra de steder, skibene kom fra, og de steder, de nåede.","proj_link":"Om projektet (på engelsk)","about_title":"Hvem vi er","about_p1":"Island Comics drives af {myndarsogur}, en uafhængig tegneserieforening og et forlag i Reykjavík på Island. Vores søsterprojekt, {arctic}, samler tegneserier fra det høje nord.","about_p2":"Skriv til os på {email}.","footer_right":"Øernes omrids fra {ne} og {osm}. Ikke målfast.","lang_label":"Sprog","write_home":"Skriv til os","write_island":"Skriv til os om {name}","equator":"Ækvator","load_error":"Øerne kunne ikke indlæses. Prøv igen senere.","form_title":"Tag din ø med","f_name":"Dit navn","f_email":"E-mail","f_island":"Din ø","f_what":"Hvad har du lyst til at lave?","f_work":"Dit arbejde","f_files":"Tilføj filer","f_files_note":"Billeder eller PDF, op til 90 MB pr. fil.","f_link":"Link til dit arbejde","f_remove":"Fjern","f_send":"Send","f_close":"Luk","thanks_t":"Tak!","thanks_p":"Din besked er nået frem. Vi skriver tilbage til {address}.","err_send":"Noget gik galt. Prøv igen, eller skriv til {email}.","err_big":"Det er for meget. Hver fil må højst fylde 90 MB og alle tilsammen 300 MB.","err_type":"Send billeder (JPG, PNG, WebP, GIF, TIFF, HEIC) eller PDF-filer.","err_count":"Du kan sende op til 8 filer.","err_often":"Der er kommet mange beskeder herfra den sidste time. Prøv igen lidt senere.","err_link":"Tjek venligst linket.","err_partial":"Din besked er nået frem, men ikke alle filerne. Du kan sende et link i stedet."},"islands":{"greenland":{"name":"Grønland","note":"Vores partner i Grønland er {partner}, landsbibliotekets tegneseriefestival i Nuuk i efteråret 2027."},"iceland":{"name":"Island","note":"Island Comics begynder her, hos {partner} i Reykjavík og {partner2}."},"faroe":{"name":"Færøerne"},"shetland":{"name":"Shetland"},"orkney":{"name":"Orkney"},"achill":{"name":"Achill"},"aran":{"name":"Aranøerne"},"azores":{"name":"Azorerne","note":"Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, og {partner2} på Pico."},"bermuda":{"name":"Bermuda"},"madeira":{"name":"Madeira","note":"Vores partner på Madeira er {partner}, et tegneserieforlag i Funchal."},"canary":{"name":"De Kanariske Øer"},"cabo-verde":{"name":"Kap Verde"},"sao-tome":{"name":"São Tomé og Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=10" defer></script>
   </body>
 </html>

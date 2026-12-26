@@ -5,11 +5,11 @@
  "path": "/es/",
  "t": {
   "title": "Island Comics · Cómics de las islas del Atlántico",
-  "description": "Island Comics busca socios de cómic en cada isla del Atlántico para hacer una antología con una historia de cada isla.",
+  "description": "Island Comics busca socios de cómic, al menos uno en cada isla del Atlántico, para hacer una antología con una historia de cada isla.",
   "skip": "Ir a las islas",
   "eyebrow": "Una colaboración de cómic en el Atlántico",
   "lead": "Cómics de las islas del Atlántico, dibujados por la gente que vive en ellas.",
-  "goal": "Buscamos socios de cómic en cada isla: artistas, guionistas, editoriales, festivales, bibliotecas y escuelas. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.",
+  "goal": "Buscamos socios de cómic, al menos uno en cada isla: artistas, guionistas, editoriales, festivales, bibliotecas y escuelas. Juntos haremos una antología con una historia de cada isla. Cuando una isla se une, la entintamos.",
   "bring": "Trae tu isla",
   "sail": "Baja por el Atlántico",
   "islands_title": "Las islas",
@@ -18,6 +18,14 @@
   "open": "Buscamos socio",
   "tally": "{n} islas. Socio a bordo: {home}. Conectadas: {connected}. Buscamos socio: {open}.",
   "missing": "¿Falta tu isla? {link:Escríbenos} y la añadimos al mapa.",
+  "partners_open": "Nuestros socios",
+  "partners_title": "Socios de Island Comics",
+  "partners_lead": "Festivales, editoriales, bibliotecas y asociaciones de todo el Atlántico que trabajan con nosotros. Buscamos al menos un socio en cada isla, y cuantos más, mejor.",
+  "partners_more": "¿Conoces un festival, una biblioteca, una editorial o un artista en tu isla? {link:Escríbenos}.",
+  "kind_festival": "Festival de cómic",
+  "kind_publisher": "Editorial de cómic",
+  "kind_association": "Asociación y editorial de cómic",
+  "kind_arts": "Asociación cultural",
   "how_title": "Cómo funciona",
   "s1_t": "Saluda",
   "s1_p": "Cuéntanos quién eres, en qué isla vives y qué haces con el cómic. Basta con un mensaje.",
@@ -64,11 +72,11 @@
  "islands": {
   "greenland": {
    "name": "Groenlandia",
-   "note": "Nuestro proyecto Arctic Comics ya tiene socios en Nuuk y Narsaq. Nos encantaría tener también artistas groenlandeses en la antología."
+   "note": "Nuestro socio en Groenlandia es {partner}, el festival de cómic de la biblioteca nacional en Nuuk, en otoño de 2027."
   },
   "iceland": {
    "name": "Islandia",
-   "note": "Island Comics empieza aquí, con {partner}, una asociación y editorial independiente de cómic en Reikiavik."
+   "note": "Island Comics empieza aquí, con {partner}, en Reikiavik, y {partner2}."
   },
   "faroe": {
    "name": "Islas Feroe"

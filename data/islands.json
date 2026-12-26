@@ -2,20 +2,41 @@
   {
     "id": "greenland",
     "local": "Kalaallit Nunaat",
-    "status": "connected",
+    "status": "home",
     "y": 0.55,
     "x": 22,
     "xm": 30,
-    "size": 1.35
+    "size": 1.35,
+    "partner": [
+      {
+        "name": "Kalaallit Comics 2027",
+        "url": "https://www.katak.gl/",
+        "kind": "festival",
+        "place": "Nuuk"
+      }
+    ]
   },
   {
     "id": "iceland",
     "local": "Ísland",
     "status": "home",
-    "partner": {
-      "name": "Myndarsögur",
-      "url": "https://myndarsogur.is/"
-    },
+    "partner": [
+      {
+        "name": "Myndarsögur",
+        "url": "https://myndarsogur.is/",
+        "kind": "association",
+        "place": "Reykjavík"
+      },
+      {
+        "name": {
+          "en": "Siglufjörður Comics Festival",
+          "is": "Myndasöguhátíð Siglufjarðar"
+        },
+        "url": "https://comicsfestival.is/",
+        "kind": "festival",
+        "place": "Siglufjörður"
+      }
+    ],
     "y": 1.25,
     "x": 55,
     "xm": 70,
@@ -69,8 +90,18 @@
     "local": "Açores",
     "status": "home",
     "partner": [
-      { "name": "FLOP", "url": "https://silenciosonoro.pt/flop" },
-      { "name": "MiratecArts", "url": "https://www.miratecarts.com/" }
+      {
+        "name": "FLOP",
+        "url": "https://silenciosonoro.pt/flop",
+        "kind": "festival",
+        "place": "São Miguel"
+      },
+      {
+        "name": "MiratecArts",
+        "url": "https://www.miratecarts.com/",
+        "kind": "arts",
+        "place": "Pico"
+      }
     ],
     "y": 6.2,
     "x": 46,
@@ -88,7 +119,14 @@
   {
     "id": "madeira",
     "status": "home",
-    "partner": { "name": "Sétima Dimensão", "url": "https://www.setimadimensao.com" },
+    "partner": [
+      {
+        "name": "Sétima Dimensão",
+        "url": "https://www.setimadimensao.com",
+        "kind": "publisher",
+        "place": "Funchal"
+      }
+    ],
     "y": 7.7,
     "x": 70,
     "xm": 70,

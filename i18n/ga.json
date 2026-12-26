@@ -5,11 +5,11 @@
  "path": "/ga/",
  "t": {
   "title": "Island Comics · Greannáin ó oileáin an Atlantaigh",
-  "description": "Tá Island Comics ag lorg páirtithe greannán ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.",
+  "description": "Tá Island Comics ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.",
   "skip": "Léim chuig na hoileáin",
   "eyebrow": "Comhoibriú greannán san Atlantach",
   "lead": "Greannáin ó oileáin an Atlantaigh, tarraingthe ag na daoine a chónaíonn orthu.",
-  "goal": "Táimid ag lorg páirtithe greannán ar gach oileán: ealaíontóirí, scríbhneoirí, foilsitheoirí, féilte, leabharlanna agus scoileanna. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.",
+  "goal": "Táimid ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán: ealaíontóirí, scríbhneoirí, foilsitheoirí, féilte, leabharlanna agus scoileanna. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.",
   "bring": "Tabhair d’oileán leat",
   "sail": "Seol síos an tAtlantach",
   "islands_title": "Na hoileáin",
@@ -18,6 +18,14 @@
   "open": "Ag lorg páirtí",
   "tally": "{n} oileán. Páirtí ar bord: {home}. Ceangailte: {connected}. Ag lorg páirtí: {open}.",
   "missing": "An bhfuil d’oileán in easnamh? {link:Scríobh chugainn} agus cuirfimid ar an léarscáil é.",
+  "partners_open": "Ár bpáirtithe",
+  "partners_title": "Páirtithe Island Comics",
+  "partners_lead": "Féilte, foilsitheoirí, leabharlanna agus cumainn timpeall an Atlantaigh a oibríonn linn. Táimid ag lorg páirtí amháin ar a laghad ar gach oileán, agus dá mhéad is ea is fearr.",
+  "partners_more": "An bhfuil aithne agat ar fhéile, ar leabharlann, ar fhoilsitheoir nó ar ealaíontóir ar d'oileán? {link:Scríobh chugainn}.",
+  "kind_festival": "Féile greannán",
+  "kind_publisher": "Foilsitheoir greannán",
+  "kind_association": "Cumann agus foilsitheoir greannán",
+  "kind_arts": "Eagraíocht ealaíon",
   "how_title": "Conas a oibríonn sé",
   "s1_t": "Abair haló",
   "s1_p": "Inis dúinn cé thú féin, cén t-oileán ina gcónaíonn tú agus cad a dhéanann tú le greannáin. Is leor teachtaireacht amháin.",
@@ -65,11 +73,11 @@
  "islands": {
   "greenland": {
    "name": "An Ghraonlainn",
-   "note": "Tá páirtithe ag ár dtionscadal Arctic Comics cheana féin in Nuuk agus i Narsaq. Ba bhreá linn ealaíontóirí ón nGraonlainn sa díolaim freisin."
+   "note": "Ár bpáirtí sa Ghraonlainn: {partner}, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027."
   },
   "iceland": {
    "name": "An Íoslainn",
-   "note": "Tosaíonn Island Comics anseo, le {partner}, cumann agus foilsitheoir neamhspleách greannán i Reykjavík."
+   "note": "Tosaíonn Island Comics anseo, le {partner} i Reykjavík agus {partner2}."
   },
   "faroe": {
    "name": "Oileáin Fharó"

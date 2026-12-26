@@ -5,11 +5,11 @@
  "path": "/",
  "t": {
   "title": "Island Comics · Comics from the islands of the Atlantic",
-  "description": "Island Comics is looking for comics partners on every island of the Atlantic, to make an anthology with a story from each island.",
+  "description": "Island Comics is looking for comics partners, at least one on every island of the Atlantic, to make an anthology with a story from each island.",
   "skip": "Skip to the islands",
   "eyebrow": "An Atlantic comics collaboration",
   "lead": "Comics from the islands of the Atlantic, drawn by the people who live on them.",
-  "goal": "We are looking for comics partners on every island: artists, writers, publishers, festivals, libraries and schools. Together we will make an anthology with a story from each island. When an island joins, we ink it in.",
+  "goal": "We are looking for comics partners, at least one on every island: artists, writers, publishers, festivals, libraries and schools. Together we will make an anthology with a story from each island. When an island joins, we ink it in.",
   "bring": "Bring your island",
   "sail": "Sail down the Atlantic",
   "islands_title": "The islands",
@@ -18,6 +18,14 @@
   "open": "Looking for a partner",
   "tally": "{n} islands. Partner on board: {home}. Connected: {connected}. Looking for a partner: {open}.",
   "missing": "Is your island missing? {link:Write to us} and we will add it to the map.",
+  "partners_open": "Our partners",
+  "partners_title": "Partners in Island Comics",
+  "partners_lead": "Festivals, publishers, libraries and associations around the Atlantic who work with us. We look for at least one partner on every island, and the more the better.",
+  "partners_more": "Do you know a festival, library, publisher or artist on your island? {link:Write to us}.",
+  "kind_festival": "Comics festival",
+  "kind_publisher": "Comics publisher",
+  "kind_association": "Comics association and publisher",
+  "kind_arts": "Arts organisation",
   "how_title": "How it works",
   "s1_t": "Say hello",
   "s1_p": "Tell us who you are, which island you are on and what you do with comics. One message is enough.",
@@ -65,11 +73,11 @@
  "islands": {
   "greenland": {
    "name": "Greenland",
-   "note": "Our Arctic Comics project already has partners in Nuuk and Narsaq. We would love Greenlandic artists in the anthology too."
+   "note": "Our partner on Greenland is {partner}, the national library's comics festival in Nuuk in autumn 2027."
   },
   "iceland": {
    "name": "Iceland",
-   "note": "Island Comics starts here, with {partner}, an independent comics association and publisher in Reykjavík."
+   "note": "Island Comics starts here, with {partner} in Reykjavík and {partner2}."
   },
   "faroe": {
    "name": "Faroe Islands"

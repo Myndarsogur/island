@@ -101,6 +101,7 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
   display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px;
 }
 .legend li { display: flex; align-items: center; gap: 8px; }
+.legend li[hidden] { display: none; }
 .key {
   width: 24px; height: 16px; border: 1.5px solid var(--ink);
   border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; background: var(--sheet);
@@ -206,6 +207,20 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 .footer { border-top: 2px solid var(--ink); padding: 26px 0 40px; color: var(--sea-ink); font-size: 13px; }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 .footer p { margin: 0; }
+
+/* The window: all our partners, island by island */
+.partners__lead { margin: 0 0 22px; font-size: 16px; line-height: 1.45; }
+.partners__island { margin: 0; padding: 14px 0 16px; border-top: 2px dashed var(--sea-ink); }
+.partners__island h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.1; }
+.partners__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.partners__list a { font-weight: 700; font-size: 17px; text-underline-offset: 3px; }
+.partners__kind { display: block; margin-top: 2px; color: var(--sea-ink); font-size: 14px; }
+.partners__more { margin: 6px 0 0; padding-top: 16px; border-top: 2px dashed var(--sea-ink); font-size: 15px; }
+.tally__partners {
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  font: 700 16px ui-rounded, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px;
+}
+.tally__partners:hover { text-decoration-style: wavy; text-decoration-color: var(--signal); }
 
 /* The window: bring your island */
 .send {

@@ -5,11 +5,11 @@
  "path": "/pt/",
  "t": {
   "title": "Island Comics · Banda desenhada das ilhas do Atlântico",
-  "description": "O Island Comics procura parceiros de banda desenhada em cada ilha do Atlântico, para fazer uma antologia com uma história de cada ilha.",
+  "description": "O Island Comics procura parceiros de banda desenhada, pelo menos um em cada ilha do Atlântico, para fazer uma antologia com uma história de cada ilha.",
   "skip": "Saltar para as ilhas",
   "eyebrow": "Uma colaboração de banda desenhada no Atlântico",
   "lead": "Banda desenhada das ilhas do Atlântico, desenhada por quem lá vive.",
-  "goal": "Procuramos parceiros de banda desenhada em cada ilha: artistas, escritores, editoras, festivais, bibliotecas e escolas. Juntos vamos fazer uma antologia com uma história de cada ilha. Quando uma ilha se junta a nós, enchemo-la de tinta.",
+  "goal": "Procuramos parceiros de banda desenhada, pelo menos um em cada ilha: artistas, escritores, editoras, festivais, bibliotecas e escolas. Juntos vamos fazer uma antologia com uma história de cada ilha. Quando uma ilha se junta a nós, enchemo-la de tinta.",
   "bring": "Traga a sua ilha",
   "sail": "Desça o Atlântico connosco",
   "islands_title": "As ilhas",
@@ -18,6 +18,14 @@
   "open": "À procura de parceiro",
   "tally": "{n} ilhas. Parceiro a bordo: {home}. Ligadas: {connected}. À procura de parceiro: {open}.",
   "missing": "A sua ilha não está aqui? {link:Escreva-nos} e acrescentamo-la ao mapa.",
+  "partners_open": "Os nossos parceiros",
+  "partners_title": "Parceiros do Island Comics",
+  "partners_lead": "Festivais, editoras, bibliotecas e associações à volta do Atlântico que trabalham connosco. Procuramos pelo menos um parceiro em cada ilha, e quantos mais, melhor.",
+  "partners_more": "Conhece um festival, uma biblioteca, uma editora ou um artista na sua ilha? {link:Escreva-nos}.",
+  "kind_festival": "Festival de banda desenhada",
+  "kind_publisher": "Editora de banda desenhada",
+  "kind_association": "Associação e editora de banda desenhada",
+  "kind_arts": "Associação cultural",
   "how_title": "Como funciona",
   "s1_t": "Diga olá",
   "s1_p": "Conte-nos quem é, em que ilha vive e o que faz com banda desenhada. Basta uma mensagem.",
@@ -64,11 +72,11 @@
  "islands": {
   "greenland": {
    "name": "Gronelândia",
-   "note": "O nosso projeto Arctic Comics já tem parceiros em Nuuk e Narsaq. Gostaríamos muito de ter também artistas gronelandeses na antologia."
+   "note": "O nosso parceiro na Gronelândia é o {partner}, o festival de BD da biblioteca nacional em Nuuk, no outono de 2027."
   },
   "iceland": {
    "name": "Islândia",
-   "note": "O Island Comics começa aqui, com a {partner}, uma associação e editora independente de banda desenhada em Reiquiavique."
+   "note": "O Island Comics começa aqui, com a {partner}, em Reiquiavique, e o {partner2}."
   },
   "faroe": {
    "name": "Ilhas Faroé"

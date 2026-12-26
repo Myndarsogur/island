@@ -5,11 +5,11 @@
  "path": "/is/",
  "t": {
   "title": "Island Comics · Myndasögur frá eyjum Atlantshafsins",
-  "description": "Island Comics leitar að samstarfsaðilum í myndasögum á hverri eyju í Atlantshafi, til að gera safnrit með sögu frá hverri eyju.",
+  "description": "Island Comics leitar að samstarfsaðilum í myndasögum, að minnsta kosti einum á hverri eyju í Atlantshafi, til að gera safnrit með sögu frá hverri eyju.",
   "skip": "Beint að eyjunum",
   "eyebrow": "Myndasögusamstarf um Atlantshafið",
   "lead": "Myndasögur frá eyjum Atlantshafsins, teiknaðar af fólkinu sem býr þar.",
-  "goal": "Við leitum að samstarfsaðilum í myndasögum á hverri eyju: listafólki, höfundum, útgefendum, hátíðum, bókasöfnum og skólum. Saman gerum við safnrit með sögu frá hverri eyju. Þegar eyja bætist í hópinn fyllum við hana bleki.",
+  "goal": "Við leitum að samstarfsaðilum í myndasögum, að minnsta kosti einum á hverri eyju: listafólki, höfundum, útgefendum, hátíðum, bókasöfnum og skólum. Saman gerum við safnrit með sögu frá hverri eyju. Þegar eyja bætist í hópinn fyllum við hana bleki.",
   "bring": "Komdu með eyjuna þína",
   "sail": "Siglum niður Atlantshafið",
   "islands_title": "Eyjarnar",
@@ -18,6 +18,14 @@
   "open": "Leitum að samstarfsaðila",
   "tally": "{n} eyjar. Samstarfsaðili kominn: {home}. Tengdar: {connected}. Leitum að samstarfsaðila: {open}.",
   "missing": "Vantar eyjuna þína? {link:Skrifaðu okkur} og við bætum henni á kortið.",
+  "partners_open": "Samstarfsaðilarnir",
+  "partners_title": "Samstarfsaðilar Island Comics",
+  "partners_lead": "Hátíðir, útgáfur, bókasöfn og félög við Atlantshafið sem vinna með okkur. Við leitum að samstarfsaðilum, að minnsta kosti einum á hverri eyju, og því fleiri því betra.",
+  "partners_more": "Þekkirðu hátíð, bókasafn, útgáfu eða listafólk á þinni eyju? {link:Skrifaðu okkur}.",
+  "kind_festival": "Myndasöguhátíð",
+  "kind_publisher": "Myndasöguforlag",
+  "kind_association": "Myndasögufélag og útgáfa",
+  "kind_arts": "Listafélag",
   "how_title": "Svona virkar þetta",
   "s1_t": "Heilsaðu",
   "s1_p": "Segðu okkur hver þú ert, á hvaða eyju þú býrð og hvað þú gerir með myndasögur. Ein skilaboð duga.",
@@ -65,11 +73,11 @@
  "islands": {
   "greenland": {
    "name": "Grænland",
-   "note": "Arctic Comics-verkefnið okkar er þegar með samstarfsaðila í Nuuk og Narsaq. Við viljum líka gjarnan fá grænlenskt listafólk í safnritið."
+   "note": "Samstarfsaðili okkar á Grænlandi er {partner}, myndasöguhátíð landsbókasafnsins í Nuuk haustið 2027."
   },
   "iceland": {
    "name": "Ísland",
-   "note": "Island Comics byrjar hér, hjá {partner:Myndarsögum}, sjálfstæðu myndasögufélagi og útgáfu í Reykjavík."
+   "note": "Island Comics byrjar hér, hjá {partner:Myndarsögum} í Reykjavík og {partner2}."
   },
   "faroe": {
    "name": "Færeyjar"

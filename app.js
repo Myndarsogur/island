@@ -43,6 +43,9 @@ const fill = (text, values = {}) => {
 const fillText = (text, values) => fill(text, values).join("");
 
 const word = (id) => S.islands[id] || {};
+// A partner's name is one string, or {en, is, …} when the name differs between languages.
+const partnerName = (p) => (typeof p.name === "string" ? p.name : p.name[S.lang] || p.name.en);
+const partnersOf = (island) => [].concat(island.partner || []);
 const nameOf = (island) => word(island.id).name || island.id;
 
 const el = (name, attrs = {}, parent) => {
@@ -106,8 +109,8 @@ const render = () => {
     // where it says {partner}, the second at {partner2} and so on, or {partner:words} where the sentence needs
     // another form of the name (Icelandic "hjá {partner:Myndarsögum}").
     const links = {};
-    [].concat(island.partner || []).forEach((p, i) => {
-      links[i ? `partner${i + 1}` : "partner"] = (wording) => html("a", { href: p.url, rel: "noopener", text: wording || p.name });
+    partnersOf(island).forEach((p, i) => {
+      links[i ? `partner${i + 1}` : "partner"] = (wording) => html("a", { href: p.url, rel: "noopener", text: wording || partnerName(p) });
     });
     if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, links)));
     // Only Iceland, the home of the project, has the general button; every other island has its own.
@@ -218,12 +221,40 @@ const watch = () => {
   stopsList.querySelectorAll(".stop").forEach((stop) => seen.observe(stop));
 };
 
+// A status no island has yet (say, Connected: 0) is left out of the tally and the legend.
 const tally = () => {
-  const count = (status) => String(islands.filter((island) => island.status === status).length);
-  document.querySelector("[data-tally]").textContent = fillText(T.tally, {
-    n: String(islands.length), home: count("home"), connected: count("connected"), open: count("open")
+  const count = (status) => islands.filter((island) => island.status === status).length;
+  let line = T.tally;
+  ["home", "connected", "open"].forEach((status) => {
+    const empty = count(status) === 0;
+    if (empty) line = line.replace(new RegExp(`\\s*[^.\\s][^.]*\\{${status}\\}[^.]*\\.`), "");
+    const key = document.querySelector(`[data-legend="${status}"]`);
+    if (key) key.hidden = empty;
   });
+  document.querySelector("[data-tally]").textContent = fillText(line, {
+    n: String(islands.length), home: String(count("home")), connected: String(count("connected")), open: String(count("open"))
+  }).trim();
 };
+
+// --- the window: all our partners ---------------------------------------------------------------------------
+// Every partner of every island, island by island down the sea, each with a link, what they are and where.
+// We look for at least one partner on each island, and the more the better.
+
+const partnersWindow = document.querySelector("[data-partners]");
+const drawPartners = () => {
+  const list = partnersWindow && partnersWindow.querySelector("[data-partner-list]");
+  if (!list) return;
+  list.replaceChildren(...islands.filter((island) => partnersOf(island).length).map((island) => html("section", { class: "partners__island" },
+    html("h3", { text: nameOf(island) }),
+    html("ul", { class: "partners__list" }, ...partnersOf(island).map((p) => html("li", {},
+      html("a", { href: p.url, rel: "noopener", text: partnerName(p) }),
+      html("span", { class: "partners__kind", text: [T[`kind_${p.kind}`], p.place].filter(Boolean).join(" · ") })
+    )))
+  )));
+};
+document.querySelectorAll("[data-partners-open]").forEach((button) => button.addEventListener("click", () => partnersWindow.showModal()));
+document.querySelectorAll("[data-partners-close]").forEach((button) => button.addEventListener("click", () => partnersWindow.close()));
+partnersWindow?.addEventListener("click", (event) => { if (event.target === partnersWindow) partnersWindow.close(); });
 
 // --- the window: bring your island --------------------------------------------------------------------------
 
@@ -315,6 +346,7 @@ const openSend = (island = "") => {
 document.querySelectorAll("[data-send-open]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
+    if (partnersWindow?.open) partnersWindow.close();
     openSend();
   });
 });
@@ -407,13 +439,14 @@ const later = (fn) => {
 };
 
 if (sea) Promise.all([
-  fetch("/data/islands.json?v=9").then((r) => r.json()),
+  fetch("/data/islands.json?v=10").then((r) => r.json()),
   fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;
   shapes = outlines;
   render();
   tally();
+  drawPartners();
   watch();
   later(drawSea);
   window.addEventListener("scroll", () => later(onScroll), { passive: true });
