@@ -87,7 +87,8 @@
    "name": "Aran-eyjar"
   },
   "azores": {
-   "name": "Asoreyjar"
+   "name": "Asoreyjar",
+   "note": "Samstarfsaðili okkar á Asoreyjum er {partner}, myndasöguhátíð á São Miguel."
   },
   "bermuda": {
    "name": "Bermúdaeyjar"

@@ -86,7 +86,8 @@
    "name": "Ilhas Aran"
   },
   "azores": {
-   "name": "Açores"
+   "name": "Açores",
+   "note": "O nosso parceiro nos Açores é o {partner}, festival de banda desenhada em São Miguel."
   },
   "bermuda": {
    "name": "Bermudas"

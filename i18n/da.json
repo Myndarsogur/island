@@ -87,7 +87,8 @@
    "name": "Aranøerne"
   },
   "azores": {
-   "name": "Azorerne"
+   "name": "Azorerne",
+   "note": "Vores partner på Azorerne er {partner}, en tegneseriefestival på São Miguel."
   },
   "bermuda": {
    "name": "Bermuda"

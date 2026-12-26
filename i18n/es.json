@@ -86,7 +86,8 @@
    "name": "Islas de Aran"
   },
   "azores": {
-   "name": "Azores"
+   "name": "Azores",
+   "note": "Nuestro socio en las Azores es {partner}, un festival de cómic en São Miguel."
   },
   "bermuda": {
    "name": "Bermudas"

@@ -405,7 +405,7 @@ const later = (fn) => {
 };
 
 if (sea) Promise.all([
-  fetch("/data/islands.json?v=7").then((r) => r.json()),
+  fetch("/data/islands.json?v=8").then((r) => r.json()),
   fetch("/data/shapes.json?v=4").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;

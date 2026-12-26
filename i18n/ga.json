@@ -87,7 +87,8 @@
    "name": "Oileáin Árann"
   },
   "azores": {
-   "name": "Na hAsóir"
+   "name": "Na hAsóir",
+   "note": "Ár bpáirtí sna hAsóir: {partner}, féile greannán ar São Miguel."
   },
   "bermuda": {
    "name": "Beirmiúda"
