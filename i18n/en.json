@@ -109,7 +109,8 @@
    "name": "Canary Islands"
   },
   "cabo-verde": {
-   "name": "Cabo Verde"
+   "name": "Cabo Verde",
+   "note": "Our partner in Cabo Verde is {partner}, a publisher in Mindelo."
   },
   "sao-tome": {
    "name": "São Tomé and Príncipe"

@@ -110,7 +110,8 @@
    "name": "Kanaríeyjar"
   },
   "cabo-verde": {
-   "name": "Grænhöfðaeyjar"
+   "name": "Grænhöfðaeyjar",
+   "note": "Samstarfsaðili okkar á Grænhöfðaeyjum er {partner}, forlag í Mindelo."
   },
   "sao-tome": {
    "name": "Saó Tóme og Prinsípe"

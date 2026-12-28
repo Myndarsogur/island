@@ -110,7 +110,8 @@
    "name": "Kanarisku oyggjarnar"
   },
   "cabo-verde": {
-   "name": "Grønhøvdaoyggjarnar"
+   "name": "Grønhøvdaoyggjarnar",
+   "note": "Okkara samstarvsfelagi á Grønhøvdaoyggjunum er {partner}, eitt forlag í Mindelo."
   },
   "sao-tome": {
    "name": "São Tomé og Príncipe"

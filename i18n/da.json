@@ -109,7 +109,8 @@
    "name": "De Kanariske Øer"
   },
   "cabo-verde": {
-   "name": "Kap Verde"
+   "name": "Kap Verde",
+   "note": "Vores partner på Kap Verde er {partner}, et forlag i Mindelo."
   },
   "sao-tome": {
    "name": "São Tomé og Príncipe"

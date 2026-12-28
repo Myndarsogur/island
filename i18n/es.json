@@ -108,7 +108,8 @@
    "name": "Canarias"
   },
   "cabo-verde": {
-   "name": "Cabo Verde"
+   "name": "Cabo Verde",
+   "note": "Nuestro socio en Cabo Verde es {partner}, una editorial de Mindelo."
   },
   "sao-tome": {
    "name": "Santo Tomé y Príncipe"

@@ -143,7 +143,15 @@
   },
   {
     "id": "cabo-verde",
-    "status": "open",
+    "status": "home",
+    "partner": [
+      {
+        "name": "JOVEMTUDO",
+        "url": "https://www.jovemtudo.com/",
+        "kind": "publisher",
+        "place": "Mindelo"
+      }
+    ],
     "y": 9.5,
     "x": 46,
     "xm": 70,
