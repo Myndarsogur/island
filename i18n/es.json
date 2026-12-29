@@ -67,7 +67,25 @@
   "err_count": "Puedes enviar hasta 8 archivos.",
   "err_often": "Han llegado muchos mensajes desde aquí en la última hora. Inténtalo de nuevo un poco más tarde.",
   "err_link": "Revisa el enlace.",
-  "err_partial": "Tu mensaje nos ha llegado, pero no todos los archivos. Puedes enviar un enlace en su lugar."
+  "err_partial": "Tu mensaje nos ha llegado, pero no todos los archivos. Puedes enviar un enlace en su lugar.",
+  "isle_back": "Volver al mar",
+  "isle_people": "La gente",
+  "isle_partners": "Socios",
+  "isle_near": "Vecinos al otro lado del mar",
+  "isle_go": "Desembarcar",
+  "isle_open_title": "¿Dibujas o escribes aquí?",
+  "isle_open_text": "Cuéntanos quién eres y envíanos algunos trabajos. Así también estarás aquí, junto a los demás.",
+  "isle_open_button": "Envía tus trabajos",
+  "isle_more": "Ver los trabajos",
+  "isle_original": "Leer el original",
+  "isle_translation": "Leer la traducción",
+  "isle_lang": "Idioma original: {lang}",
+  "isle_load_error": "No se pudo cargar a la gente de esta isla. Inténtalo de nuevo más tarde.",
+  "role_illustration": "Ilustración",
+  "role_script": "Guion",
+  "role_writing": "Escritura",
+  "role_comics": "Cómic",
+  "role_editing": "Edición"
  },
  "islands": {
   "greenland": {

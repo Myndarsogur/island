@@ -11,6 +11,11 @@ i18n/<verkefni>/<mál>.json. Strengir aðalsíðunnar á sama máli fylla það 
 Mál fer í loftið þegar "birt" er true í skránni hans; það gerist aðeins eftir yfirlestur
 einhvers sem hefur málið að móðurmáli. Óbirt mál sjást hvorki í málavalinu né í hreflang.
 
+Eyjusíður (/azores/, /is/azores/ …) smíðast úr tools/eyja.html fyrir hverja eyju með samstarfsaðila
+(status "home" í data/islands.json), á öllum birtum málum. Hafið vísar á þær ("Go ashore"). Fólkið á eyjunni
+kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk) og eyja.js setur það á síðuna; hér er það sem breytist
+sjaldan: útlínan, breiddargráðan, texti eyjunnar, samstarfsaðilarnir og nágrannaeyjarnar.
+
 Í textunum: {myndarsogur}, {arctic}, {email}, {ne} og {osm} verða tenglar, {link:Texti} opnar
 innsendingargluggann. {n}, {home}, {name}, {address} o.s.frv. fyllir app.js inn í vafranum.
 """
@@ -33,6 +38,9 @@ TENGLAR = {
     "ne": ("https://www.naturalearthdata.com/", "Natural Earth"),
     "osm": ("https://www.openstreetmap.org/copyright", "© OpenStreetMap contributors"),
 }
+# Mál heimafólks í heitum eyjanna (sama og LOCAL_LANG í app.js).
+LOCAL_LANG = {"greenland": "kl", "iceland": "is", "faroe": "fo", "achill": "ga", "aran": "ga", "azores": "pt",
+              "canary": "es", "sao-tome": "pt"}
 # Þessi fylla app.js inn í vafranum; þau mega ekki standa eftir í HTML.
 VAFRI = {"n", "home", "connected", "open", "name", "address"}
 
@@ -93,7 +101,7 @@ def smida(d, birt, drog):
     )
     draft = f'    <p class="draft">{rikur(t["draft_note"])}</p>' if drog and "draft_note" in t else ""
     # Það sem app.js þarf: strengir og heiti eyjanna. </ er varið svo JSON loki ekki script-taginu.
-    vafri = {"lang": d["lang"], "email": NETFANG, "t": t, "islands": d["islands"]}
+    vafri = {"lang": d["lang"], "path": d["path"] if not drog else "/", "email": NETFANG, "t": t, "islands": d["islands"]}
     strings = json.dumps(vafri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     def fylla(m):
@@ -182,6 +190,156 @@ def smida_verkefni(v, d, sidur, mal):
     return re.sub(r"\{\{(@?[a-z0-9_]+)\}\}", fylla, sidan)
 
 
+# --- eyjusíðurnar ---------------------------------------------------------------------------------------------
+
+def lesa_eyjur():
+    eyjur = json.loads((ROT / "data" / "islands.json").read_text(encoding="utf-8"))
+    utlinur = json.loads((ROT / "data" / "shapes.json").read_text(encoding="utf-8"))
+    return eyjur, utlinur
+
+
+def med_sidu(eyjur):
+    """Eyjurnar sem fá síðu: þær sem hafa samstarfsaðila, í röð hafsins frá norðri."""
+    return [e for e in eyjur if e["status"] == "home"]
+
+
+def eyju_slod(d, eid):
+    return f'{d["path"]}{eid}/'
+
+
+def breidd(lat):
+    n = round(abs(lat))
+    return "0°" if n == 0 else f'{n}°{"N" if lat > 0 else "S"}'
+
+
+def samstarf(e):
+    p = e.get("partner") or []
+    return p if isinstance(p, list) else [p]
+
+
+def heiti_samstarfs(p, lang):
+    return p["name"] if isinstance(p["name"], str) else p["name"].get(lang, p["name"]["en"])
+
+
+def med_samstarfi(texti, e, lang, tenglar=True):
+    """Texti eyjunnar: {partner}, {partner2} … og {partner:orð} verða hlekkir (eða bara heitin, tenglar=False)."""
+    adilar = samstarf(e)
+    texti = html.escape(texti, quote=False) if tenglar else texti
+
+    def skipta(m):
+        n = 0 if m.group(1) == "partner" else int(m.group(1)[7:]) - 1
+        p = adilar[n]
+        ord = m.group(2)
+        if not tenglar:
+            return ord or heiti_samstarfs(p, lang)
+        return f'<a href="{html.escape(p["url"], quote=True)}" rel="noopener">{ord or html.escape(heiti_samstarfs(p, lang))}</a>'
+
+    return re.sub(r"\{(partner\d*)(?::([^}]*))?\}", skipta, texti)
+
+
+def tegund(p, t):
+    return " · ".join(x for x in (t.get(f'kind_{p.get("kind")}'), p.get("place")) if x)
+
+
+def smida_eyju(d, e, birt, eyjur, utlinur):
+    sidan = (ROT / "tools" / "eyja.html").read_text(encoding="utf-8")
+    t, lang, eid = d["t"], d["lang"], e["id"]
+    ord_ = d["islands"][eid]
+    nafn = ord_["name"]
+    canonical = SLOD + eyju_slod(d, eid)
+    alternates = "\n".join(
+        f'    <link rel="alternate" hreflang="{m["lang"]}" href="{SLOD}{eyju_slod(m, eid)}" />' for m in birt
+    ) + f'\n    <link rel="alternate" hreflang="x-default" href="{SLOD}/{eid}/" />'
+    malaval = "\n".join(
+        f'          <li><a href="{eyju_slod(m, eid)}" hreflang="{m["lang"]}" lang="{m["lang"]}"'
+        + (' aria-current="page"' if m["lang"] == lang else "")
+        + f'>{html.escape(m["name"])}</a></li>'
+        for m in birt
+    )
+    switcher = (
+        f'      <nav class="langs wrap" aria-label="{html.escape(t["lang_label"])}">\n'
+        f'        <ul>\n{malaval}\n        </ul>\n      </nav>'
+    )
+    utlina = utlinur.get(eid)
+    lögun = (
+        f'<svg class="isle-hero__shape" viewBox="{utlina["viewBox"]}" aria-hidden="true" focusable="false">'
+        f'<path d="{utlina["d"]}" vector-effect="non-scaling-stroke" /></svg>'
+    ) if utlina else ""
+    lat = breidd(utlina["centre"][1]) if utlina else ""
+    heima = e.get("local")
+    local = (
+        f'            <p class="isle-hero__local" lang="{LOCAL_LANG.get(eid, "")}">{html.escape(heima)}</p>'
+        if heima and heima.lower() != nafn.lower() else ""
+    )
+    note = ord_.get("note")
+    lead = f'            <p class="isle-hero__lead">{med_samstarfi(note, e, lang)}</p>' if note else ""
+    lysing = med_samstarfi(note, e, lang, tenglar=False) if note else t["description"]
+
+    def spjald(p):
+        return (
+            f'          <li class="group">\n'
+            f'            <h3><a href="{html.escape(p["url"], quote=True)}" rel="noopener">{html.escape(heiti_samstarfs(p, lang))}</a></h3>\n'
+            f'            <p class="group__kind">{html.escape(tegund(p, t))}</p>\n'
+            f'          </li>'
+        )
+
+    hopar = (
+        f'      <section class="isle-section wrap" aria-labelledby="partners-title">\n'
+        f'        <h2 id="partners-title">{html.escape(t["isle_partners"])}</h2>\n'
+        f'        <ul class="groups">\n' + "\n".join(spjald(p) for p in samstarf(e)) + '\n        </ul>\n'
+        f'      </section>'
+    ) if samstarf(e) else ""
+
+    # Nágrannarnir: eyjurnar með síðu næst fyrir norðan og sunnan. eyja.js bætir fólkinu þar framan við.
+    sidur = med_sidu(eyjur)
+    i = [x["id"] for x in sidur].index(eid)
+    nagrannar = [x for x in (sidur[i - 1] if i > 0 else None, sidur[i + 1] if i + 1 < len(sidur) else None) if x]
+
+    def nagranni(n):
+        adilar = "\n".join(
+            f'              <li class="near__card"><span class="near__name">{html.escape(heiti_samstarfs(p, lang))}</span>'
+            f'<span class="near__role">{html.escape(tegund(p, t))}</span></li>'
+            for p in samstarf(n)
+        )
+        return (
+            f'          <div class="near__island">\n'
+            f'            <h3>{html.escape(d["islands"][n["id"]]["name"])}</h3>\n'
+            f'            <ul class="near__list" data-near="{n["id"]}">\n{adilar}\n            </ul>\n'
+            f'            <a class="near__go" href="{eyju_slod(d, n["id"])}">{html.escape(t["isle_go"])}</a>\n'
+            f'          </div>'
+        )
+
+    nagr = (
+        f'      <section class="isle-section wrap" aria-labelledby="near-title">\n'
+        f'        <h2 id="near-title">{html.escape(t["isle_near"])}</h2>\n'
+        f'        <div class="near">\n' + "\n".join(nagranni(n) for n in nagrannar) + '\n        </div>\n'
+        f'      </section>'
+    ) if nagrannar else ""
+
+    vafri = {"lang": lang, "path": d["path"], "email": NETFANG, "t": t, "islands": d["islands"]}
+    strings = json.dumps(vafri, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    fast = {
+        "@lang": lang, "@canonical": canonical, "@alternates": alternates, "@switcher": switcher, "@strings": strings,
+        "@island": eid, "@name": html.escape(nafn), "@title": html.escape(f"{nafn} · Island Comics", quote=True),
+        "@description": html.escape(lysing, quote=True), "@back": f'{d["path"]}#{eid}', "@shape": lögun,
+        "@lat": lat, "@local": local, "@lead": lead, "@groups": hopar, "@near": nagr,
+    }
+
+    def fylla(m):
+        lykill = m.group(1)
+        if lykill in fast:
+            return fast[lykill]
+        if lykill not in t:
+            raise SystemExit(f"eyja {eid}/{lang}: vantar {lykill}")
+        return rikur(t[lykill])
+
+    ut = re.sub(r"\{\{(@?[a-z0-9_]+)\}\}", fylla, sidan)
+    eftir = set(re.findall(r"\{([a-z]+)\}", re.sub(r"<script.*?</script>", "", ut, flags=re.S))) & VAFRI
+    if eftir:
+        raise SystemExit(f"eyja {eid}/{lang}: {sorted(eftir)} stendur eftir í HTML")
+    return ut
+
+
 def main():
     drog = "--drog" in sys.argv
     mal = lesa()
@@ -196,6 +354,13 @@ def main():
         ut.parent.mkdir(parents=True, exist_ok=True)
         ut.write_text(smida(d, birt, not d.get("birt")), encoding="utf-8")
         print(f"{d['lang']}: {ut.relative_to(ROT)}")
+    eyjur, utlinur = lesa_eyjur()
+    for d in birt:
+        for e in med_sidu(eyjur):
+            ut = ROT / d["path"].strip("/") / e["id"] / "index.html"
+            ut.parent.mkdir(parents=True, exist_ok=True)
+            ut.write_text(smida_eyju(d, e, birt, eyjur, utlinur), encoding="utf-8")
+        print(f"{d['lang']}: {len(med_sidu(eyjur))} eyjusíður")
     for v in VERKEFNI:
         sidur = lesa_verkefni(v)
         for d in sidur:

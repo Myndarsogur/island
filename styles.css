@@ -270,6 +270,121 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 .send__progress { flex: 1; min-width: 140px; height: 10px; accent-color: var(--ink); }
 .send__done p { margin: 0 0 18px; font-size: 18px; }
 
+/* The door on the sea: an island with a partner has its own page */
+.stop__people { margin: 8px 0 0; font-size: 14px; color: var(--sea-ink); }
+.stop__door { margin: 10px 0 0; }
+.stop__open {
+  display: inline-block; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 3px;
+  background: var(--ink); color: var(--sheet); font: 700 15px/1.3 ui-rounded, system-ui, sans-serif; text-decoration: none;
+  box-shadow: 2px 2px 0 var(--sea-ink); transition: transform 0.15s, box-shadow 0.15s;
+}
+.stop__open:hover { text-decoration: none; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--sea-ink); }
+.stop[data-status="home"] .stop__shape { cursor: pointer; }
+
+/* An island's own page: the people who make comics there and their work, large */
+.isle-top__inner { display: flex; align-items: baseline; padding-top: 6px; }
+.isle-back { font: 400 24px/1 Lif, ui-rounded, system-ui, sans-serif; text-decoration: none; }
+.isle-back small {
+  display: block; margin-top: 5px; font: 600 14px ui-rounded, system-ui, sans-serif; color: var(--sea-ink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.isle-back:hover small { text-decoration-style: wavy; text-decoration-color: var(--signal); }
+
+.isle-hero {
+  margin-top: 20px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 26px, rgba(255, 255, 255, 0.28) 26px 27px),
+    linear-gradient(180deg, #c3d9dd 0%, var(--sea) 60%, #d3e6e1 100%);
+}
+.isle-hero__inner {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px 48px;
+  padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(36px, 5vw, 64px);
+}
+.isle-hero__shape { width: 100%; height: auto; max-height: 440px; overflow: visible; }
+.isle-hero__shape path { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.isle-hero h1 { margin: 0; font-size: clamp(52px, 8vw, 104px); line-height: 1; letter-spacing: -0.02em; transform: rotate(-1.2deg); }
+.isle-hero__local { margin: 6px 0 0; font-size: 22px; font-style: italic; color: var(--sea-ink); }
+.isle-hero__lead { margin: 18px 0 0; max-width: 36ch; font-size: clamp(19px, 2vw, 23px); line-height: 1.4; }
+
+.isle-section { padding-top: clamp(44px, 6vw, 80px); }
+.isle-section h2 { margin-bottom: 22px; }
+.isle-error { margin: 20px 0 0; font-size: 16px; color: var(--sea-ink); }
+.isle-end { margin-top: clamp(48px, 7vw, 96px); }
+
+.people {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+}
+.person { border: 2px solid var(--ink); border-radius: 3px; background: var(--sheet); box-shadow: 4px 4px 0 var(--ink); }
+.person:nth-child(odd) { transform: rotate(-0.4deg); }
+.person:nth-child(even) { transform: rotate(0.35deg); }
+.person__open { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.person__work { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--ink); }
+.person__body { display: block; padding: 16px 20px 20px; }
+.person__name { display: block; margin: 0; font: 400 30px/1.05 Lif, ui-rounded, system-ui, sans-serif; }
+.person__role { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--sea-ink); }
+.person__words {
+  display: -webkit-box; margin: 12px 0 0; font-size: 17px; line-height: 1.45;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+}
+.person__more { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.person__open:hover .person__more { text-decoration-style: wavy; text-decoration-color: var(--signal); }
+/* No pictures here yet: their own words are the face of the card */
+.person__quote {
+  display: block; margin: 0; padding: 30px 26px 26px; border-bottom: 2px solid var(--ink); background: var(--sea);
+  font: 400 clamp(24px, 2.4vw, 30px)/1.2 Lif, ui-rounded, system-ui, sans-serif;
+}
+/* The clamp sits on the words, not the padded box, so no eighth line shows in the padding */
+.person__quote q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; quotes: "\201C" "\201D"; }
+.person__quote q:lang(is), .person__quote q:lang(fo) { quotes: "\201E" "\201C"; }
+.person__quote q:lang(da) { quotes: "\BB" "\AB"; }
+.person__quote q:lang(pt), .person__quote q:lang(es) { quotes: "\AB" "\BB"; }
+/* Room on the island, like an island not yet inked on the map */
+.person--open { border-style: dashed; box-shadow: none; background: transparent; }
+.person--open .person__body { padding: 26px 22px 24px; }
+.person--open .person__name { font-size: 26px; }
+.person--open .person__words { display: block; margin-bottom: 18px; }
+
+.groups { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.group { padding: 20px 22px 22px; border: 2px solid var(--ink); border-radius: 3px; background: var(--sea); }
+.group h3 { margin: 0; font-size: 28px; line-height: 1.1; }
+.group h3 a { text-underline-offset: 5px; }
+.group__kind { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--sea-ink); }
+
+.near { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.near__island { padding: 18px 0 0; border-top: 2px dashed var(--sea-ink); }
+.near__island h3 { margin: 0 0 12px; font-size: 26px; }
+.near__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.near__name { display: block; font-weight: 700; font-size: 17px; }
+.near__role { display: block; font-size: 14px; color: var(--sea-ink); }
+.near__go { display: inline-block; margin-top: 14px; font-weight: 700; }
+
+/* The author's sheet: the work large, one under another, little around it */
+.send--wide { width: min(1040px, calc(100vw - 24px)); }
+.sheet__role { margin: -10px 0 0; font-weight: 700; color: var(--sea-ink); }
+.sheet__words { margin: 16px 0 0; max-width: 62ch; font-size: 19px; line-height: 1.5; }
+.sheet__lang { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 14px; color: var(--sea-ink); }
+.sheet__toggle {
+  padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink);
+  font: 700 14px ui-rounded, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px;
+}
+.sheet__toggle:hover { text-decoration-style: wavy; text-decoration-color: var(--signal); }
+.sheet__links { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; }
+.works { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 30px; }
+.works figure { margin: 0; }
+.works img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 3px; }
+.works figcaption { margin-top: 8px; font-size: 15px; }
+.works b { display: block; font-size: 17px; }
+.works__text { padding: 14px 18px 16px; border: 2px dashed var(--sea-ink); border-radius: 3px; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .isle-hero__inner { grid-template-columns: 1fr; }
+  .isle-hero__shape { max-width: 420px; max-height: 300px; margin: 0 auto; }
+  .person:nth-child(odd), .person:nth-child(even) { transform: none; }
+  .person__name { font-size: 27px; }
+  .sheet__words { font-size: 17px; }
+}
+
 @media (max-width: 1000px) {
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -301,6 +416,7 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .hero h1, .panel:nth-child(odd), .panel:nth-child(even), .side__card { transform: none; }
+  .hero h1, .panel:nth-child(odd), .panel:nth-child(even), .side__card,
+  .isle-hero h1, .person:nth-child(odd), .person:nth-child(even) { transform: none; }
   .stop__shape, .stop__text { opacity: 1; transform: none; }
 }

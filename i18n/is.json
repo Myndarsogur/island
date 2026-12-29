@@ -68,7 +68,25 @@
   "err_count": "Þú getur sent allt að 8 skrár.",
   "err_often": "Mörg skilaboð hafa komið héðan síðustu klukkustundina. Reyndu aftur aðeins síðar.",
   "err_link": "Athugaðu hlekkinn.",
-  "err_partial": "Skilaboðin komust til okkar en ekki allar skrárnar. Þú getur sent hlekk í staðinn."
+  "err_partial": "Skilaboðin komust til okkar en ekki allar skrárnar. Þú getur sent hlekk í staðinn.",
+  "isle_back": "Aftur á hafið",
+  "isle_people": "Fólkið",
+  "isle_partners": "Samstarfsaðilar",
+  "isle_near": "Nágrannar handan hafsins",
+  "isle_go": "Ganga á land",
+  "isle_open_title": "Teiknar þú eða skrifar hér?",
+  "isle_open_text": "Segðu okkur frá þér og sendu okkur nokkur verk. Þá verður þú hér líka, við hlið hinna.",
+  "isle_open_button": "Sendu verkin þín",
+  "isle_more": "Skoða verkin",
+  "isle_original": "Lesa frumtextann",
+  "isle_translation": "Lesa þýðinguna",
+  "isle_lang": "Frummál: {lang}",
+  "isle_load_error": "Ekki tókst að sækja fólkið á eyjunni. Reyndu aftur síðar.",
+  "role_illustration": "Myndlýsingar",
+  "role_script": "Handrit",
+  "role_writing": "Skrif",
+  "role_comics": "Myndasögur",
+  "role_editing": "Ritstjórn"
  },
  "islands": {
   "greenland": {

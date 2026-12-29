@@ -11,19 +11,18 @@
 //  PATCH  /v1/stjorn/innsendingar/<id>     {lesid, svarad, safnad}
 //  DELETE /v1/stjorn/innsendingar/<id>     eyðir færslunni og skránum
 //  GET    /v1/stjorn/skra/<id>/<n>         skráin, með upprunalegu nafni
+//  GET    /v1/folk                         fólkið á eyjunum (birt): kynning á hverju máli, verk og myndir. Opið öllum.
+//  GET    /v1/mynd/eyjar/<höfundur>/<skrá> mynd af eyjusíðu úr R2. Aðeins eyjar/ er opið, aldrei innsendar skrár.
 //  GET    /heilsa
 //
 // Villur eru stutt kóðaheiti (villa) svo síðan geti sagt þær á tungumáli lesandans.
 
-const MB = 1024 * 1024;
-export const MEST_SKRA = 90 * MB; // Cloudflare tekur við allt að 100 MB í einni beiðni
-export const MEST_ALLS = 300 * MB;
-export const MEST_SKRAR = 8;
-export const KLST_HAMARK = 6; // innsendingar frá sama stað á klukkustund
+import { MEST_SKRA, MEST_ALLS, MEST_SKRAR, KLST_HAMARK } from './hamork.js';
+
 const LYKILL_GILDIR = 6 * 3600_000;
 const TUNGUMAL = ['en', 'is', 'da', 'pt', 'es', 'fo', 'ga', 'kl', 'fr']; // fr: verkefnasíðan /fr/1627/
 const UPPRUNAR = ['https://islandcomics.org', 'https://www.islandcomics.org'];
-export const TEGUNDIR = {
+const TEGUNDIR = {
   'image/jpeg': b => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
   'image/png': b => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
   'image/gif': b => b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x38,
@@ -220,6 +219,48 @@ async function saekja(env, id, n) {
   } });
 }
 
+// --- Fólkið á eyjunum (opinbert) --------------------------------------------------------------------------------
+// Höfundarnir sem taka virkan þátt, kynntir á síðu eyjunnar sinnar. Kynningin er á frummáli höfundarins og þýdd;
+// síðan velur mál lesandans. Þetta eru birt gögn, svo hver sem er má lesa þau.
+
+const MYND = /^eyjar\/[a-z0-9-]+\/[a-z0-9-]+\.(jpg|png|webp)$/;
+const MYNDATEGUND = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+const OPID = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Max-Age': '86400' };
+const lesaJson = (v, annars) => { try { return JSON.parse(v) ?? annars; } catch { return annars; } };
+const myndin = (lykill, breidd, haed, lysing) => lykill
+  ? { slod: `/v1/mynd/${lykill}`, breidd: breidd || null, haed: haed || null, lysing: lesaJson(lysing, {}) }
+  : null;
+
+export async function folk(env) {
+  const [h, k, v] = await Promise.all([
+    env.DB.prepare('SELECT * FROM hofundar WHERE birt = 1 ORDER BY eyja, rod, nafn').all(),
+    env.DB.prepare('SELECT k.* FROM kynningar k JOIN hofundar h ON h.id = k.hofundur WHERE h.birt = 1').all(),
+    env.DB.prepare('SELECT v.* FROM verk v JOIN hofundar h ON h.id = v.hofundur WHERE h.birt = 1 ORDER BY v.rod').all(),
+  ]);
+  return {
+    folk: h.results.map(r => ({
+      id: r.id, nafn: r.nafn, eyja: r.eyja, stadur: r.stadur,
+      hlutverk: lesaJson(r.hlutverk, []), tenglar: lesaJson(r.tenglar, []), frummal: r.frummal,
+      mynd: myndin(r.mynd, r.mynd_breidd, r.mynd_haed, r.mynd_lysing),
+      kynning: Object.fromEntries(k.results.filter(x => x.hofundur === r.id).map(x => [x.mal, x.texti])),
+      verk: v.results.filter(x => x.hofundur === r.id).map(x => ({
+        titill: x.titill, lysing: lesaJson(x.lysing, {}), slod: x.slod,
+        mynd: myndin(x.mynd, x.mynd_breidd, x.mynd_haed, x.mynd_lysing),
+      })),
+    })),
+  };
+}
+
+async function mynd(env, lykill) {
+  if (!MYND.test(lykill)) throw new Villa(404, 'fannst-ekki');
+  const hlutur = await env.SKRAR.get(lykill);
+  if (!hlutur) throw new Villa(404, 'fannst-ekki');
+  return new Response(hlutur.body, { headers: {
+    'Content-Type': MYNDATEGUND[lykill.split('.').pop()], 'Content-Length': String(hlutur.size),
+    'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff', ...OPID,
+  } });
+}
+
 // --- Leiðirnar -----------------------------------------------------------------------------------------------
 
 export default {
@@ -228,6 +269,12 @@ export default {
     const opinbert = slod.startsWith('/v1/innsending');
     const hausar = opinbert ? corsHausar(o) : {};
     try {
+      if (slod === '/v1/folk' || slod.startsWith('/v1/mynd/')) {
+        if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: OPID });
+        if (req.method !== 'GET' && req.method !== 'HEAD') throw new Villa(405, 'adferd');
+        if (slod === '/v1/folk') return json(await folk(env), 200, { ...OPID, 'Cache-Control': 'public, max-age=300' });
+        return await mynd(env, slod.slice('/v1/mynd/'.length));
+      }
       if (opinbert) {
         if (o === false) throw new Villa(403, 'uppruni');
         if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: hausar });
@@ -255,4 +302,3 @@ export default {
     }
   },
 };
-export { ID, Villa };

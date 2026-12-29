@@ -11,6 +11,7 @@ TUNGUMÁL
 
   i18n/<mál>.json                  allur texti síðunnar og heiti eyjanna á hverju máli
   tools/sida.html                  sniðmátið
+  tools/eyja.html                  sniðmát eyjusíðnanna (sjá Eyjusíður hér að neðan)
   tools/build.py                   smíðar index.html og <mál>/index.html:  python3 tools/build.py
                                    --drog smíðar líka óbirtu málin í _drog/ (git hunsar möppuna)
   Breyttu aldrei index.html eða <mál>/index.html beint; breyttu i18n/ eða sniðmátinu og smíðaðu.
@@ -43,6 +44,25 @@ SKRÁR
   Færeyjar (© OpenStreetMap contributors, ODbL; tilvísun í fæti síðunnar). Engin mynd á síðunni er
   teiknuð af gervigreind; útlínurnar eru kortagögn. Sjá skjalastrenginn efst í tools/shapes.py.
   Eldri eyjaklessurnar (kóðateikningar) eru í git-merkinu island-fyrir-hreinsun-2026-12-18.
+
+Eyjusíður
+---------
+Hver eyja með samstarfsaðila (status "home") fær síðu á öllum málum: /azores/, /is/azores/, /pt/cabo-verde/ …
+Þær smíðast með build.py úr tools/eyja.html: útlínan, breiddargráðan, texti eyjunnar, samstarfsaðilarnir og
+nágrannaeyjarnar (næsta eyja með síðu fyrir norðan og sunnan). Á hafinu fær eyjan dyr („Ganga á land“) og nöfn
+fólksins. Fólkið sjálft kemur úr gagnagrunni Island Comics og eyja.js setur það á síðuna; spjald höfundar opnast
+með eigin slóð (/azores/#<höfundur>).
+
+Eigandinn, 29. des. 2026: aðeins höfundar sem taka virkan þátt í Island Comics; við göngum út frá því að sá
+sem sendir inn efni vilji kynna sig; gagnagrunnurinn er sér, ekki Veggurinn á myndarsogur.is (Myndarsögur eru
+íslenskur vettvangur, Island Comics alþjóðlegur); kynningarnar eru á eins mörgum málum og síðan hefur, byggðar
+á orðum höfundarins sjálfs, og lesandinn sér sitt mál með frumtextann einum smelli frá.
+
+  thjonn/migrations/0002_folk.sql  hofundar, kynningar (frumtexti + þýðingar, hver þýddi), verk
+  GET /v1/folk                     birtir höfundar með kynningum og verkum (opið, geymt 5 mín.)
+  GET /v1/mynd/eyjar/…             myndirnar úr R2; aðeins eyjar/ er opið, aldrei innsendar skrár
+  thjonn/folk/saeta.mjs            skrifar folk.json í D1 og R2:  node folk/saeta.mjs <folk.json> --local|--remote
+                                   folk.json er geymd utan geymslunnar (hún er opinber), í afhending/.
 
 Verkefnasíður
 -------------

@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { lesaInnsendingu, hlekkurinn, skraarnafn, KLST_HAMARK } from '../src/index.js';
+import worker, { lesaInnsendingu, hlekkurinn, skraarnafn } from '../src/index.js';
+import { KLST_HAMARK } from '../src/hamork.js';
 
 function d1() {
   const db = new DatabaseSync(':memory:');

@@ -68,7 +68,25 @@
   "err_count": "Is féidir leat suas le 8 gcomhad a sheoladh.",
   "err_often": "Tháinig a lán teachtaireachtaí as seo san uair dheireanach. Bain triail eile as ar ball beag.",
   "err_link": "Seiceáil an nasc, le do thoil.",
-  "err_partial": "Tháinig do theachtaireacht chugainn, ach níor tháinig na comhaid go léir. Is féidir leat nasc a sheoladh ina n-áit."
+  "err_partial": "Tháinig do theachtaireacht chugainn, ach níor tháinig na comhaid go léir. Is féidir leat nasc a sheoladh ina n-áit.",
+  "isle_back": "Ar ais chuig an bhfarraige",
+  "isle_people": "Na daoine",
+  "isle_partners": "Páirtithe",
+  "isle_near": "Comharsana thar an bhfarraige",
+  "isle_go": "Téigh i dtír",
+  "isle_open_title": "An dtarraingíonn nó an scríobhann tú anseo?",
+  "isle_open_text": "Inis dúinn fút féin agus seol cuid de do shaothar chugainn, agus beidh tú anseo freisin, in éineacht leis na daoine eile.",
+  "isle_open_button": "Seol do shaothar",
+  "isle_more": "Féach ar an saothar",
+  "isle_original": "Léigh an bunleagan",
+  "isle_translation": "Léigh an t-aistriúchán",
+  "isle_lang": "Bunteanga: {lang}",
+  "isle_load_error": "Níorbh fhéidir na daoine ar an oileán seo a lódáil. Bain triail eile as ar ball.",
+  "role_illustration": "Léaráidíocht",
+  "role_script": "Script",
+  "role_writing": "Scríbhneoireacht",
+  "role_comics": "Greannáin",
+  "role_editing": "Eagarthóireacht"
  },
  "islands": {
   "greenland": {

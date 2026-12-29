@@ -68,7 +68,25 @@
   "err_count": "Filit 8 tikillugit nassiussinnaavatit.",
   "err_often": "Uannga nalunaaquttap akunnerata kingulliup iluani allakkat amerlasuut tikipput. Kingusinnerusukkut misileeqqiguk.",
   "err_link": "Link misissoruk.",
-  "err_partial": "Allagaqaatit tikippoq, fililli tamarmik tikinngillat. Taarsiullugu link nassiussinnaavat."
+  "err_partial": "Allagaqaatit tikippoq, fililli tamarmik tikinngillat. Taarsiullugu link nassiussinnaavat.",
+  "isle_back": "Back to the sea",
+  "isle_people": "People",
+  "isle_partners": "Partners",
+  "isle_near": "Neighbours across the sea",
+  "isle_go": "Go ashore",
+  "isle_open_title": "Do you draw or write here?",
+  "isle_open_text": "Tell us about yourself and send us some of your work, and you will be here too, alongside the others.",
+  "isle_open_button": "Bring your work",
+  "isle_more": "See the work",
+  "isle_original": "Read the original",
+  "isle_translation": "Read the translation",
+  "isle_lang": "Original language: {lang}",
+  "isle_load_error": "The people on this island could not be loaded. Please try again later.",
+  "role_illustration": "Illustration",
+  "role_script": "Script",
+  "role_writing": "Writing",
+  "role_comics": "Comics",
+  "role_editing": "Editing"
  },
  "islands": {
   "greenland": {

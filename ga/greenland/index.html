@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/eyja.html, data/islands.json og i18n/ga.json. Breyttu þar, ekki hér. -->
+<!-- Fólkið kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk); eyja.js setur það á síðuna. -->
+<html lang="ga">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>An Ghraonlainn · Island Comics</title>
+    <meta name="description" content="Ár bpáirtí sa Ghraonlainn: Kalaallit Comics 2027, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027." />
+    <meta property="og:title" content="An Ghraonlainn · Island Comics" />
+    <meta property="og:description" content="Ár bpáirtí sa Ghraonlainn: Kalaallit Comics 2027, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027." />
+    <meta property="og:url" content="https://islandcomics.org/ga/greenland/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/ga/greenland/" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/greenland/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/greenland/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/greenland/" />
+    <link rel="alternate" hreflang="fo" href="https://islandcomics.org/fo/greenland/" />
+    <link rel="alternate" hreflang="kl" href="https://islandcomics.org/kl/greenland/" />
+    <link rel="alternate" hreflang="ga" href="https://islandcomics.org/ga/greenland/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/greenland/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/greenland/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/greenland/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=10" />
+  </head>
+  <body data-island="greenland" data-island-name="An Ghraonlainn">
+    <a class="skip-link" href="#people">Na daoine</a>
+    <header class="isle-top">
+      <nav class="langs wrap" aria-label="Teanga">
+        <ul>
+          <li><a href="/greenland/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/is/greenland/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/greenland/" hreflang="da" lang="da">Dansk</a></li>
+          <li><a href="/fo/greenland/" hreflang="fo" lang="fo">Føroyskt</a></li>
+          <li><a href="/kl/greenland/" hreflang="kl" lang="kl">Kalaallisut</a></li>
+          <li><a href="/ga/greenland/" hreflang="ga" lang="ga" aria-current="page">Gaeilge</a></li>
+          <li><a href="/pt/greenland/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/greenland/" hreflang="es" lang="es">Español</a></li>
+        </ul>
+      </nav>
+      <div class="wrap isle-top__inner">
+        <a class="isle-back" href="/ga/#greenland">Island Comics<small>Ar ais chuig an bhfarraige</small></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="isle-hero" aria-labelledby="isle-name">
+        <div class="wrap isle-hero__inner">
+          <svg class="isle-hero__shape" viewBox="0 0 610 1060" aria-hidden="true" focusable="false"><path d="M305 78 309 86 308 73 302 69 273 64 272 60 276 63 273 59 276 55 281 62 290 63 281 58 280 53 293 56 287 52 292 51 291 49 294 48 298 52 297 56 299 54 304 60 310 61 315 70 312 59 321 59 313 57 323 52 312 49 312 42 318 44 316 39 324 44 322 37 331 33 332 35 333 33 336 38 334 33 341 30 358 34 360 31 361 35 361 33 376 37 375 41 347 53 340 50 345 54 330 61 331 68 334 62 338 60 340 65 340 59 349 56 350 58 356 49 367 50 380 41 384 47 381 58 389 49 391 55 393 51 406 56 405 69 398 74 366 88 356 87 366 91 353 102 352 106 354 110 357 109 358 103 369 96 370 98 379 89 397 87 400 95 391 108 394 112 408 95 405 83 414 77 423 99 420 141 429 109 429 89 435 90 436 101 439 93 448 93 446 79 451 73 468 71 479 75 478 98 471 102 477 108 473 118 460 120 456 129 447 128 440 135 445 138 447 129 459 131 465 124 475 127 474 137 466 143 454 144 451 151 454 162 459 167 461 162 464 164 470 186 469 176 474 182 470 192 473 200 466 205 474 234 474 251 479 250 479 255 478 237 498 242 498 249 489 245 484 249 490 252 490 255 485 255 504 262 504 256 509 256 518 272 518 278 512 275 497 275 496 279 487 282 497 280 493 283 492 291 484 284 481 292 487 298 487 293 491 294 489 296 493 296 491 299 493 297 493 300 486 301 495 299 497 307 502 304 510 307 502 302 508 304 513 300 517 304 514 312 501 318 498 316 498 318 518 313 527 319 525 322 532 331 534 343 529 343 525 337 520 341 507 333 500 332 511 338 499 337 511 338 523 344 514 357 505 352 515 358 519 351 525 350 530 363 526 368 535 363 541 365 543 360 545 365 550 366 548 378 541 379 536 373 523 378 516 374 522 380 516 386 522 387 519 396 526 397 532 410 526 396 529 393 546 395 551 411 538 415 539 419 532 428 517 425 507 417 513 414 524 417 529 412 523 417 505 412 503 414 504 424 498 423 485 412 502 427 496 430 493 439 488 442 472 435 471 438 485 443 483 448 478 447 471 451 475 451 476 459 477 450 484 449 485 445 503 445 504 451 494 460 485 459 478 462 491 462 487 465 492 463 492 470 500 456 512 460 514 467 500 474 508 474 508 485 510 474 517 470 529 474 530 479 532 477 548 482 544 496 551 486 552 496 554 487 558 486 557 493 553 496 558 508 559 497 563 495 564 502 568 502 564 505 567 505 569 510 562 515 571 512 568 517 573 516 573 523 571 523 575 523 576 532 580 534 576 540 574 536 570 540 563 524 566 541 557 545 544 538 529 513 523 517 514 509 503 508 499 513 480 498 476 499 470 495 474 502 482 502 480 504 490 508 490 511 477 518 487 513 494 513 494 517 512 512 520 519 519 522 515 521 518 524 510 535 496 540 490 532 494 540 484 541 491 544 491 551 489 558 478 565 478 568 490 560 492 566 511 556 518 559 513 564 509 563 500 576 494 575 491 580 504 576 508 579 511 566 520 566 532 553 532 559 536 554 554 559 577 550 577 557 566 567 571 568 570 570 565 568 567 572 558 575 562 575 564 581 562 584 554 583 558 584 559 589 555 589 555 593 550 591 554 598 546 599 545 601 550 601 549 605 545 606 547 610 541 609 546 613 542 614 544 616 540 622 536 623 536 628 530 629 526 635 522 635 524 637 518 637 517 642 513 639 513 644 508 643 509 646 506 646 502 652 496 650 498 653 495 654 495 659 486 651 485 659 480 659 485 665 481 666 479 661 472 661 478 663 480 668 471 670 464 666 462 671 458 665 461 663 454 664 444 650 446 658 454 667 448 667 454 669 456 678 455 681 449 682 444 690 439 691 442 693 438 697 440 703 435 705 439 709 435 711 438 717 431 721 433 731 430 729 428 739 425 733 426 741 421 751 415 751 415 748 414 752 417 754 414 755 410 752 408 754 403 748 405 755 409 756 406 758 409 761 406 758 406 761 403 762 407 763 403 763 401 770 396 768 397 771 396 764 392 764 393 768 385 775 383 766 383 778 374 772 371 774 371 768 381 755 374 756 369 751 365 755 372 758 367 760 370 761 366 765 368 772 365 771 364 774 360 770 367 778 365 785 361 787 361 784 356 783 359 788 355 787 351 790 346 782 348 788 346 790 340 785 338 792 334 789 334 793 331 792 338 796 336 798 339 803 333 807 336 809 330 814 324 808 323 813 315 809 318 815 315 816 325 827 325 836 330 840 312 841 308 845 319 852 320 849 326 851 326 856 321 858 325 859 327 868 319 868 309 862 307 866 321 870 323 875 316 876 318 879 313 874 319 880 316 881 311 874 314 881 309 875 308 877 317 885 305 875 302 878 311 892 300 887 309 896 301 895 297 889 296 893 307 898 305 904 294 905 294 900 289 903 292 905 289 905 291 910 288 907 287 911 287 907 286 910 278 908 293 915 293 920 289 917 289 919 297 923 281 917 288 925 295 926 289 941 298 939 292 942 296 945 293 949 283 948 288 951 294 950 291 957 278 956 290 959 292 964 287 968 275 966 287 970 289 972 276 972 287 976 267 975 286 978 285 983 279 985 270 983 284 989 269 987 284 991 281 995 275 995 282 996 285 993 283 997 277 997 283 998 277 999 279 1001 273 999 275 1002 268 999 266 992 267 999 255 996 262 999 263 1003 265 1000 273 1003 267 1009 276 1005 272 1006 277 1012 273 1013 276 1013 278 1018 255 1014 259 1009 257 1005 257 1010 253 1007 253 1013 245 1021 244 1016 241 1020 241 1015 241 1020 234 1017 243 1012 249 998 240 1012 233 1015 246 991 234 1002 237 993 228 1000 236 991 231 990 226 1001 226 996 223 996 226 993 220 998 218 996 234 983 231 979 224 988 220 988 222 985 217 990 214 988 221 981 229 980 235 970 232 975 229 969 229 975 218 982 217 979 227 973 222 969 224 965 220 969 217 968 222 971 221 974 213 974 216 977 214 979 210 974 207 979 205 978 207 981 200 980 204 982 200 985 198 984 201 982 197 983 200 980 198 978 193 981 192 978 183 979 182 982 191 981 189 983 179 980 173 982 184 975 170 975 181 974 180 971 183 968 177 971 178 967 174 967 181 962 176 961 174 969 170 969 173 965 169 967 169 963 166 964 173 959 167 955 158 956 175 952 170 952 173 949 159 954 159 951 154 949 169 948 159 947 164 940 158 943 166 932 158 937 156 943 154 941 158 935 153 938 154 933 166 929 163 926 161 928 162 923 159 930 154 931 155 928 149 931 153 927 149 925 156 928 157 924 149 924 158 920 146 919 148 917 144 916 139 908 149 893 141 900 142 894 153 886 144 889 139 896 145 887 138 889 137 883 148 878 131 880 134 876 130 879 129 871 144 871 130 870 131 866 128 870 127 866 137 863 130 864 130 859 140 861 142 859 131 858 128 864 124 862 127 859 123 855 126 855 122 854 135 847 125 850 128 844 123 841 128 843 128 840 150 838 152 842 151 836 143 838 148 831 139 837 127 840 123 837 129 837 127 835 122 834 136 835 138 828 144 829 142 826 150 829 152 826 144 826 148 823 143 823 141 818 150 818 152 826 162 833 154 825 156 818 152 816 157 811 151 815 146 813 144 798 147 795 143 797 142 794 145 814 135 818 138 812 134 812 124 830 115 832 118 812 136 801 127 805 130 802 128 800 126 806 120 808 123 805 121 803 118 808 118 803 122 801 118 795 122 795 120 792 125 787 119 791 119 785 115 791 115 785 136 771 152 775 137 770 127 772 127 777 117 783 118 777 115 778 119 771 114 777 112 775 118 770 114 771 116 765 113 770 106 768 113 764 106 765 117 759 123 765 129 759 133 762 134 756 123 762 119 761 119 757 109 761 107 758 114 755 106 758 104 755 111 755 105 753 126 740 133 739 135 733 143 731 147 725 161 728 151 724 155 721 168 723 158 720 163 718 149 722 130 737 105 750 102 749 105 748 102 748 104 745 112 744 104 744 106 733 126 735 112 732 109 728 124 728 115 726 124 724 116 724 118 721 131 723 127 721 130 721 127 719 128 717 122 720 108 716 106 712 116 714 107 709 114 709 105 707 114 705 113 703 135 701 145 705 150 714 164 714 150 713 146 703 153 702 120 703 119 700 109 704 107 701 112 693 132 684 142 691 150 691 160 700 170 701 162 700 157 695 168 691 172 694 170 691 155 694 157 692 151 689 168 688 161 683 159 684 161 686 153 688 151 682 157 683 157 679 148 680 152 685 148 688 144 689 146 686 136 682 148 678 125 683 114 691 112 687 115 686 115 679 121 681 119 676 123 679 125 678 122 674 128 674 123 673 124 671 133 677 141 677 130 675 126 666 121 666 123 665 136 672 131 667 135 667 144 674 155 675 163 683 170 683 152 669 160 671 153 667 163 658 150 660 156 666 137 667 136 663 132 662 133 665 130 663 136 660 124 661 123 658 128 660 139 655 136 653 143 652 148 652 148 655 159 655 161 649 164 653 162 648 168 645 158 647 164 640 160 641 163 632 168 632 164 635 170 635 173 642 172 637 175 636 175 640 176 636 169 632 175 633 178 629 173 630 174 623 171 629 163 628 167 625 169 618 179 617 169 616 171 610 176 613 171 607 174 605 180 607 175 599 181 596 178 594 166 596 172 594 170 592 163 596 151 590 141 575 130 571 124 559 132 553 150 560 165 576 177 582 180 574 172 577 168 571 171 569 175 574 175 571 177 573 174 569 179 569 172 567 173 563 171 566 168 564 171 561 179 565 177 559 173 560 163 550 176 555 177 553 170 550 174 547 160 546 170 541 170 537 156 544 161 536 174 533 170 531 159 535 152 532 157 528 169 527 172 522 164 526 151 519 160 508 150 516 152 505 148 493 152 491 147 492 150 513 142 516 144 521 140 517 140 529 128 530 123 523 124 527 122 527 120 516 116 513 123 509 125 511 126 506 132 507 141 495 136 503 127 505 124 499 135 493 135 488 138 488 127 482 130 480 144 484 135 481 144 472 139 470 143 469 142 462 132 457 136 452 140 453 137 449 142 446 133 432 136 431 136 427 139 430 137 424 140 424 136 419 138 417 133 414 139 406 124 410 137 405 133 402 139 402 133 397 141 397 137 392 139 390 132 384 137 382 135 377 125 369 129 365 125 358 128 354 123 355 130 351 130 341 123 340 123 332 117 334 120 327 117 328 114 321 110 323 111 316 100 310 100 307 94 309 95 304 91 300 81 307 81 297 76 305 69 300 67 306 63 301 68 296 64 293 58 300 55 290 51 293 54 306 40 292 35 274 46 271 52 274 54 271 43 266 38 259 47 252 34 256 33 250 36 250 31 245 36 240 40 242 39 240 50 243 75 260 78 259 55 244 71 246 79 256 78 248 85 247 83 236 72 240 66 238 66 230 64 237 58 237 52 228 61 224 51 222 59 218 47 216 50 212 44 206 46 202 42 195 49 193 47 190 53 184 63 183 68 188 70 184 78 183 82 186 85 183 87 186 87 180 98 182 102 179 114 184 127 172 134 152 144 151 143 146 135 151 128 151 126 145 121 145 123 134 131 128 141 127 151 116 160 112 160 129 164 111 170 113 172 120 175 119 177 109 182 105 184 91 192 88 198 94 197 101 206 118 196 87 214 82 216 85 219 81 222 87 221 81 228 79 231 90 225 114 234 94 242 101 249 114 251 113 244 99 251 104 253 102 248 92 247 77 258 80 281 111 284 108 280 101 283 97 283 89 295 92 287 87 277 69 297 70 299 81 298 70 305 78Z M138 618 128 621 124 619 119 610 131 613 129 611 133 607 126 611 125 604 119 605 111 598 116 596 119 600 113 593 115 588 123 590 117 583 119 575 125 573 136 579 145 594 155 602 152 613 138 618Z M283 84 279 99 270 85 266 74 274 73 283 84Z M527 540 528 544 520 551 517 550 493 563 492 556 501 542 512 536 518 528 527 540Z M548 459 538 462 546 468 549 466 549 472 545 473 545 470 543 473 523 467 513 452 528 448 548 459Z M544 447 545 449 536 451 528 446 511 450 510 448 530 438 541 439 540 445 544 447Z M510 444 494 443 497 432 506 429 523 432 501 436 527 434 510 444Z M540 381 543 383 532 391 522 387 527 376 535 375 540 381Z M137 543 143 534 144 545 137 543Z M127 475 130 470 138 469 132 477 127 475Z M529 303 531 309 516 288 519 283 514 277 518 280 529 303Z M264 1026 266 1028 262 1029 263 1026 260 1030 260 1026 256 1028 259 1022 264 1026Z M276 1019 275 1022 267 1018 267 1025 260 1021 264 1019 256 1015 276 1019Z M316 886 317 889 314 886 315 888 312 886 311 888 302 878 306 877 316 886Z M378 778 380 784 371 787 371 775 375 773 378 778Z M158 539 151 543 149 534 159 536 158 539Z M233 88 237 83 243 98 238 97 233 88Z M536 353 536 362 528 360 528 349 532 350 532 354 536 353Z M166 598 174 602 165 615 163 606 169 600 164 600 166 598Z M556 334 557 343 553 340 543 345 537 333 540 329 544 331 544 326 549 329 546 334 552 337 556 334Z M463 153 468 145 472 147 472 162 461 159 461 152 463 153Z M141 823 130 834 137 821 141 823Z M333 835 332 837 327 835 321 817 327 821 327 831 333 835Z" vector-effect="non-scaling-stroke" /></svg>
+          <div>
+            <p class="eyebrow">72°N</p>
+            <h1 id="isle-name">An Ghraonlainn</h1>
+            <p class="isle-hero__local" lang="kl">Kalaallit Nunaat</p>
+            <p class="isle-hero__lead">Ár bpáirtí sa Ghraonlainn: <a href="https://www.katak.gl/" rel="noopener">Kalaallit Comics 2027</a>, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="isle-section wrap" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Na daoine</h2>
+        <ul class="people" data-people>
+          <li class="person person--open" data-people-open>
+            <div class="person__body">
+              <h3 class="person__name">An dtarraingíonn nó an scríobhann tú anseo?</h3>
+              <p class="person__words">Inis dúinn fút féin agus seol cuid de do shaothar chugainn, agus beidh tú anseo freisin, in éineacht leis na daoine eile.</p>
+              <button class="button button--ink" type="button" data-send-open>Seol do shaothar</button>
+            </div>
+          </li>
+        </ul>
+        <p class="isle-error" data-people-error hidden>Níorbh fhéidir na daoine ar an oileán seo a lódáil. Bain triail eile as ar ball.</p>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="partners-title">
+        <h2 id="partners-title">Páirtithe</h2>
+        <ul class="groups">
+          <li class="group">
+            <h3><a href="https://www.katak.gl/" rel="noopener">Kalaallit Comics 2027</a></h3>
+            <p class="group__kind">Féile greannán · Nuuk</p>
+          </li>
+        </ul>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="near-title">
+        <h2 id="near-title">Comharsana thar an bhfarraige</h2>
+        <div class="near">
+          <div class="near__island">
+            <h3>An Íoslainn</h3>
+            <ul class="near__list" data-near="iceland">
+              <li class="near__card"><span class="near__name">Myndarsögur</span><span class="near__role">Cumann agus foilsitheoir greannán · Reykjavík</span></li>
+              <li class="near__card"><span class="near__name">Siglufjörður Comics Festival</span><span class="near__role">Féile greannán · Siglufjörður</span></li>
+            </ul>
+            <a class="near__go" href="/ga/iceland/">Téigh i dtír</a>
+          </div>
+        </div>
+      </section>
+      <div class="isle-end"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>Imlínte na n-oileán ó <a href="https://www.naturalearthdata.com/">Natural Earth</a> agus <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Ní de réir scála.</p>
+      </div>
+    </footer>
+
+    <dialog class="send send--wide sheet" data-sheet aria-labelledby="sheet-name">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-sheet-close>Dún</button>
+        <h2 id="sheet-name" data-sheet-name></h2>
+        <div data-sheet-body></div>
+      </div>
+    </dialog>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Dún</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Tabhair d’oileán leat</h2>
+          <p class="field">
+            <label for="f-name">D’ainm</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">Ríomhphost</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">D’oileán</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">Cad ba mhaith leat a dhéanamh?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Do shaothar</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Cuir comhaid leis</label>
+            <span class="work__note">Íomhánna nó PDF, suas le 90 MB an ceann.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Nasc chuig do shaothar</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Seol</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">Go raibh maith agat!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Dún</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"ga","path":"/ga/","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Greannáin ó oileáin an Atlantaigh","description":"Tá Island Comics ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.","skip":"Léim chuig na hoileáin","eyebrow":"Comhoibriú greannán san Atlantach","lead":"Greannáin ó oileáin an Atlantaigh, tarraingthe ag na daoine a chónaíonn orthu.","goal":"Táimid ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán: ealaíontóirí, scríbhneoirí, foilsitheoirí, féilte, leabharlanna agus scoileanna. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.","bring":"Tabhair d’oileán leat","sail":"Seol síos an tAtlantach","islands_title":"Na hoileáin","home":"Páirtí ar bord","connected":"Ceangailte","open":"Ag lorg páirtí","tally":"{n} oileán. Páirtí ar bord: {home}. Ceangailte: {connected}. Ag lorg páirtí: {open}.","missing":"An bhfuil d’oileán in easnamh? {link:Scríobh chugainn} agus cuirfimid ar an léarscáil é.","partners_open":"Ár bpáirtithe","partners_title":"Páirtithe Island Comics","partners_lead":"Féilte, foilsitheoirí, leabharlanna agus cumainn timpeall an Atlantaigh a oibríonn linn. Táimid ag lorg páirtí amháin ar a laghad ar gach oileán, agus dá mhéad is ea is fearr.","partners_more":"An bhfuil aithne agat ar fhéile, ar leabharlann, ar fhoilsitheoir nó ar ealaíontóir ar d'oileán? {link:Scríobh chugainn}.","kind_festival":"Féile greannán","kind_publisher":"Foilsitheoir greannán","kind_association":"Cumann agus foilsitheoir greannán","kind_arts":"Eagraíocht ealaíon","how_title":"Conas a oibríonn sé","s1_t":"Abair haló","s1_p":"Inis dúinn cé thú féin, cén t-oileán ina gcónaíonn tú agus cad a dhéanann tú le greannáin. Is leor teachtaireacht amháin.","s2_t":"Malartaigh cúpla greannán","s2_p":"Seolaimid dornán greannán ón Íoslainn agus roghnaíonn tusa cúpla ceann ó d’oileán féin, ionas go bhfeicfimid go léir a bhfuil á dhéanamh ag na daoine eile.","s3_t":"Tarraing d’oileán","s3_p":"Déanann ealaíontóirí ar gach oileán greannán gearr faoi áit a bhfuil aithne acu uirthi: scéal, finscéal nó gnáthlá.","s4_t":"Leabhar amháin, go leor oileán","s4_p":"Tagann na scéalta le chéile i ndíolaim Island Comics, ceann ó gach oileán.","proj_title":"Tionscadal páirtí","proj_name":"The 1627 Corsair Raid","proj_p":"Greannáin faoi ruathar na gcorsánach ar an Íoslainn i 1627, a fhoilseofar ar 4 Iúil 2027. Ba mhaith linn iad a dhéanamh le healaíontóirí ó na háiteanna as ar tháinig na longa agus ó na háiteanna ar shroich siad.","proj_link":"Faoin tionscadal (i mBéarla)","about_title":"Cé sinne","about_p1":"Is é {myndarsogur}, cumann agus foilsitheoir neamhspleách greannán i Reykjavík na hÍoslainne, a reáchtálann Island Comics. Bailíonn ár dtionscadal deirféar, {arctic}, greannáin ón Tuaisceart.","about_p2":"Scríobh chugainn ag {email}.","footer_right":"Imlínte na n-oileán ó {ne} agus {osm}. Ní de réir scála.","lang_label":"Teanga","write_home":"Scríobh chugainn","equator":"An Meánchiorcal","load_error":"Níorbh fhéidir na hoileáin a lódáil. Bain triail eile as ar ball.","draft_note":"Níor léigh cainteoir dúchais an t-aistriúchán seo fós. Cabhraigh linn é a fheabhsú: {email}","form_title":"Tabhair d’oileán leat","f_name":"D’ainm","f_email":"Ríomhphost","f_island":"D’oileán","f_what":"Cad ba mhaith leat a dhéanamh?","f_work":"Do shaothar","f_files":"Cuir comhaid leis","f_files_note":"Íomhánna nó PDF, suas le 90 MB an ceann.","f_link":"Nasc chuig do shaothar","f_remove":"Bain","f_send":"Seol","f_close":"Dún","thanks_t":"Go raibh maith agat!","thanks_p":"Tháinig do theachtaireacht chugainn. Scríobhfaimid ar ais chuig {address}.","err_send":"Chuaigh rud éigin amú. Bain triail eile as, nó scríobh chuig {email}.","err_big":"Tá sé sin rómhór. Is féidir le gach comhad a bheith suas le 90 MB agus 300 MB san iomlán.","err_type":"Seol íomhánna (JPG, PNG, WebP, GIF, TIFF, HEIC) nó comhaid PDF.","err_count":"Is féidir leat suas le 8 gcomhad a sheoladh.","err_often":"Tháinig a lán teachtaireachtaí as seo san uair dheireanach. Bain triail eile as ar ball beag.","err_link":"Seiceáil an nasc, le do thoil.","err_partial":"Tháinig do theachtaireacht chugainn, ach níor tháinig na comhaid go léir. Is féidir leat nasc a sheoladh ina n-áit.","isle_back":"Ar ais chuig an bhfarraige","isle_people":"Na daoine","isle_partners":"Páirtithe","isle_near":"Comharsana thar an bhfarraige","isle_go":"Téigh i dtír","isle_open_title":"An dtarraingíonn nó an scríobhann tú anseo?","isle_open_text":"Inis dúinn fút féin agus seol cuid de do shaothar chugainn, agus beidh tú anseo freisin, in éineacht leis na daoine eile.","isle_open_button":"Seol do shaothar","isle_more":"Féach ar an saothar","isle_original":"Léigh an bunleagan","isle_translation":"Léigh an t-aistriúchán","isle_lang":"Bunteanga: {lang}","isle_load_error":"Níorbh fhéidir na daoine ar an oileán seo a lódáil. Bain triail eile as ar ball.","role_illustration":"Léaráidíocht","role_script":"Script","role_writing":"Scríbhneoireacht","role_comics":"Greannáin","role_editing":"Eagarthóireacht"},"islands":{"greenland":{"name":"An Ghraonlainn","note":"Ár bpáirtí sa Ghraonlainn: {partner}, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027."},"iceland":{"name":"An Íoslainn","note":"Tosaíonn Island Comics anseo, le {partner} i Reykjavík agus {partner2}."},"faroe":{"name":"Oileáin Fharó"},"shetland":{"name":"Sealtainn"},"orkney":{"name":"Inse Orc"},"achill":{"name":"Acaill"},"aran":{"name":"Oileáin Árann"},"azores":{"name":"Na hAsóir","note":"Ár bpáirtithe sna hAsóir: {partner}, féile greannán ar São Miguel, agus {partner2} ar Pico."},"bermuda":{"name":"Beirmiúda"},"madeira":{"name":"Maidéara","note":"Ár bpáirtí i Maidéara: {partner}, foilsitheoir greannán i bhFunchal."},"canary":{"name":"Na hOileáin Chanáracha"},"cabo-verde":{"name":"Rinn Verde","note":"Ár bpáirtí i Rinn Verde: {partner}, foilsitheoir i Mindelo."},"sao-tome":{"name":"São Tomé agus Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=12" defer></script>
+    <script src="/eyja.js?v=1" defer></script>
+  </body>
+</html>

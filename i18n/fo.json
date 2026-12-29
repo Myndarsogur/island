@@ -69,7 +69,25 @@
   "err_count": "Tú kanst senda upp til 8 fílur.",
   "err_often": "Nógv boð eru komin herfrá seinasta tíman. Royn aftur eitt sindur seinni.",
   "err_link": "Kanna leinkið.",
-  "err_partial": "Boðini komu til okkara, men ikki allar fílurnar. Tú kanst senda eitt leinki ístaðin."
+  "err_partial": "Boðini komu til okkara, men ikki allar fílurnar. Tú kanst senda eitt leinki ístaðin.",
+  "isle_back": "Aftur á havið",
+  "isle_people": "Fólkið",
+  "isle_partners": "Samstarvsfelagar",
+  "isle_near": "Grannar hinumegin havið",
+  "isle_go": "Ganga á land",
+  "isle_open_title": "Teknar ella skrivar tú her?",
+  "isle_open_text": "Sig okkum frá tær og send okkum nøkur av tínum verkum. So verður tú eisini her, saman við hinum.",
+  "isle_open_button": "Send tíni verk",
+  "isle_more": "Sí verkini",
+  "isle_original": "Les upprunatekstin",
+  "isle_translation": "Les týðingina",
+  "isle_lang": "Upprunamál: {lang}",
+  "isle_load_error": "Ikki eydnaðist at heinta fólkið á oynni. Royn aftur seinni.",
+  "role_illustration": "Myndprýðing",
+  "role_script": "Handrit",
+  "role_writing": "Skriving",
+  "role_comics": "Teknirøðir",
+  "role_editing": "Ritstjórn"
  },
  "islands": {
   "greenland": {

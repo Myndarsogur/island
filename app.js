@@ -3,6 +3,8 @@
 // Words come from the page itself (tools/build.py puts each language's strings in #strings).
 // "Bring your island" opens our own window: name, email, island, what they want to do, and their work
 // as files and/or a link. It goes to the islandcomics Worker (thjonn/) and on to Stjórnborð.
+// An island with a partner has its own page (/azores/, /is/azores/ …, built by tools/build.py) with the people
+// who make comics there; on the sea it gets a door ("Go ashore") and the names of its people.
 const S = JSON.parse(document.getElementById("strings").textContent);
 const T = S.t;
 const WORKER = "https://islandcomics.myndarsogur.workers.dev";
@@ -86,6 +88,7 @@ const render = () => {
     li.className = `stop stop--${island.x > 55 ? "left" : "right"} stop--m${island.xm > 50 ? "left" : "right"}`;
     li.dataset.status = island.status;
     li.dataset.id = island.id;
+    li.id = island.id;
     li.style.setProperty("--y", island.y);
     li.style.setProperty("--x", island.x);
     li.style.setProperty("--xm", island.xm);
@@ -113,6 +116,13 @@ const render = () => {
       links[i ? `partner${i + 1}` : "partner"] = (wording) => html("a", { href: p.url, rel: "noopener", text: wording || partnerName(p) });
     });
     if (words.note) text.append(html("p", { class: "stop__note" }, ...fill(words.note, links)));
+    // The door to the island's own page. The names of its people come in later, from the database (drawPeople).
+    if (island.status === "home") {
+      const ashore = `${S.path || "/"}${island.id}/`;
+      text.append(html("p", { class: "stop__people", "data-people-of": island.id, hidden: "" }));
+      text.append(html("p", { class: "stop__door" }, html("a", { class: "stop__open", href: ashore, text: T.isle_go })));
+      li.querySelector(".stop__shape")?.addEventListener("click", () => { location.href = ashore; });
+    }
     // Only Iceland, the home of the project, has the general button; every other island has its own.
     const general = island.id === "iceland";
     const label = !general && T.write_island ? fillText(T.write_island, { name: words.about || name }) : T.write_home;
@@ -124,6 +134,17 @@ const render = () => {
     stopsList.appendChild(li);
   });
 };
+
+// The people on each island, from the Island Comics database: their names by the island's door.
+const drawPeople = () => fetch(`${WORKER}/v1/folk`).then((r) => (r.ok ? r.json() : { folk: [] })).then(({ folk }) => {
+  const list = new Intl.ListFormat(S.lang, { type: "conjunction" });
+  stopsList.querySelectorAll("[data-people-of]").forEach((line) => {
+    const names = folk.filter((p) => p.eyja === line.dataset.peopleOf).map((p) => p.nafn);
+    line.textContent = names.length ? list.format(names) : "";
+    line.hidden = !names.length;
+  });
+  later(drawSea);
+}).catch(() => {});
 
 // --- the sea: latitude lines, the voyage, the readout -------------------------------------------------------
 
@@ -343,11 +364,13 @@ const openSend = (island = "") => {
   (first || form.elements.hvad).focus();
 };
 
+// On an island's own page the window already knows the island.
+const ISLAND = document.body.dataset.islandName || "";
 document.querySelectorAll("[data-send-open]").forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     if (partnersWindow?.open) partnersWindow.close();
-    openSend();
+    openSend(ISLAND);
   });
 });
 
@@ -449,6 +472,10 @@ if (sea) Promise.all([
   drawPartners();
   watch();
   later(drawSea);
+  drawPeople();
+  // Back from an island's page (/#azores): to that island, once the sea is drawn.
+  const back = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (back && back.classList.contains("stop")) requestAnimationFrame(() => requestAnimationFrame(() => back.scrollIntoView({ block: "center" })));
   window.addEventListener("scroll", () => later(onScroll), { passive: true });
   new ResizeObserver(() => later(drawSea)).observe(sea);
   narrow.addEventListener("change", () => later(drawSea));

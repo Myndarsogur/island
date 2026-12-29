@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/eyja.html, data/islands.json og i18n/da.json. Breyttu þar, ekki hér. -->
+<!-- Fólkið kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk); eyja.js setur það á síðuna. -->
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Kap Verde · Island Comics</title>
+    <meta name="description" content="Vores partner på Kap Verde er JOVEMTUDO, et forlag i Mindelo." />
+    <meta property="og:title" content="Kap Verde · Island Comics" />
+    <meta property="og:description" content="Vores partner på Kap Verde er JOVEMTUDO, et forlag i Mindelo." />
+    <meta property="og:url" content="https://islandcomics.org/da/cabo-verde/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/da/cabo-verde/" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/cabo-verde/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/cabo-verde/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/cabo-verde/" />
+    <link rel="alternate" hreflang="fo" href="https://islandcomics.org/fo/cabo-verde/" />
+    <link rel="alternate" hreflang="kl" href="https://islandcomics.org/kl/cabo-verde/" />
+    <link rel="alternate" hreflang="ga" href="https://islandcomics.org/ga/cabo-verde/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/cabo-verde/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/cabo-verde/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/cabo-verde/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=10" />
+  </head>
+  <body data-island="cabo-verde" data-island-name="Kap Verde">
+    <a class="skip-link" href="#people">Folkene</a>
+    <header class="isle-top">
+      <nav class="langs wrap" aria-label="Sprog">
+        <ul>
+          <li><a href="/cabo-verde/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/is/cabo-verde/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/cabo-verde/" hreflang="da" lang="da" aria-current="page">Dansk</a></li>
+          <li><a href="/fo/cabo-verde/" hreflang="fo" lang="fo">Føroyskt</a></li>
+          <li><a href="/kl/cabo-verde/" hreflang="kl" lang="kl">Kalaallisut</a></li>
+          <li><a href="/ga/cabo-verde/" hreflang="ga" lang="ga">Gaeilge</a></li>
+          <li><a href="/pt/cabo-verde/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/cabo-verde/" hreflang="es" lang="es">Español</a></li>
+        </ul>
+      </nav>
+      <div class="wrap isle-top__inner">
+        <a class="isle-back" href="/da/#cabo-verde">Island Comics<small>Tilbage til havet</small></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="isle-hero" aria-labelledby="isle-name">
+        <div class="wrap isle-hero__inner">
+          <svg class="isle-hero__shape" viewBox="0 0 1060 968" aria-hidden="true" focusable="false"><path d="M327 828 335 836 340 847 342 873 339 885 326 894 322 902 316 902 297 885 292 875 286 880 290 867 286 854 296 854 293 839 327 828Z M486 851 482 860 488 885 484 893 458 917 427 929 398 925 373 912 330 876 320 861 316 845 320 830 344 795 362 782 407 759 435 753 451 757 462 766 468 778 478 804 486 851Z M851 682 855 691 855 724 864 768 863 789 851 808 831 813 821 829 801 827 768 806 755 787 766 759 760 750 770 744 775 734 772 726 760 725 764 713 780 701 790 682 785 676 805 666 805 676 815 666 820 672 815 676 825 681 842 677 851 682Z M1018 447 1030 464 1023 471 1020 485 968 526 928 545 878 547 860 534 825 520 816 511 812 495 816 467 824 457 834 453 848 439 840 372 846 348 861 364 893 376 910 378 923 359 936 357 987 371 995 376 1002 396 1018 405 1021 417 1018 447Z M605 273 627 289 630 286 630 313 622 314 570 315 514 289 483 282 455 293 423 344 416 373 400 336 386 317 382 293 355 283 343 270 339 253 345 236 390 221 405 226 440 252 488 246 522 260 588 267 605 273Z M885 339 876 281 864 258 849 266 846 255 847 226 854 218 854 213 845 211 840 203 839 169 889 135 909 158 898 178 904 184 902 230 904 244 920 263 915 294 905 307 910 323 905 329 885 339Z M274 170 272 173 278 180 299 191 306 205 306 223 295 232 277 238 238 243 223 254 172 235 159 225 155 217 146 222 149 206 158 192 169 183 178 180 201 180 211 175 206 165 231 148 236 148 241 159 261 148 275 160 278 167 274 170Z M795 849 805 859 802 870 780 891 785 896 768 929 740 937 671 930 633 917 604 891 593 878 593 853 562 838 556 818 547 802 562 770 552 734 563 727 568 702 577 689 568 661 560 649 552 644 572 634 556 629 577 613 582 613 587 629 601 620 613 627 617 641 607 650 617 664 653 686 647 691 660 694 667 700 678 718 701 743 713 751 724 749 743 770 754 770 755 781 785 838 795 849Z M259 154 253 162 209 182 174 222 156 235 74 243 66 236 64 227 64 176 54 158 34 150 30 137 34 126 62 98 89 98 115 75 146 59 163 54 219 30 236 39 265 41 275 52 275 70 300 81 315 99 309 114 283 143 259 154Z M355 272 372 275 368 286 349 283 347 274 355 272Z M284 199 302 206 312 217 319 234 333 237 341 232 350 235 349 245 336 250 309 251 298 236 284 230 274 220 274 209 284 199Z" vector-effect="non-scaling-stroke" /></svg>
+          <div>
+            <p class="eyebrow">16°N</p>
+            <h1 id="isle-name">Kap Verde</h1>
+
+            <p class="isle-hero__lead">Vores partner på Kap Verde er <a href="https://www.jovemtudo.com/" rel="noopener">JOVEMTUDO</a>, et forlag i Mindelo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="isle-section wrap" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Folkene</h2>
+        <ul class="people" data-people>
+          <li class="person person--open" data-people-open>
+            <div class="person__body">
+              <h3 class="person__name">Tegner eller skriver du her?</h3>
+              <p class="person__words">Fortæl os om dig selv, og send os noget af dit arbejde. Så kommer du også med her, side om side med de andre.</p>
+              <button class="button button--ink" type="button" data-send-open>Send dit arbejde</button>
+            </div>
+          </li>
+        </ul>
+        <p class="isle-error" data-people-error hidden>Folkene på øen kunne ikke hentes. Prøv igen senere.</p>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="partners-title">
+        <h2 id="partners-title">Partnere</h2>
+        <ul class="groups">
+          <li class="group">
+            <h3><a href="https://www.jovemtudo.com/" rel="noopener">JOVEMTUDO</a></h3>
+            <p class="group__kind">Tegneserieforlag · Mindelo</p>
+          </li>
+        </ul>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="near-title">
+        <h2 id="near-title">Naboer på den anden side af havet</h2>
+        <div class="near">
+          <div class="near__island">
+            <h3>Madeira</h3>
+            <ul class="near__list" data-near="madeira">
+              <li class="near__card"><span class="near__name">Sétima Dimensão</span><span class="near__role">Tegneserieforlag · Funchal</span></li>
+            </ul>
+            <a class="near__go" href="/da/madeira/">Gå i land</a>
+          </div>
+        </div>
+      </section>
+      <div class="isle-end"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>Øernes omrids fra <a href="https://www.naturalearthdata.com/">Natural Earth</a> og <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Ikke målfast.</p>
+      </div>
+    </footer>
+
+    <dialog class="send send--wide sheet" data-sheet aria-labelledby="sheet-name">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-sheet-close>Luk</button>
+        <h2 id="sheet-name" data-sheet-name></h2>
+        <div data-sheet-body></div>
+      </div>
+    </dialog>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Luk</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Tag din ø med</h2>
+          <p class="field">
+            <label for="f-name">Dit navn</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">Din ø</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">Hvad har du lyst til at lave?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Dit arbejde</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Tilføj filer</label>
+            <span class="work__note">Billeder eller PDF, op til 90 MB pr. fil.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Link til dit arbejde</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Send</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">Tak!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Luk</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"da","path":"/da/","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Tegneserier fra øerne i Atlanterhavet","description":"Island Comics søger tegneseriepartnere, mindst én på hver ø i Atlanterhavet, for at lave en antologi med en historie fra hver ø.","skip":"Spring til øerne","eyebrow":"Et tegneseriesamarbejde i Atlanterhavet","lead":"Tegneserier fra øerne i Atlanterhavet, tegnet af de mennesker, der bor der.","goal":"Vi søger tegneseriepartnere, mindst én på hver ø: tegnere, forfattere, forlag, festivaler, biblioteker og skoler. Sammen laver vi en antologi med en historie fra hver ø. Når en ø kommer med, fylder vi den med blæk.","bring":"Tag din ø med","sail":"Sejl ned gennem Atlanterhavet","islands_title":"Øerne","home":"Partner om bord","connected":"Forbundet","open":"Søger en partner","tally":"{n} øer. Partner om bord: {home}. Forbundet: {connected}. Søger en partner: {open}.","missing":"Mangler din ø? {link:Skriv til os}, så sætter vi den på kortet.","partners_open":"Vores partnere","partners_title":"Partnere i Island Comics","partners_lead":"Festivaler, forlag, biblioteker og foreninger rundt om Atlanterhavet, som arbejder sammen med os. Vi søger mindst én partner på hver ø, og jo flere, jo bedre.","partners_more":"Kender du en festival, et bibliotek, et forlag eller en tegner på din ø? {link:Skriv til os}.","kind_festival":"Tegneseriefestival","kind_publisher":"Tegneserieforlag","kind_association":"Tegneserieforening og forlag","kind_arts":"Kunstforening","how_title":"Sådan foregår det","s1_t":"Sig hej","s1_p":"Fortæl os, hvem du er, hvilken ø du bor på, og hvad du laver med tegneserier. Én besked er nok.","s2_t":"Byt et par tegneserier","s2_p":"Vi sender en håndfuld tegneserier fra Island, og du vælger nogle stykker fra din ø, så vi alle kan se, hvad de andre laver.","s3_t":"Tegn din ø","s3_p":"Tegnere på hver ø laver en kort tegneserie om et sted, de kender: en historie, et sagn eller en helt almindelig dag.","s4_t":"Én bog, mange øer","s4_p":"Historierne samles i Island Comics-antologien, med én fra hver ø.","proj_title":"Et partnerprojekt","proj_name":"The 1627 Corsair Raid","proj_p":"Tegneserier om korsarernes angreb på Island i 1627, som udkommer den 4. juli 2027. Vi vil gerne lave dem med tegnere fra de steder, skibene kom fra, og de steder, de nåede.","proj_link":"Om projektet (på engelsk)","about_title":"Hvem vi er","about_p1":"Island Comics drives af {myndarsogur}, en uafhængig tegneserieforening og et forlag i Reykjavík på Island. Vores søsterprojekt, {arctic}, samler tegneserier fra det høje nord.","about_p2":"Skriv til os på {email}.","footer_right":"Øernes omrids fra {ne} og {osm}. Ikke målfast.","lang_label":"Sprog","write_home":"Skriv til os","write_island":"Skriv til os om {name}","equator":"Ækvator","load_error":"Øerne kunne ikke indlæses. Prøv igen senere.","form_title":"Tag din ø med","f_name":"Dit navn","f_email":"E-mail","f_island":"Din ø","f_what":"Hvad har du lyst til at lave?","f_work":"Dit arbejde","f_files":"Tilføj filer","f_files_note":"Billeder eller PDF, op til 90 MB pr. fil.","f_link":"Link til dit arbejde","f_remove":"Fjern","f_send":"Send","f_close":"Luk","thanks_t":"Tak!","thanks_p":"Din besked er nået frem. Vi skriver tilbage til {address}.","err_send":"Noget gik galt. Prøv igen, eller skriv til {email}.","err_big":"Det er for meget. Hver fil må højst fylde 90 MB og alle tilsammen 300 MB.","err_type":"Send billeder (JPG, PNG, WebP, GIF, TIFF, HEIC) eller PDF-filer.","err_count":"Du kan sende op til 8 filer.","err_often":"Der er kommet mange beskeder herfra den sidste time. Prøv igen lidt senere.","err_link":"Tjek venligst linket.","err_partial":"Din besked er nået frem, men ikke alle filerne. Du kan sende et link i stedet.","isle_back":"Tilbage til havet","isle_people":"Folkene","isle_partners":"Partnere","isle_near":"Naboer på den anden side af havet","isle_go":"Gå i land","isle_open_title":"Tegner eller skriver du her?","isle_open_text":"Fortæl os om dig selv, og send os noget af dit arbejde. Så kommer du også med her, side om side med de andre.","isle_open_button":"Send dit arbejde","isle_more":"Se værkerne","isle_original":"Læs originalen","isle_translation":"Læs oversættelsen","isle_lang":"Originalsprog: {lang}","isle_load_error":"Folkene på øen kunne ikke hentes. Prøv igen senere.","role_illustration":"Illustration","role_script":"Manuskript","role_writing":"Tekst","role_comics":"Tegneserier","role_editing":"Redaktion"},"islands":{"greenland":{"name":"Grønland","note":"Vores partner i Grønland er {partner}, landsbibliotekets tegneseriefestival i Nuuk i efteråret 2027."},"iceland":{"name":"Island","note":"Island Comics begynder her, hos {partner} i Reykjavík og {partner2}."},"faroe":{"name":"Færøerne"},"shetland":{"name":"Shetland"},"orkney":{"name":"Orkney"},"achill":{"name":"Achill"},"aran":{"name":"Aranøerne"},"azores":{"name":"Azorerne","note":"Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, og {partner2} på Pico."},"bermuda":{"name":"Bermuda"},"madeira":{"name":"Madeira","note":"Vores partner på Madeira er {partner}, et tegneserieforlag i Funchal."},"canary":{"name":"De Kanariske Øer"},"cabo-verde":{"name":"Kap Verde","note":"Vores partner på Kap Verde er {partner}, et forlag i Mindelo."},"sao-tome":{"name":"São Tomé og Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=12" defer></script>
+    <script src="/eyja.js?v=1" defer></script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/eyja.html, data/islands.json og i18n/ga.json. Breyttu þar, ekki hér. -->
+<!-- Fólkið kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk); eyja.js setur það á síðuna. -->
+<html lang="ga">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>An Íoslainn · Island Comics</title>
+    <meta name="description" content="Tosaíonn Island Comics anseo, le Myndarsögur i Reykjavík agus Siglufjörður Comics Festival." />
+    <meta property="og:title" content="An Íoslainn · Island Comics" />
+    <meta property="og:description" content="Tosaíonn Island Comics anseo, le Myndarsögur i Reykjavík agus Siglufjörður Comics Festival." />
+    <meta property="og:url" content="https://islandcomics.org/ga/iceland/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/ga/iceland/" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/iceland/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/iceland/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/iceland/" />
+    <link rel="alternate" hreflang="fo" href="https://islandcomics.org/fo/iceland/" />
+    <link rel="alternate" hreflang="kl" href="https://islandcomics.org/kl/iceland/" />
+    <link rel="alternate" hreflang="ga" href="https://islandcomics.org/ga/iceland/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/iceland/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/iceland/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/iceland/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=10" />
+  </head>
+  <body data-island="iceland" data-island-name="An Íoslainn">
+    <a class="skip-link" href="#people">Na daoine</a>
+    <header class="isle-top">
+      <nav class="langs wrap" aria-label="Teanga">
+        <ul>
+          <li><a href="/iceland/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/is/iceland/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/iceland/" hreflang="da" lang="da">Dansk</a></li>
+          <li><a href="/fo/iceland/" hreflang="fo" lang="fo">Føroyskt</a></li>
+          <li><a href="/kl/iceland/" hreflang="kl" lang="kl">Kalaallisut</a></li>
+          <li><a href="/ga/iceland/" hreflang="ga" lang="ga" aria-current="page">Gaeilge</a></li>
+          <li><a href="/pt/iceland/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/iceland/" hreflang="es" lang="es">Español</a></li>
+        </ul>
+      </nav>
+      <div class="wrap isle-top__inner">
+        <a class="isle-back" href="/ga/#iceland">Island Comics<small>Ar ais chuig an bhfarraige</small></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="isle-hero" aria-labelledby="isle-name">
+        <div class="wrap isle-hero__inner">
+          <svg class="isle-hero__shape" viewBox="0 0 1060 768" aria-hidden="true" focusable="false"><path d="M913 56 878 80 876 84 883 93 882 100 874 110 867 112 864 119 873 121 873 132 893 133 904 125 915 140 916 150 913 164 901 178 894 193 902 185 898 198 902 200 937 183 943 185 939 199 950 208 943 212 927 247 946 213 951 212 958 217 953 210 973 220 987 217 988 226 993 227 996 238 1000 231 1005 230 1012 238 1009 268 995 272 1004 276 1005 279 981 291 982 293 1009 283 1021 292 1014 302 980 309 983 311 1017 306 1016 315 1007 320 1014 318 1016 321 1013 324 1018 327 1027 311 1030 331 1028 336 1021 341 1024 347 1019 352 1004 352 1001 344 982 334 986 340 983 344 964 346 993 348 999 356 1015 366 1011 369 999 366 982 367 1001 372 1010 382 1004 388 995 385 992 387 1002 391 1004 394 988 395 985 400 992 408 986 413 963 418 951 400 942 398 948 401 947 407 955 411 957 418 967 425 967 429 951 425 946 429 955 439 952 442 940 443 944 452 948 453 961 440 951 456 946 484 927 490 943 482 929 480 924 492 913 505 914 499 909 505 911 509 914 508 916 513 911 517 903 518 894 511 883 518 885 511 880 512 877 504 878 513 874 511 869 497 859 492 866 495 870 504 866 504 869 511 867 518 860 518 859 521 864 521 861 523 842 531 841 528 830 539 838 536 837 540 813 549 809 552 814 554 798 569 796 568 796 572 784 578 782 588 770 603 767 605 770 599 756 611 744 616 740 613 743 616 740 618 739 627 738 621 730 613 728 626 726 613 727 627 723 630 725 606 722 601 722 613 717 617 719 628 709 629 704 626 700 629 700 625 688 633 666 640 667 632 665 637 663 636 663 641 651 650 654 643 660 641 651 634 651 639 642 640 644 643 636 645 632 656 627 657 629 661 644 658 637 668 632 665 628 668 630 673 638 671 628 690 606 701 603 697 613 688 603 689 594 685 599 703 607 703 586 707 554 718 530 712 523 714 515 709 513 712 500 709 475 695 459 691 457 685 444 685 454 688 428 686 426 683 424 683 424 686 413 685 397 671 403 671 399 669 400 665 396 669 392 666 396 666 394 663 386 649 383 651 390 663 379 648 378 642 384 637 391 636 402 644 390 632 393 621 378 638 376 648 358 634 374 636 373 632 363 633 367 627 367 615 363 614 365 619 360 627 352 628 354 632 321 611 319 599 333 596 315 594 309 601 317 609 303 608 302 616 273 619 261 610 235 616 209 609 203 614 200 611 191 617 180 615 175 618 172 601 177 589 182 589 173 583 177 559 185 564 193 583 205 583 210 575 219 572 224 575 239 569 247 564 239 560 240 556 245 554 245 557 250 558 252 554 240 546 243 544 257 547 263 552 261 544 270 545 273 540 267 542 268 538 272 536 262 535 262 530 252 530 269 507 279 506 275 505 284 500 299 504 301 500 295 501 298 497 281 495 273 496 249 516 236 512 248 500 260 497 245 498 242 493 250 472 269 464 265 460 276 450 282 450 281 454 288 458 295 459 289 458 284 451 288 449 278 448 286 442 295 441 285 440 277 445 281 438 274 448 261 456 262 459 257 459 247 467 245 458 240 477 232 480 227 471 223 474 227 461 224 459 226 455 217 459 217 445 208 434 215 440 219 429 230 424 233 419 212 432 210 430 221 416 210 412 213 400 210 405 209 402 207 404 200 403 196 407 198 410 190 411 187 409 192 409 189 403 179 403 185 408 182 409 176 404 141 400 136 394 122 395 116 401 106 397 108 394 101 399 95 411 80 413 71 404 62 375 82 368 101 377 113 367 125 368 124 364 130 365 130 369 132 367 133 374 136 373 140 368 139 357 146 353 153 355 146 368 150 376 151 367 159 356 166 362 181 354 173 352 188 344 190 350 184 354 190 353 191 359 199 365 195 358 203 350 219 349 239 357 242 354 255 358 269 357 272 352 267 349 278 330 276 320 272 320 270 326 251 339 225 332 218 326 208 328 204 325 210 321 213 323 211 320 204 321 217 304 238 294 258 278 263 281 262 276 285 267 259 269 263 263 259 254 252 259 248 249 245 260 239 269 234 269 223 255 227 251 244 246 249 234 236 246 227 248 232 242 230 241 225 245 221 243 221 248 215 251 210 224 209 240 205 245 202 238 199 246 195 236 198 225 191 224 192 252 187 250 187 244 179 242 187 230 183 226 177 236 174 227 170 239 162 242 155 236 155 232 153 233 152 246 147 252 136 249 132 245 124 252 109 252 103 262 86 265 78 262 79 250 76 253 61 242 35 243 30 238 46 226 48 216 54 212 68 220 88 240 96 238 88 236 73 211 97 222 75 199 71 181 75 177 115 202 120 210 119 222 126 216 127 219 135 218 134 214 145 210 130 208 123 199 130 196 150 197 149 192 155 188 143 193 107 187 96 164 97 157 103 153 120 165 127 164 151 176 154 175 122 159 103 135 105 125 110 121 130 133 138 133 142 143 138 132 128 126 118 113 134 112 142 119 135 109 124 107 137 95 164 110 167 125 174 118 177 135 169 149 182 132 184 141 189 138 179 154 184 153 191 142 190 162 196 133 204 132 212 150 204 180 217 150 223 160 222 164 225 161 220 179 223 178 230 163 226 145 221 138 224 128 231 124 221 128 189 108 180 91 200 87 213 91 217 96 217 91 234 86 218 85 217 83 225 78 224 75 214 81 204 80 209 66 214 64 195 74 197 64 194 65 184 77 171 73 163 64 176 64 178 57 169 48 172 46 180 51 178 47 188 46 192 51 192 47 186 41 194 42 207 53 218 43 229 53 231 50 228 44 231 44 237 60 249 73 247 88 252 85 255 88 258 84 258 88 268 87 272 95 266 101 272 100 278 106 287 108 288 130 295 133 293 144 297 140 295 130 304 128 307 133 302 139 304 143 321 145 323 152 297 157 299 160 315 156 317 158 312 164 324 163 325 172 322 176 326 181 321 191 307 199 320 206 310 216 297 215 289 198 280 198 290 207 288 215 294 226 312 228 305 244 320 236 319 253 304 269 319 262 328 272 329 300 337 331 340 327 335 309 340 297 339 270 340 267 343 269 350 291 354 293 349 257 356 237 378 218 383 223 380 248 383 249 382 242 386 242 386 252 395 261 400 250 390 243 401 239 403 254 403 242 410 226 414 225 411 219 414 214 415 202 409 190 410 180 400 145 404 132 417 130 424 124 432 124 450 173 465 181 472 207 478 211 479 204 482 205 488 208 487 212 492 189 488 169 483 162 491 151 488 141 496 134 508 132 514 136 516 130 523 138 519 129 522 117 533 112 535 113 535 120 539 110 543 109 547 111 545 122 555 116 561 124 558 133 563 130 568 135 571 147 569 159 586 164 593 180 597 181 601 210 609 219 612 230 612 219 607 211 611 189 608 175 597 167 597 160 590 150 587 130 589 114 599 114 611 120 623 119 626 127 632 128 641 139 656 171 654 157 661 154 651 153 665 152 668 160 673 130 681 123 680 114 690 103 704 107 710 126 714 121 725 117 728 118 723 121 725 125 730 118 739 128 731 113 744 106 736 113 746 110 754 117 748 108 753 86 744 69 744 56 738 45 740 39 744 43 745 38 750 36 752 44 751 40 756 36 761 44 767 35 769 39 773 31 780 33 785 31 797 39 793 43 794 55 803 54 803 58 814 60 817 71 809 83 817 88 816 95 831 95 845 111 849 101 848 87 867 82 882 58 889 56 897 60 913 56Z" vector-effect="non-scaling-stroke" /></svg>
+          <div>
+            <p class="eyebrow">65°N</p>
+            <h1 id="isle-name">An Íoslainn</h1>
+            <p class="isle-hero__local" lang="is">Ísland</p>
+            <p class="isle-hero__lead">Tosaíonn Island Comics anseo, le <a href="https://myndarsogur.is/" rel="noopener">Myndarsögur</a> i Reykjavík agus <a href="https://comicsfestival.is/" rel="noopener">Siglufjörður Comics Festival</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="isle-section wrap" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Na daoine</h2>
+        <ul class="people" data-people>
+          <li class="person person--open" data-people-open>
+            <div class="person__body">
+              <h3 class="person__name">An dtarraingíonn nó an scríobhann tú anseo?</h3>
+              <p class="person__words">Inis dúinn fút féin agus seol cuid de do shaothar chugainn, agus beidh tú anseo freisin, in éineacht leis na daoine eile.</p>
+              <button class="button button--ink" type="button" data-send-open>Seol do shaothar</button>
+            </div>
+          </li>
+        </ul>
+        <p class="isle-error" data-people-error hidden>Níorbh fhéidir na daoine ar an oileán seo a lódáil. Bain triail eile as ar ball.</p>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="partners-title">
+        <h2 id="partners-title">Páirtithe</h2>
+        <ul class="groups">
+          <li class="group">
+            <h3><a href="https://myndarsogur.is/" rel="noopener">Myndarsögur</a></h3>
+            <p class="group__kind">Cumann agus foilsitheoir greannán · Reykjavík</p>
+          </li>
+          <li class="group">
+            <h3><a href="https://comicsfestival.is/" rel="noopener">Siglufjörður Comics Festival</a></h3>
+            <p class="group__kind">Féile greannán · Siglufjörður</p>
+          </li>
+        </ul>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="near-title">
+        <h2 id="near-title">Comharsana thar an bhfarraige</h2>
+        <div class="near">
+          <div class="near__island">
+            <h3>An Ghraonlainn</h3>
+            <ul class="near__list" data-near="greenland">
+              <li class="near__card"><span class="near__name">Kalaallit Comics 2027</span><span class="near__role">Féile greannán · Nuuk</span></li>
+            </ul>
+            <a class="near__go" href="/ga/greenland/">Téigh i dtír</a>
+          </div>
+          <div class="near__island">
+            <h3>Na hAsóir</h3>
+            <ul class="near__list" data-near="azores">
+              <li class="near__card"><span class="near__name">FLOP</span><span class="near__role">Féile greannán · São Miguel</span></li>
+              <li class="near__card"><span class="near__name">MiratecArts</span><span class="near__role">Eagraíocht ealaíon · Pico</span></li>
+            </ul>
+            <a class="near__go" href="/ga/azores/">Téigh i dtír</a>
+          </div>
+        </div>
+      </section>
+      <div class="isle-end"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>Imlínte na n-oileán ó <a href="https://www.naturalearthdata.com/">Natural Earth</a> agus <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Ní de réir scála.</p>
+      </div>
+    </footer>
+
+    <dialog class="send send--wide sheet" data-sheet aria-labelledby="sheet-name">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-sheet-close>Dún</button>
+        <h2 id="sheet-name" data-sheet-name></h2>
+        <div data-sheet-body></div>
+      </div>
+    </dialog>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Dún</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Tabhair d’oileán leat</h2>
+          <p class="field">
+            <label for="f-name">D’ainm</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">Ríomhphost</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">D’oileán</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">Cad ba mhaith leat a dhéanamh?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Do shaothar</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Cuir comhaid leis</label>
+            <span class="work__note">Íomhánna nó PDF, suas le 90 MB an ceann.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Nasc chuig do shaothar</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Seol</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">Go raibh maith agat!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Dún</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"ga","path":"/ga/","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Greannáin ó oileáin an Atlantaigh","description":"Tá Island Comics ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán san Atlantach, chun díolaim a dhéanamh le scéal ó gach oileán.","skip":"Léim chuig na hoileáin","eyebrow":"Comhoibriú greannán san Atlantach","lead":"Greannáin ó oileáin an Atlantaigh, tarraingthe ag na daoine a chónaíonn orthu.","goal":"Táimid ag lorg páirtithe greannán, páirtí amháin ar a laghad ar gach oileán: ealaíontóirí, scríbhneoirí, foilsitheoirí, féilte, leabharlanna agus scoileanna. Le chéile déanfaimid díolaim le scéal ó gach oileán. Nuair a thagann oileán isteach, cuirimid dúch air.","bring":"Tabhair d’oileán leat","sail":"Seol síos an tAtlantach","islands_title":"Na hoileáin","home":"Páirtí ar bord","connected":"Ceangailte","open":"Ag lorg páirtí","tally":"{n} oileán. Páirtí ar bord: {home}. Ceangailte: {connected}. Ag lorg páirtí: {open}.","missing":"An bhfuil d’oileán in easnamh? {link:Scríobh chugainn} agus cuirfimid ar an léarscáil é.","partners_open":"Ár bpáirtithe","partners_title":"Páirtithe Island Comics","partners_lead":"Féilte, foilsitheoirí, leabharlanna agus cumainn timpeall an Atlantaigh a oibríonn linn. Táimid ag lorg páirtí amháin ar a laghad ar gach oileán, agus dá mhéad is ea is fearr.","partners_more":"An bhfuil aithne agat ar fhéile, ar leabharlann, ar fhoilsitheoir nó ar ealaíontóir ar d'oileán? {link:Scríobh chugainn}.","kind_festival":"Féile greannán","kind_publisher":"Foilsitheoir greannán","kind_association":"Cumann agus foilsitheoir greannán","kind_arts":"Eagraíocht ealaíon","how_title":"Conas a oibríonn sé","s1_t":"Abair haló","s1_p":"Inis dúinn cé thú féin, cén t-oileán ina gcónaíonn tú agus cad a dhéanann tú le greannáin. Is leor teachtaireacht amháin.","s2_t":"Malartaigh cúpla greannán","s2_p":"Seolaimid dornán greannán ón Íoslainn agus roghnaíonn tusa cúpla ceann ó d’oileán féin, ionas go bhfeicfimid go léir a bhfuil á dhéanamh ag na daoine eile.","s3_t":"Tarraing d’oileán","s3_p":"Déanann ealaíontóirí ar gach oileán greannán gearr faoi áit a bhfuil aithne acu uirthi: scéal, finscéal nó gnáthlá.","s4_t":"Leabhar amháin, go leor oileán","s4_p":"Tagann na scéalta le chéile i ndíolaim Island Comics, ceann ó gach oileán.","proj_title":"Tionscadal páirtí","proj_name":"The 1627 Corsair Raid","proj_p":"Greannáin faoi ruathar na gcorsánach ar an Íoslainn i 1627, a fhoilseofar ar 4 Iúil 2027. Ba mhaith linn iad a dhéanamh le healaíontóirí ó na háiteanna as ar tháinig na longa agus ó na háiteanna ar shroich siad.","proj_link":"Faoin tionscadal (i mBéarla)","about_title":"Cé sinne","about_p1":"Is é {myndarsogur}, cumann agus foilsitheoir neamhspleách greannán i Reykjavík na hÍoslainne, a reáchtálann Island Comics. Bailíonn ár dtionscadal deirféar, {arctic}, greannáin ón Tuaisceart.","about_p2":"Scríobh chugainn ag {email}.","footer_right":"Imlínte na n-oileán ó {ne} agus {osm}. Ní de réir scála.","lang_label":"Teanga","write_home":"Scríobh chugainn","equator":"An Meánchiorcal","load_error":"Níorbh fhéidir na hoileáin a lódáil. Bain triail eile as ar ball.","draft_note":"Níor léigh cainteoir dúchais an t-aistriúchán seo fós. Cabhraigh linn é a fheabhsú: {email}","form_title":"Tabhair d’oileán leat","f_name":"D’ainm","f_email":"Ríomhphost","f_island":"D’oileán","f_what":"Cad ba mhaith leat a dhéanamh?","f_work":"Do shaothar","f_files":"Cuir comhaid leis","f_files_note":"Íomhánna nó PDF, suas le 90 MB an ceann.","f_link":"Nasc chuig do shaothar","f_remove":"Bain","f_send":"Seol","f_close":"Dún","thanks_t":"Go raibh maith agat!","thanks_p":"Tháinig do theachtaireacht chugainn. Scríobhfaimid ar ais chuig {address}.","err_send":"Chuaigh rud éigin amú. Bain triail eile as, nó scríobh chuig {email}.","err_big":"Tá sé sin rómhór. Is féidir le gach comhad a bheith suas le 90 MB agus 300 MB san iomlán.","err_type":"Seol íomhánna (JPG, PNG, WebP, GIF, TIFF, HEIC) nó comhaid PDF.","err_count":"Is féidir leat suas le 8 gcomhad a sheoladh.","err_often":"Tháinig a lán teachtaireachtaí as seo san uair dheireanach. Bain triail eile as ar ball beag.","err_link":"Seiceáil an nasc, le do thoil.","err_partial":"Tháinig do theachtaireacht chugainn, ach níor tháinig na comhaid go léir. Is féidir leat nasc a sheoladh ina n-áit.","isle_back":"Ar ais chuig an bhfarraige","isle_people":"Na daoine","isle_partners":"Páirtithe","isle_near":"Comharsana thar an bhfarraige","isle_go":"Téigh i dtír","isle_open_title":"An dtarraingíonn nó an scríobhann tú anseo?","isle_open_text":"Inis dúinn fút féin agus seol cuid de do shaothar chugainn, agus beidh tú anseo freisin, in éineacht leis na daoine eile.","isle_open_button":"Seol do shaothar","isle_more":"Féach ar an saothar","isle_original":"Léigh an bunleagan","isle_translation":"Léigh an t-aistriúchán","isle_lang":"Bunteanga: {lang}","isle_load_error":"Níorbh fhéidir na daoine ar an oileán seo a lódáil. Bain triail eile as ar ball.","role_illustration":"Léaráidíocht","role_script":"Script","role_writing":"Scríbhneoireacht","role_comics":"Greannáin","role_editing":"Eagarthóireacht"},"islands":{"greenland":{"name":"An Ghraonlainn","note":"Ár bpáirtí sa Ghraonlainn: {partner}, féile greannán na leabharlainne náisiúnta in Nuuk, fómhar 2027."},"iceland":{"name":"An Íoslainn","note":"Tosaíonn Island Comics anseo, le {partner} i Reykjavík agus {partner2}."},"faroe":{"name":"Oileáin Fharó"},"shetland":{"name":"Sealtainn"},"orkney":{"name":"Inse Orc"},"achill":{"name":"Acaill"},"aran":{"name":"Oileáin Árann"},"azores":{"name":"Na hAsóir","note":"Ár bpáirtithe sna hAsóir: {partner}, féile greannán ar São Miguel, agus {partner2} ar Pico."},"bermuda":{"name":"Beirmiúda"},"madeira":{"name":"Maidéara","note":"Ár bpáirtí i Maidéara: {partner}, foilsitheoir greannán i bhFunchal."},"canary":{"name":"Na hOileáin Chanáracha"},"cabo-verde":{"name":"Rinn Verde","note":"Ár bpáirtí i Rinn Verde: {partner}, foilsitheoir i Mindelo."},"sao-tome":{"name":"São Tomé agus Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=12" defer></script>
+    <script src="/eyja.js?v=1" defer></script>
+  </body>
+</html>

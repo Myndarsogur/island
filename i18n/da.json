@@ -68,7 +68,25 @@
   "err_count": "Du kan sende op til 8 filer.",
   "err_often": "Der er kommet mange beskeder herfra den sidste time. Prøv igen lidt senere.",
   "err_link": "Tjek venligst linket.",
-  "err_partial": "Din besked er nået frem, men ikke alle filerne. Du kan sende et link i stedet."
+  "err_partial": "Din besked er nået frem, men ikke alle filerne. Du kan sende et link i stedet.",
+  "isle_back": "Tilbage til havet",
+  "isle_people": "Folkene",
+  "isle_partners": "Partnere",
+  "isle_near": "Naboer på den anden side af havet",
+  "isle_go": "Gå i land",
+  "isle_open_title": "Tegner eller skriver du her?",
+  "isle_open_text": "Fortæl os om dig selv, og send os noget af dit arbejde. Så kommer du også med her, side om side med de andre.",
+  "isle_open_button": "Send dit arbejde",
+  "isle_more": "Se værkerne",
+  "isle_original": "Læs originalen",
+  "isle_translation": "Læs oversættelsen",
+  "isle_lang": "Originalsprog: {lang}",
+  "isle_load_error": "Folkene på øen kunne ikke hentes. Prøv igen senere.",
+  "role_illustration": "Illustration",
+  "role_script": "Manuskript",
+  "role_writing": "Tekst",
+  "role_comics": "Tegneserier",
+  "role_editing": "Redaktion"
  },
  "islands": {
   "greenland": {
