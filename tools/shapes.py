@@ -1,7 +1,8 @@
 """Island outlines for islandcomics.org, from Natural Earth (public domain, naturalearthdata.com).
 
     python3 -I tools/shapes.py <ne_10m_land.geojson> <ne_10m_minor_islands.geojson> [osm-dir] > data/shapes.json
-    python3 -I tools/shapes.py --sundur data/shapes.json      (only moves islands apart, see SEPARATE, in place)
+    python3 -I tools/shapes.py --sundur data/shapes.json [id …]   (only moves islands apart, see SEPARATE, in place;
+                                                                   with ids, only those islands)
 
 Natural Earth's cartographers drew these coastlines; this script only picks each island's polygons,
 projects them around the island's own centre, simplifies them and fits them in a box. Every island
@@ -38,10 +39,15 @@ BOXES = {
 GROW = {"azores": 3.0, "cabo-verde": 2.3, "canary": 1.7, "madeira": 1.8, "sao-tome": 2.6}
 
 # Growing can make neighbours touch or overlap: in the Azores, Faial disappeared into Pico and Corvo ran into Flores
-# (Marco Fraga da Silva, who was born on Faial, 29 Dec 2026). In these groups two islands that are too close move
-# apart, along the line between their centres, until at least this much sea lies between them (in units of the
-# 1000-wide box). The group keeps its arrangement; distances were never to scale.
-SEPARATE = {"azores": 12}
+# (Marco Fraga da Silva, who was born on Faial, 29 Dec 2026). In Cabo Verde São Vicente ran into Santo Antão, Santa
+# Luzia and Raso into São Vicente and São Nicolau, Brava into Fogo and Maio into Santiago (fixed the same day).
+# On 30 Dec 2026 the owner found more groups too tight („margar þeirra eru alltof þéttar“): in the Canaries La
+# Graciosa lay on Lanzarote, Lobos on Fuerteventura and Lanzarote on Fuerteventura; in Bermuda two islets at the east
+# end overlapped; in the Faroes, Shetland and Achill the sounds were under a pixel wide, so the islands ran together.
+# In these groups two islands that are too close move apart, along the line between their centres, until at least
+# this much sea lies between them (in units of the 1000-wide box). The group keeps its arrangement; distances were
+# never to scale.
+SEPARATE = {"azores": 12, "cabo-verde": 12, "canary": 12, "bermuda": 12, "faroe": 12, "shetland": 12, "achill": 12}
 PAD = 30
 
 def osm_rings(path):
@@ -143,6 +149,16 @@ def sea(r1, r2):
     return min(min(seg_dist(p, r2[j - 1], r2[j]) for p in r1 for j in range(len(r2))),
                min(seg_dist(p, r1[j - 1], r1[j]) for p in r2 for j in range(len(r1))))
 
+def distinct(rs):
+    """The same ring once: Natural Earth has some Falkland islets both in land and in minor islands."""
+    seen, out = set(), []
+    for r in rs:
+        key = tuple((round(x), round(y)) for x, y in r)
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
 def separate(rs, gap, step=1.0, rounds=600):
     rs = [list(r) for r in rs]
     size = [area(r) for r in rs]
@@ -174,22 +190,27 @@ def boxed(rs):
 def path(rs):
     return " ".join("M" + " ".join(f"{x + PAD:.0f} {y + PAD:.0f}" for x, y in r) + "Z" for r in rs)
 
-def sundur(fname):
-    """Apply SEPARATE to an existing shapes.json, so it need not be built again from the map data."""
+def sundur(fname, ids=()):
+    """Apply SEPARATE (and drop repeated rings) in an existing shapes.json, so it need not be built again from the
+    map data. With ids, only those islands are touched."""
     text = open(fname, encoding="utf-8").read()
     shapes = json.loads(text)
-    for iid, gap in SEPARATE.items():
+    for iid in ids or shapes:
         s = shapes[iid]
         rs = []
         for part in s["d"].split("Z"):
             n = [float(v) for v in part.replace("M", " ").split()]
             if n:
                 rs.append([(x - PAD, y - PAD) for x, y in zip(n[0::2], n[1::2])])
-        rs, W, H = boxed(separate(rs, gap))
+        once = distinct(rs)
+        if iid not in SEPARATE and len(once) == len(rs):
+            continue
+        gap = SEPARATE.get(iid)
+        rs, W, H = boxed(separate(once, gap) if gap else once)
         s["d"] = path(rs)
         s["viewBox"] = f"0 0 {W + 2 * PAD:.0f} {H + 2 * PAD:.0f}"
         s["rings"] = len(rs)
-        print(f"{iid}: {len(rs)} islands at least {gap} apart, viewBox {s['viewBox']}", file=sys.stderr)
+        print(f"{iid}: {len(rs)} islands" + (f" at least {gap} apart" if gap else "") + f", viewBox {s['viewBox']}", file=sys.stderr)
     with open(fname, "w", encoding="utf-8") as f:
         f.write(json.dumps(shapes, ensure_ascii=False, separators=(",", ":")) + "\n")
 
@@ -227,6 +248,7 @@ def main(land, minor, osm=None):
             sr = simplify_ring(r, 2.2)
             if sr:
                 keep.append(sr)
+        keep = distinct(keep)
         W, H = w * s, h * s
         if iid in SEPARATE:
             keep, W, H = boxed(separate(keep, SEPARATE[iid]))
@@ -239,6 +261,6 @@ def main(land, minor, osm=None):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--sundur"]:
-        sundur(sys.argv[2])
+        sundur(sys.argv[2], sys.argv[3:])
     else:
         main(*sys.argv[1:4])

@@ -146,6 +146,217 @@ const drawPeople = () => fetch(`${WORKER}/v1/folk`).then((r) => (r.ok ? r.json()
   later(drawSea);
 }).catch(() => {});
 
+// --- room on the sea ----------------------------------------------------------------------------------------
+// Each island keeps its place across the sea (x in islands.json); its depth (y) is where it would like to lie.
+// Nothing may lie on anything else. The owner, 30 Dec 2026: the words ran onto the islands and even behind some.
+// So an island moves down the sea, with its words, until its outline and its words are clear of every island and
+// every word above it. Where there is room, nothing moves. The voyage then goes round the words (drawVoyage).
+
+const ROOM_WORDS = 30; // sea between words and anything else
+const ROOM_ISLANDS = 14; // sea between two outlines
+const ROOM_VOYAGE = 14; // how far the voyage keeps from words
+const ROOM_TOP = 24; // sea above the first island and its words
+
+const rect = (l, t, r, b) => ({ l, t, r, b });
+const moved = (b, x, y) => rect(b.l + x, b.t + y, b.r + x, b.b + y);
+const grown = (b, n) => rect(b.l - n, b.t - n, b.r + n, b.b + n);
+const meets = (a, b, room) => a.l < b.r + room && b.l < a.r + room && a.t < b.b + room && b.t < a.b + room;
+const holds = (b, [x, y]) => x > b.l && x < b.r && y > b.t && y < b.b;
+
+// The outline as drawn, around the middle of its box: the box is wider or taller than the island in it.
+const outlineOf = (stop) => {
+  const svg = stop.querySelector(".stop__shape");
+  const style = getComputedStyle(svg);
+  const [, , vw, vh] = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+  const k = Math.min(parseFloat(style.width) / vw, parseFloat(style.height) / vh);
+  const b = svg.querySelector("path").getBBox();
+  return rect((b.x - vw / 2) * k, (b.y - vh / 2) * k, (b.x + b.width - vw / 2) * k, (b.y + b.height - vh / 2) * k);
+};
+
+// The middle of an island's box, measured from origin, without the rise and the bob of its animation.
+const middleOf = (stop, origin) => {
+  const svg = stop.querySelector(".stop__shape");
+  const r = svg.getBoundingClientRect();
+  const m = new DOMMatrix(getComputedStyle(svg).transform);
+  return [r.left + r.width / 2 - m.e - origin.left, r.top + r.height / 2 - m.f - origin.top];
+};
+
+// Where an island's words are, measured from origin: the lines as set, not the column they are set in.
+const wordsOf = (stop, origin) => {
+  let all = null;
+  const add = (r) => {
+    if (r.width < 1) return;
+    const b = rect(r.left - origin.left, r.top - origin.top, r.right - origin.left, r.bottom - origin.top);
+    all = all ? rect(Math.min(all.l, b.l), Math.min(all.t, b.t), Math.max(all.r, b.r), Math.max(all.b, b.b)) : b;
+  };
+  stop.querySelectorAll(".stop__text > :not([hidden])").forEach((part) => {
+    const button = part.matches(".stop__mail") ? part : part.querySelector(".stop__open");
+    if (button) return add(button.getBoundingClientRect());
+    const range = document.createRange();
+    range.selectNodeContents(part);
+    [...range.getClientRects()].forEach(add);
+  });
+  // A little more below and to the right, for the underlines and the door's shadow.
+  return all && rect(all.l - 2, all.t - 2, all.r + 4, all.b + 5);
+};
+
+// A name longer than its column (Grønhøvdaoyggjarnar on a phone) is set smaller, never broken or run onto the island.
+const fitName = (stop) => {
+  const name = stop.querySelector(".stop__name");
+  name.style.removeProperty("font-size");
+  if (name.scrollWidth <= name.clientWidth + 1) return;
+  const size = parseFloat(getComputedStyle(name).fontSize);
+  name.style.fontSize = `${Math.max(15, Math.floor((size * name.clientWidth) / name.scrollWidth))}px`;
+};
+
+// On a wide screen, down the sea from north to south: each island as deep as it likes, or deeper if something above
+// is in the way. On a phone the islands already come one under another, so nothing needs to move.
+const settle = () => {
+  const stops = [...stopsList.querySelectorAll(".stop")];
+  stops.forEach((stop) => ["--top", "--edge", "--words"].forEach((name) => stop.style.removeProperty(name)));
+  if (narrow.matches) {
+    stops.forEach(fitName);
+    sea.style.removeProperty("--deep");
+    return;
+  }
+  const page = document.documentElement.clientWidth;
+  const seaLeft = sea.getBoundingClientRect().left;
+  const placed = [];
+  let floor = 0;
+  stops.forEach((stop) => {
+    const outline = outlineOf(stop);
+    const x = stop.offsetLeft;
+    // The words begin just past the outline as drawn, not past its box, and their column ends inside the page.
+    const left = stop.classList.contains("stop--left");
+    const edge = Math.max(0, left ? -outline.l : outline.r);
+    stop.style.setProperty("--edge", `${edge.toFixed(1)}px`);
+    const room = (left ? seaLeft + x - edge : page - seaLeft - x - edge) - 18 - 14;
+    if (room < Math.min(250, page * 0.4)) stop.style.setProperty("--words", `${Math.max(150, Math.floor(room))}px`);
+    fitName(stop);
+    const mine = [{ b: outline, words: false }];
+    const words = wordsOf(stop, stop.getBoundingClientRect());
+    if (words) mine.push({ b: words, words: true });
+    let y = Math.max(stop.offsetTop, floor);
+    const lower = () => {
+      for (const m of mine) if (y + m.b.t < ROOM_TOP) return ROOM_TOP - m.b.t;
+      for (const other of placed) for (const m of mine) for (const o of other) {
+        const room = m.words || o.words ? ROOM_WORDS : ROOM_ISLANDS;
+        if (meets(moved(m.b, x, y), o.b, room)) return o.b.b + room - m.b.t;
+      }
+      return null;
+    };
+    for (let deeper = lower(); deeper !== null; deeper = lower()) y = Math.max(y + 1, deeper);
+    stop.style.setProperty("--top", `${y.toFixed(1)}px`);
+    placed.push(mine.map((m) => ({ b: moved(m.b, x, y), words: m.words })));
+    floor = y;
+  });
+  const bottom = Math.max(...placed.flat().map((o) => o.b.b));
+  sea.style.setProperty("--deep", `${Math.ceil(bottom + 56)}px`);
+};
+
+// The way from one island to the next round everything in its way: the shortest line from corner to corner of the
+// words (and of the islands it does not call at), kept a little off them.
+const corners = (b) => [[b.l, b.t], [b.r, b.t], [b.r, b.b], [b.l, b.b]];
+const through = (p, q, b) => {
+  // Does the line from p to q pass through the inside of b? (Along an edge or through a corner is clear.)
+  const [l, t, r, bt] = [b.l + 0.5, b.t + 0.5, b.r - 0.5, b.b - 0.5];
+  const dx = q[0] - p[0];
+  const dy = q[1] - p[1];
+  let t0 = 0;
+  let t1 = 1;
+  for (const [k, n] of [[-dx, p[0] - l], [dx, r - p[0]], [-dy, p[1] - t], [dy, bt - p[1]]]) {
+    if (k === 0) {
+      if (n < 0) return false;
+      continue;
+    }
+    const u = n / k;
+    if (k < 0) t0 = Math.max(t0, u);
+    else t1 = Math.min(t1, u);
+    if (t0 >= t1) return false;
+  }
+  return true;
+};
+// side: how far left and right the voyage may go, so it never leaves the page. No way at all gives null.
+const shortest = (from, to, blocks, side) => {
+  const free = (c) => c[0] >= side[0] && c[0] <= side[1] && !blocks.some((b) => holds(b, c));
+  const nodes = [from, to, ...blocks.flatMap(corners).filter(free)];
+  const clear = (a, b) => !blocks.some((block) => through(nodes[a], nodes[b], block));
+  const far = nodes.map(() => Infinity);
+  const back = nodes.map(() => -1);
+  const done = nodes.map(() => false);
+  far[0] = 0;
+  for (;;) {
+    let at = -1;
+    nodes.forEach((_, i) => { if (!done[i] && far[i] < Infinity && (at < 0 || far[i] < far[at])) at = i; });
+    if (at < 0) return null;
+    if (at === 1) break;
+    done[at] = true;
+    nodes.forEach((n, i) => {
+      if (done[i]) return;
+      const d = far[at] + Math.hypot(n[0] - nodes[at][0], n[1] - nodes[at][1]);
+      if (d < far[i] && clear(at, i)) {
+        far[i] = d;
+        back[i] = at;
+      }
+    });
+  }
+  const way = [];
+  for (let i = 1; i >= 0; i = back[i]) way.unshift(nodes[i]);
+  return way;
+};
+
+// The voyage through every island, north to south, as one smooth line. Where words leave little sea (on a phone),
+// it keeps closer to them, and then it may pass over an island it does not call at. A stretch that would graze words
+// once it is smoothed is drawn straight: the straight way is always clear.
+const TRIES = [[ROOM_VOYAGE, true], [ROOM_VOYAGE / 2, true], [ROOM_VOYAGE / 2, false], [3, false]];
+const drawVoyage = (points, words, outlines, side) => {
+  const way = [points[0]];
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const [from, to] = [points[i], points[i + 1]];
+    const top = Math.min(from[1], to[1]) - 600;
+    const bottom = Math.max(from[1], to[1]) + 600;
+    const others = outlines.filter((_, k) => k !== i && k !== i + 1).map((b) => grown(b, 6));
+    let found = null;
+    const clear = (b) => !holds(b, from) && !holds(b, to);
+    for (const [room, roundIslands] of TRIES) {
+      // Words that come right up to an island's middle are kept off without the extra sea.
+      const kept = words.filter(Boolean).map((b) => (clear(grown(b, room)) ? grown(b, room) : b));
+      const blocks = [...kept, ...(roundIslands ? others : [])];
+      found = shortest(from, to, blocks.filter((b) => b.b > top && b.t < bottom && clear(b)), side);
+      if (found) break;
+    }
+    way.push(...(found || [from, to]).slice(1));
+  }
+  const grazes = (p0, c1, c2, p1) => {
+    for (let k = 1; k < 32; k += 1) {
+      const t = k / 32;
+      const u = 1 - t;
+      const at = [0, 1].map((a) => u * u * u * p0[a] + 3 * u * u * t * c1[a] + 3 * u * t * t * c2[a] + t * t * t * p1[a]);
+      if (words.some((b) => b && holds(b, at))) return true;
+    }
+    return false;
+  };
+  const pair = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  let d = `M${pair(way[0])}`;
+  for (let i = 0; i < way.length - 1; i += 1) {
+    const p0 = way[Math.max(0, i - 1)];
+    const p1 = way[i];
+    const p2 = way[i + 1];
+    const p3 = way[Math.min(way.length - 1, i + 2)];
+    const most = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 3;
+    const tangent = (a, b) => {
+      const v = [(b[0] - a[0]) / 6, (b[1] - a[1]) / 6];
+      const n = Math.hypot(...v);
+      return n > most ? v.map((c) => (c * most) / n) : v;
+    };
+    const [t1, t2] = [tangent(p0, p2), tangent(p1, p3)];
+    const c1 = [p1[0] + t1[0], p1[1] + t1[1]];
+    const c2 = [p2[0] - t2[0], p2[1] - t2[1]];
+    d += grazes(p1, c1, c2, p2) ? ` L${pair(p2)}` : ` C${pair(c1)} ${pair(c2)} ${pair(p2)}`;
+  }
+  return d;
+};
+
 // --- the sea: latitude lines, the voyage, the readout -------------------------------------------------------
 
 // Latitude to depth in the sea, following the islands (the sea is not to scale either).
@@ -171,15 +382,14 @@ const latForY = (y) => {
 };
 
 const drawSea = () => {
+  settle();
   const box = sea.getBoundingClientRect();
   routes.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
   routes.innerHTML = "";
 
   const stops = [...stopsList.querySelectorAll(".stop")];
-  const points = stops.map((stop) => {
-    const r = stop.querySelector(".stop__shape").getBoundingClientRect();
-    return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
-  });
+  const points = stops.map((stop) => middleOf(stop, box));
+  const words = stops.map((stop) => wordsOf(stop, box));
 
   let low = Infinity;
   marks = stops.map((stop, i) => {
@@ -187,26 +397,27 @@ const drawSea = () => {
     return [points[i][1], low];
   });
 
-  // Parallels across the sea, at their place among the islands.
+  // Parallels across the sea, at their place among the islands. The name stands at the right edge, or at the left
+  // where an island's words are in the way; with words on both sides the parallel goes without its name there.
   LATITUDES.forEach((lat) => {
     const y = yForLat(lat);
     if (y === null) return;
     el("line", { class: "parallel", x1: 0, x2: box.width, y1: y, y2: y }, routes);
     const label = el("text", { class: "parallel__label", x: box.width - 12, y: y - 8, "text-anchor": "end" }, routes);
     label.textContent = lat === 0 ? T.equator : formatLat(lat);
+    const free = () => {
+      const b = label.getBBox();
+      return !words.some((w) => w && meets(rect(b.x, b.y, b.x + b.width, b.y + b.height), w, 6));
+    };
+    if (free()) return;
+    label.setAttribute("x", 12);
+    label.setAttribute("text-anchor", "start");
+    if (!free()) label.remove();
   });
 
-  // The voyage through every island, north to south: dotted ahead, inked behind.
-  let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const p0 = points[Math.max(0, i - 1)];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[Math.min(points.length - 1, i + 2)];
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
-  }
+  // The voyage through every island, north to south, round the words: dotted ahead, inked behind.
+  const outlines = stops.map((stop, i) => moved(outlineOf(stop), ...points[i]));
+  const d = drawVoyage(points, words, outlines, [4 - box.left, document.documentElement.clientWidth - box.left - 4]);
   el("path", { class: "voyage", d }, routes);
   trail = el("path", { class: "trail", d }, routes);
   length = trail.getTotalLength();
@@ -463,7 +674,7 @@ const later = (fn) => {
 
 if (sea) Promise.all([
   fetch("/data/islands.json?v=11").then((r) => r.json()),
-  fetch("/data/shapes.json?v=5").then((r) => r.json())
+  fetch("/data/shapes.json?v=7").then((r) => r.json())
 ]).then(([list, outlines]) => {
   islands = list;
   shapes = outlines;
