@@ -420,5 +420,7 @@ h2 { margin: 0; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .hero h1, .panel:nth-child(odd), .panel:nth-child(even), .side__card,
   .isle-hero h1, .person:nth-child(odd), .person:nth-child(even) { transform: none; }
-  .stop__shape, .stop__text { opacity: 1; transform: none; }
+  .stop__shape { opacity: 1; transform: none; }
+  /* The words keep translateY(-50%): it sets them by the middle of their island, and is no motion (owner, 30 Dec 2026). */
+  .stop__text { opacity: 1; }
 }
