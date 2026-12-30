@@ -33,6 +33,10 @@ SKRÁR
                                    á eyju eða texta fyrir ofan færir app.js hana neðar (settle), og siglingaleiðin
                                    krækir fyrir textann (drawVoyage). Eigandinn, 30. des. 2026: texti má aldrei
                                    skarast á við eyjarnar. Prófað á 8 breiddum (390–1920 px) og öllum 8 málunum.
+                                   Leiðin er einn samfelldur, náttúrulegur splæsiferill gegnum miðjur eyjanna;
+                                   þar sem hann snertir texta bætast við festipunktar fram hjá textanum, aldrei
+                                   horn eða beinir kaflar (eigandinn, 30. des.: „á alltaf að vera fallega
+                                   aflíðandi“). Blekið fylgir lesdýptinni á skjánum og rennur mjúkt á eftir.
                                    "partner": {name, url} gerir {partner} í texta eyjunnar að hlekk. Eyja má hafa
                                    marga samstarfsaðila (eigandi, 26. des. 2026: „miklu frekar að hafa fleiri en færri“):
                                    þá er "partner" listi og {partner2}, {partner3} … eru hlekkir á þann annan, þriðja …;
