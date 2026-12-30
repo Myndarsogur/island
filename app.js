@@ -516,18 +516,27 @@ const drawSea = () => {
   length = trail.getTotalLength();
   const scale = length / Math.max(1, voyage.depths[voyage.depths.length - 1][0]);
   depths = voyage.depths.map(([gone, deepest]) => [gone * scale, deepest]);
+  evenOut(box.height);
   trail.style.strokeDasharray = `${length}`;
   inked = null;
   onScroll();
 };
 
 // The ink follows the reader: its tip is where the voyage first goes deeper than the eye line, so it is always where
-// the reader is, however wide the line swings. And it glides there rather than jumping with every turn of the wheel
-// (owner, 30 Dec 2026: the line moved „pínu skart eða ört“).
-const GLIDE = 220; // ms for the ink to come most of the way
+// the reader is, however wide the line swings. Where the line runs across the sea rather than down it, that would
+// send the tip racing, so the ink is evened out over a screen of reading and the tip has a top
+// speed: it sets off and comes to rest softly, and never darts (owner, 30 Dec 2026: the line moved „pínu skart eða
+// ört“, and then „ég verð bara stressaður að sjá hana fara um“).
+const EVEN = 0.5; // screen heights of reading on each side that the ink is evened out over
+const SETTLE = 700; // ms for the tip to come most of the way, when it is not at its top speed
+const TOP = 0.8; // the tip's top speed, in screen heights a second
+const PUSH = 1; // how fast it gathers or loses speed, in screen heights a second, per second
+const STEP = 4; // px of depth between the evened-out samples
 let depths = [];
+let evened = [];
 let inked = null;
 let aim = 0;
+let speed = 0;
 let gliding = 0;
 let glidedAt = 0;
 
@@ -543,12 +552,41 @@ const inkFor = (depth) => {
   const [[l0, y0], [l1, y1]] = [depths[lo], depths[hi]];
   return l0 + ((depth - y0) / (y1 - y0)) * (l1 - l0);
 };
+// The mean ink over the reading on either side of each depth. The stretch narrows at the top and bottom of the sea,
+// so the ink is still nothing at the start and all of it at the end.
+const evenOut = (height) => {
+  const n = Math.max(1, Math.ceil(height / STEP));
+  const sums = [0];
+  for (let i = 0; i <= n; i += 1) sums.push(sums[i] + inkFor(Math.min(height, i * STEP)));
+  const reach = Math.round((EVEN * window.innerHeight) / STEP);
+  evened = [];
+  for (let i = 0; i <= n; i += 1) {
+    const r = Math.min(reach, i, n - i);
+    evened.push((sums[i + r + 1] - sums[i - r]) / (2 * r + 1));
+  }
+};
+const evenFor = (depth) => {
+  if (!evened.length) return inkFor(depth);
+  const at = Math.max(0, Math.min(evened.length - 1, depth / STEP));
+  const i = Math.min(evened.length - 2, Math.floor(at));
+  if (i < 0) return evened[0];
+  return evened[i] + (at - i) * (evened[i + 1] - evened[i]);
+};
 const paint = () => { trail.style.strokeDashoffset = `${(length - inked).toFixed(1)}`; };
 const glide = (now) => {
-  const k = 1 - Math.exp(-Math.min(100, Math.max(0, now - glidedAt)) / GLIDE);
+  const dt = Math.min(0.1, Math.max(0, now - glidedAt) / 1000);
   glidedAt = now;
-  inked += (aim - inked) * k;
-  if (Math.abs(aim - inked) < 0.5) inked = aim;
+  const screen = window.innerHeight;
+  const gap = aim - inked;
+  const far = Math.abs(gap);
+  const want = Math.sign(gap) * Math.min(TOP * screen, far / (SETTLE / 1000), Math.sqrt(2 * PUSH * screen * far));
+  const most = PUSH * screen * dt;
+  speed += Math.max(-most, Math.min(most, want - speed));
+  const next = inked + speed * dt;
+  if (far < 0.5 || (aim - next) * gap <= 0) {
+    inked = aim;
+    speed = 0;
+  } else inked = next;
   paint();
   gliding = inked === aim ? 0 : requestAnimationFrame(glide);
 };
@@ -558,9 +596,10 @@ const onScroll = () => {
   const box = sea.getBoundingClientRect();
   const eye = window.innerHeight * 0.55;
   const depth = Math.max(0, Math.min(box.height, eye - box.top));
-  aim = still.matches ? length : inkFor(depth);
+  aim = still.matches ? length : evenFor(depth);
   if (inked === null || still.matches) {
     inked = aim;
+    speed = 0;
     paint();
   } else if (!gliding && inked !== aim) {
     glidedAt = performance.now();
