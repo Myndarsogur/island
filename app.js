@@ -443,7 +443,7 @@ const findVoyage = (points, words, outlines, side) => {
   const start = (i) => (wanderOf(i) ? [swing(i, wanderOf(i))] : []);
   const chosen = legs.map((_, i) => start(i));
   const level = legs.map(() => 0);
-  const tried = legs.map(() => false);
+  const tried = legs.map(() => 0); // how many times the leg has chosen its pins
   const pinsOf = (i) => {
     const leg = legs[i];
     if (!level[i]) return chosen[i];
@@ -465,11 +465,12 @@ const findVoyage = (points, words, outlines, side) => {
   };
   const stretches = (from, to) => chain.slice(0, -1).map((node, k) => k).filter((k) => chain[k].leg >= from && chain[k].leg <= to);
   const touching = (k) => touches(chain[k].p, curves[k], chain[k + 1].p, legs[chain[k].leg].keep);
-  // How deep a stretch goes into the words it should keep off, summed over its points.
+  // How deep a stretch goes into the words it should keep off, summed over its points: the same points touches looks
+  // at, so a stretch that goes nowhere into them does not touch them either.
   const depthIn = (k) => {
     let into = 0;
-    for (let m = 1; m < 24; m += 1) {
-      const { q } = onCurve(chain[k].p, curves[k], chain[k + 1].p, m / 24);
+    for (let m = 1; m < 40; m += 1) {
+      const { q } = onCurve(chain[k].p, curves[k], chain[k + 1].p, m / 40);
       for (const b of legs[chain[k].leg].keep) {
         const deep = Math.min(q[0] - b.l, b.r - q[0], q[1] - b.t, b.b - q[1]);
         if (deep > 0) into += deep;
@@ -497,11 +498,21 @@ const findVoyage = (points, words, outlines, side) => {
   // bend as wide as it can be.
   const choose = (i, first) => {
     const leg = legs[i];
-    const free = (q) => q[0] > side[0] && q[0] < side[1] && !leg.blocks.some((b) => holds(b, q));
+    // A pin may stand anywhere the line itself may go: off the words by half the room, as the line is checked (so one
+    // can stand in a narrow gap between two blocks of words, on a phone), and on the page.
+    const free = (q) => !leg.keep.some((b) => holds(b, q));
     const options = [chosen[i], start(i), [], ...[-64, -40, -20, 20, 40, 64].map((n) => [swing(i, n)]).filter(([q]) => free(q))];
     const corners = leg.way.slice(1, -1);
     if (corners.length) {
       [10, 24, 44, 70].forEach((out) => options.push(corners.map((c) => beside(c, leg, leg.room + out))));
+      // With one more pin halfway on to the island at either end, so the line can begin to turn before the corner (at
+      // 820 px it leaves a narrow gap between two blocks of words and must turn at once to the island below).
+      const [from, to] = [points[i], points[i + 1]];
+      const midway = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      [10, 24].forEach((out) => {
+        const pins = corners.map((c) => beside(c, leg, leg.room + out));
+        options.push([midway(from, pins[0]), ...pins], [...pins, midway(pins[pins.length - 1], to)]);
+      });
       // Where the way slips between two blocks of words (on a phone, between one island's words and the next one's
       // name), one pin in the middle of the gap lets the line pass in one sweep, without an elbow at each corner.
       const middle = [0, 1].map((a) => corners.reduce((sum, c) => sum + c[a], 0) / corners.length);
@@ -512,16 +523,18 @@ const findVoyage = (points, words, outlines, side) => {
       });
       options.push(corners.map((c) => [(c[0] + middle[0]) / 2, (c[1] + middle[1]) / 2]).filter(free));
     }
-    // How far into the words the leg goes, and how much further its neighbours go than they did (nothing when clear),
-    // and how sharply the three bend: the less of both, the better.
+    // How far into the words the leg goes, then how much further its neighbours go than they did, then how sharply
+    // the three bend: the less of each, the better, in that order. A leg must keep clear itself; a neighbour pushed onto
+    // words chooses again when its turn comes.
     const near = [i - 1, i, i + 1].filter((n) => n >= 0 && n < legs.length);
     const others = () => near.filter((n) => n !== i).reduce((sum, n) => sum + stretches(n, n).reduce((s, k) => s + depthIn(k), 0), 0);
     const before = others();
     const cost = (pins) => {
       chosen[i] = pins;
       bend();
-      const into = stretches(i, i).reduce((s, k) => s + depthIn(k), 0) + Math.max(0, others() - before - 0.01);
-      return { into, value: (into ? 1e6 + into * 100 : 0) + near.reduce((sum, n) => sum + sharpness(n), 0) };
+      const into = stretches(i, i).reduce((s, k) => s + depthIn(k), 0);
+      const more = Math.max(0, others() - before - 0.01);
+      return { into, value: (into ? 1e6 + into * 100 : 0) + (more ? 1e4 + more * 10 : 0) + near.reduce((sum, n) => sum + sharpness(n), 0) };
     };
     let best = null;
     for (const pins of options) {
@@ -576,14 +589,16 @@ const findVoyage = (points, words, outlines, side) => {
     chosen[i] = [];
     bend();
   };
-  // First keep off the words, then widen the tightest bends that are left, then make sure again.
+  // First keep off the words, then widen the tightest bends that are left, then make sure again. A leg that touches
+  // words chooses its pins, and chooses again if a neighbour's pins later push it back onto them (on a phone, where it
+  // slips through a narrow gap between words); only after three tries does it fall back on the shortest way round.
   const keepOff = () => {
     for (let round = 0; round < 60; round += 1) {
       const j = chain.slice(0, -1).findIndex((_, k) => touching(k));
       if (j < 0) return;
       const i = chain[j].leg;
-      if (!tried[i]) {
-        tried[i] = true;
+      if (!level[i] && tried[i] < 3) {
+        tried[i] += 1;
         if (choose(i, 16)) continue;
       }
       if (level[i] < 4) level[i] += 1;
@@ -595,7 +610,7 @@ const findVoyage = (points, words, outlines, side) => {
   keepOff();
   legs.forEach((_, i) => {
     if (level[i] || tried[i] || sharpness(i) < 1) return;
-    tried[i] = true;
+    tried[i] += 1;
     choose(i, 8);
   });
   keepOff();
