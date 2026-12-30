@@ -310,10 +310,12 @@ const shortest = (from, to, blocks, side) => {
 // fallega aflíðandi“, and later the same night that it still moved „pínu skart“ and could be „mýkri … náttúrulegri“.
 // So the line is a natural cubic spline, like a draughtsman's flexible ruler bent through pins: it goes through the
 // middle of every island, and its bend changes smoothly all the way, never breaking into a corner. Where it would
-// touch words, it gets a pin beside them (beside the corners of the shortest way round), a little further out each
-// time it still touches, and the whole line is bent again. Where words leave little sea (on a phone) it keeps closer
-// to them, and then it may pass over an island it does not call at.
+// touch words, it gets pins beside them, placed where the line keeps clear with its widest bends (owner, 30 Dec 2026,
+// of tight bends: „helst líka bara að forðast svona harðar sveigjur“), and the whole line is bent again. Where words
+// leave little sea (on a phone) it keeps closer to them, and then it may pass over an island it does not call at.
 const TRIES = [[ROOM_VOYAGE, true], [ROOM_VOYAGE / 2, true], [ROOM_VOYAGE / 2, false], [3, false]];
+const WIDE = 90; // px across: a bend this wide is wide enough; only sharper bends count against a line
+const WANDER = 26; // px: the most the hand swings the line to one side between two islands
 
 // The smoothest line through the points: a natural cubic spline over the square root of the distance between them
 // (centripetal), so it does not loop or overshoot where points come close. One [c1, c2] Bézier pair per stretch.
@@ -345,6 +347,17 @@ const spline = (pts) => {
     [pts[i][0] + (slopes[0][i][0] * hi) / 3, pts[i][1] + (slopes[1][i][0] * hi) / 3],
     [pts[i + 1][0] - (slopes[0][i][1] * hi) / 3, pts[i + 1][1] - (slopes[1][i][1] * hi) / 3],
   ]);
+};
+
+// A point on the curve from p0 to p1 at s (0 to 1): where it is, its way (not of unit length) and how sharply it bends
+// there (1 / radius).
+const onCurve = (p0, [c1, c2], p1, s) => {
+  const u = 1 - s;
+  const q = [0, 1].map((a) => u * u * u * p0[a] + 3 * u * u * s * c1[a] + 3 * u * s * s * c2[a] + s * s * s * p1[a]);
+  const v = [0, 1].map((a) => 3 * u * u * (c1[a] - p0[a]) + 6 * u * s * (c2[a] - c1[a]) + 3 * s * s * (p1[a] - c2[a]));
+  const w = [0, 1].map((a) => 6 * u * (c2[a] - 2 * c1[a] + p0[a]) + 6 * s * (p1[a] - 2 * c2[a] + c1[a]));
+  const size = Math.hypot(v[0], v[1]);
+  return { q, v, bend: size > 1e-6 ? Math.abs(v[0] * w[1] - v[1] * w[0]) / size ** 3 : 0 };
 };
 
 // Does the curve from p0 to p1 touch any of the blocks?
@@ -401,19 +414,40 @@ const findVoyage = (points, words, outlines, side) => {
     }
     return c;
   };
-  // Pins for a leg that touched words, more at every level: first beside the corners of the shortest way round (or
-  // halfway, if the way is straight); then on the shortest way itself, which is clear of the words, at its corners and
-  // halfway along each stretch, then at every quarter … The more pins, the closer the line keeps to that way, while
-  // still bending smoothly.
+  // A point beside the middle of the straight way between two islands, amount to one side.
+  const swing = (i, amount) => {
+    const [a, b] = [points[i], points[i + 1]];
+    const chord = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]));
+    return [(a[0] + b[0]) / 2 - ((b[1] - a[1]) / chord) * amount, (a[1] + b[1]) / 2 + ((b[0] - a[0]) / chord) * amount];
+  };
+  // A hand does not draw the same line twice: between some islands the line swings a little to one side, more or less,
+  // the same at every visit (owner, 30 Dec 2026: „stundum aðeins neðar eða ofar svo það sé ekki svona vélrænt“). How
+  // far, in px, and to which side; nothing between islands close together, and between some others.
+  const chance = (n) => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const wanderOf = (i) => {
+    const chord = Math.hypot(points[i + 1][0] - points[i][0], points[i + 1][1] - points[i][1]);
+    if (chord < 140 || chance(i) < 0.3) return 0;
+    return (chance(i + 50) < 0.5 ? -1 : 1) * Math.min(WANDER, chord * 0.07) * (0.5 + chance(i + 100) / 2);
+  };
+  // Under the heart of an island the line is hidden, and its bends there do not count; at the island's edge, where
+  // the sea shows between its capes, they do.
+  const hidden = outlines.map((b) => {
+    const [w, h] = [b.r - b.l, b.b - b.t];
+    return rect(b.l + w / 5, b.t + h / 5, b.r - w / 5, b.b - h / 5);
+  });
+  // Each leg has its pins. At first most legs have one, beside the middle of the straight way: it holds the leg in place
+  // while other legs get theirs, since the spline would otherwise swing a whole free leg about with every change near
+  // it. A leg that touches words gets pins chosen to keep it off them with the widest bends; one that nothing chosen
+  // keeps clear falls back on pins along the shortest way round, more at every level: at its corners and halfway along
+  // each stretch, then at every quarter … The more pins, the closer the line keeps to that way.
+  const start = (i) => (wanderOf(i) ? [swing(i, wanderOf(i))] : []);
+  const chosen = legs.map((_, i) => start(i));
   const level = legs.map(() => 0);
+  const tried = legs.map(() => false);
   const pinsOf = (i) => {
     const leg = legs[i];
-    if (!level[i]) return [];
-    if (level[i] === 1) {
-      if (leg.way.length === 2) return [[(leg.way[0][0] + leg.way[1][0]) / 2, (leg.way[0][1] + leg.way[1][1]) / 2]];
-      return leg.way.slice(1, -1).map((c) => beside(c, leg, leg.room + 10));
-    }
-    const parts = 2 ** (level[i] - 1);
+    if (!level[i]) return chosen[i];
+    const parts = 2 ** level[i];
     const pins = [];
     for (let k = 0; k < leg.way.length - 1; k += 1) {
       const [a, b] = [leg.way[k], leg.way[k + 1]];
@@ -423,17 +457,155 @@ const findVoyage = (points, words, outlines, side) => {
     return pins;
   };
   const chainOf = () => points.flatMap((p, i) => (i === points.length - 1 ? [{ p, leg: i }] : [p, ...pinsOf(i)].map((q) => ({ p: q, leg: i }))));
-  let chain = chainOf();
-  let curves = spline(chain.map((node) => node.p));
-  for (let round = 0; round < 60; round += 1) {
-    const j = chain.slice(0, -1).findIndex((node, k) => touches(node.p, curves[k], chain[k + 1].p, legs[node.leg].keep));
-    if (j < 0) break;
-    const i = chain[j].leg;
-    if (level[i] < 5) level[i] += 1;
-    else legs[i].keep = []; // nothing helped: this leg may not keep clear (there is always a line)
+  let chain = [];
+  let curves = [];
+  const bend = () => {
     chain = chainOf();
     curves = spline(chain.map((node) => node.p));
-  }
+  };
+  const stretches = (from, to) => chain.slice(0, -1).map((node, k) => k).filter((k) => chain[k].leg >= from && chain[k].leg <= to);
+  const touching = (k) => touches(chain[k].p, curves[k], chain[k + 1].p, legs[chain[k].leg].keep);
+  // How deep a stretch goes into the words it should keep off, summed over its points.
+  const depthIn = (k) => {
+    let into = 0;
+    for (let m = 1; m < 24; m += 1) {
+      const { q } = onCurve(chain[k].p, curves[k], chain[k + 1].p, m / 24);
+      for (const b of legs[chain[k].leg].keep) {
+        const deep = Math.min(q[0] - b.l, b.r - q[0], q[1] - b.t, b.b - q[1]);
+        if (deep > 0) into += deep;
+      }
+    }
+    return into;
+  };
+  // How much more sharply than WIDE a leg bends where it can be seen: the square of the excess, along its length, so
+  // that every tight bend counts. At an island's edge a bend counts half, under its heart not at all.
+  const edges = outlines.map((b) => grown(b, 6));
+  const sharpness = (i) => {
+    let sum = 0;
+    for (const k of stretches(i, i)) {
+      for (let m = 1; m < 16; m += 1) {
+        const at = onCurve(chain[k].p, curves[k], chain[k + 1].p, m / 16);
+        const over = at.bend - 1 / WIDE;
+        if (over <= 0 || hidden.some((b) => holds(b, at.q))) continue;
+        sum += (edges.some((b) => holds(b, at.q)) ? 0.5 : 1) * over * over * Math.hypot(at.v[0], at.v[1]);
+      }
+    }
+    return (sum / 16) * 1e4;
+  };
+  // What a leg may have: no pins, its first pin, a swing to either side, or pins beside the corners of the shortest way
+  // round the words, further out each time. The one chosen keeps the leg and its neighbours clear, with their tightest
+  // bend as wide as it can be.
+  const choose = (i, first) => {
+    const leg = legs[i];
+    const free = (q) => q[0] > side[0] && q[0] < side[1] && !leg.blocks.some((b) => holds(b, q));
+    const options = [chosen[i], start(i), [], ...[-64, -40, -20, 20, 40, 64].map((n) => [swing(i, n)]).filter(([q]) => free(q))];
+    const corners = leg.way.slice(1, -1);
+    if (corners.length) {
+      [10, 24, 44, 70].forEach((out) => options.push(corners.map((c) => beside(c, leg, leg.room + out))));
+      // Where the way slips between two blocks of words (on a phone, between one island's words and the next one's
+      // name), one pin in the middle of the gap lets the line pass in one sweep, without an elbow at each corner.
+      const middle = [0, 1].map((a) => corners.reduce((sum, c) => sum + c[a], 0) / corners.length);
+      if (free(middle)) options.push([middle]);
+      corners.slice(1).forEach((c, k) => {
+        const half = [(c[0] + corners[k][0]) / 2, (c[1] + corners[k][1]) / 2];
+        if (free(half)) options.push([...corners.slice(0, k).map((q) => beside(q, leg, leg.room + 10)), half, ...corners.slice(k + 2).map((q) => beside(q, leg, leg.room + 10))]);
+      });
+      options.push(corners.map((c) => [(c[0] + middle[0]) / 2, (c[1] + middle[1]) / 2]).filter(free));
+    }
+    // How far into the words the leg goes, and how much further its neighbours go than they did (nothing when clear),
+    // and how sharply the three bend: the less of both, the better.
+    const near = [i - 1, i, i + 1].filter((n) => n >= 0 && n < legs.length);
+    const others = () => near.filter((n) => n !== i).reduce((sum, n) => sum + stretches(n, n).reduce((s, k) => s + depthIn(k), 0), 0);
+    const before = others();
+    const cost = (pins) => {
+      chosen[i] = pins;
+      bend();
+      const into = stretches(i, i).reduce((s, k) => s + depthIn(k), 0) + Math.max(0, others() - before - 0.01);
+      return { into, value: (into ? 1e6 + into * 100 : 0) + near.reduce((sum, n) => sum + sharpness(n), 0) };
+    };
+    let best = null;
+    for (const pins of options) {
+      const option = { pins, ...cost(pins) };
+      if (!best || option.value < best.value - 0.5) best = option;
+    }
+    // Then the pins are moved a little at a time, each way, while that does better, in ever smaller steps.
+    for (let step = first; step >= 2 && best.pins.length; step /= 2) {
+      for (let better = true, turns = 0; better && turns < 30; turns += 1) {
+        better = false;
+        for (let m = 0; m < best.pins.length * 4; m += 1) {
+          const pins = best.pins.map((q) => [...q]);
+          pins[m >> 2][(m >> 1) & 1] += m & 1 ? step : -step;
+          const option = { pins, ...cost(pins) };
+          if (option.value < best.value - 0.25) {
+            best = option;
+            better = true;
+          }
+        }
+      }
+    }
+    chosen[i] = best.pins;
+    bend();
+    return !best.into;
+  };
+  // Last, a leg that never touched words lets go of its first pin, which pinned it to the straight way and could pull
+  // a bowed leg straight, with an elbow at its end. Then it gets the hand's swing: beside the middle of the line as it
+  // now bends there, so the swing only bows it a little more or less. Each change stays only where the line keeps
+  // clear of the words and gets no bend sharper than it had; the swing, else half of it, else none, else the first pin.
+  const wander = (i) => {
+    if (level[i] || tried[i] || !chosen[i].length) return;
+    const kept = chosen[i];
+    const near = [i - 1, i, i + 1].filter((n) => n >= 0 && n < legs.length);
+    const sharp = () => near.reduce((sum, n) => sum + sharpness(n), 0);
+    const before = sharp();
+    const fine = () => sharp() <= before + 0.05 && !stretches(near[0], near[near.length - 1]).some(touching);
+    chosen[i] = [];
+    bend();
+    if (!fine()) {
+      chosen[i] = kept;
+      bend();
+      return;
+    }
+    const [k] = stretches(i, i);
+    const { q, v } = onCurve(chain[k].p, curves[k], chain[k + 1].p, 0.5);
+    const size = Math.max(1e-6, Math.hypot(v[0], v[1]));
+    for (const part of [1, 0.5]) {
+      chosen[i] = [[q[0] - (v[1] / size) * wanderOf(i) * part, q[1] + (v[0] / size) * wanderOf(i) * part]];
+      bend();
+      if (fine()) return;
+    }
+    chosen[i] = [];
+    bend();
+  };
+  // First keep off the words, then widen the tightest bends that are left, then make sure again.
+  const keepOff = () => {
+    for (let round = 0; round < 60; round += 1) {
+      const j = chain.slice(0, -1).findIndex((_, k) => touching(k));
+      if (j < 0) return;
+      const i = chain[j].leg;
+      if (!tried[i]) {
+        tried[i] = true;
+        if (choose(i, 16)) continue;
+      }
+      if (level[i] < 4) level[i] += 1;
+      else legs[i].keep = []; // nothing helped: this leg may not keep clear (there is always a line)
+      bend();
+    }
+  };
+  bend();
+  keepOff();
+  legs.forEach((_, i) => {
+    if (level[i] || tried[i] || sharpness(i) < 1) return;
+    tried[i] = true;
+    choose(i, 8);
+  });
+  keepOff();
+  // Pins chosen early were chosen beside legs that had not got theirs yet: the legs that still bend hard choose again,
+  // the hardest first, now that their neighbours are settled.
+  legs.map((_, i) => [sharpness(i), i]).filter(([hard, i]) => hard >= 1 && !level[i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => {
+    if (sharpness(i) >= 1) choose(i, 8);
+  });
+  keepOff();
+  legs.forEach((_, i) => wander(i));
   const pair = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
   const d = chain.slice(1).reduce((all, node, j) => `${all} C${pair(curves[j][0])} ${pair(curves[j][1])} ${pair(node.p)}`, `M${pair(chain[0].p)}`);
   // Points along the line every 3 px or so, each with its way (a unit vector) and how far the line has come. The ink is
@@ -444,9 +616,7 @@ const findVoyage = (points, words, outlines, side) => {
     const rough = Math.hypot(c1[0] - p0[0], c1[1] - p0[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(p1[0] - c2[0], p1[1] - c2[1]);
     const n = Math.max(8, Math.ceil(rough / 3));
     for (let k = j ? 1 : 0; k <= n; k += 1) {
-      const [s, u] = [k / n, 1 - k / n];
-      const q = [0, 1].map((a) => u * u * u * p0[a] + 3 * u * u * s * c1[a] + 3 * u * s * s * c2[a] + s * s * s * p1[a]);
-      const v = [0, 1].map((a) => 3 * u * u * (c1[a] - p0[a]) + 6 * u * s * (c2[a] - c1[a]) + 3 * s * s * (p1[a] - c2[a]));
+      const { q, v } = onCurve(p0, [c1, c2], p1, k / n);
       const before = along[along.length - 1];
       const size = Math.hypot(v[0], v[1]);
       const way = size > 1e-6 ? [v[0] / size, v[1] / size] : before ? [before[2], before[3]] : [0, 1];
@@ -585,7 +755,8 @@ const evenFor = (depth) => {
 // and narrow where it goes along it, a little uneven, coming in and out thin at the two ends, and wet at the nib while
 // the pen moves (owner, 30 Dec 2026: „meira eins og blek eins og það sé verið að teikna hana inn“). The ink is a shape,
 // the two sides of the line: the dry ink is drawn again only when the nib has gone a stretch on, and the ink near the
-// nib, which overlaps it a little, every frame.
+// nib, which overlaps it a little, every frame. It grows broad and narrow only with the way the pen moves, never
+// thinner just because the line bends (owner, 30 Dec 2026: „höldum minnkun og stækkun við náttúrulegri hreyfingu“).
 const NIB = 0.52; // the slant of the nib, in radians (30° up to the right): lines down to the right are broadest
 const THIN = 1.4; // px: the line along the nib
 const BROAD = 2.8; // px more for the line across the nib
