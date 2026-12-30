@@ -22,7 +22,8 @@ const NS = "http://www.w3.org/2000/svg";
 
 let islands = [];
 let shapes = {};
-let trail = null;
+let trail = null; // the dry ink
+let fresh = null; // the ink near the nib, drawn again every frame
 let length = 0;
 let marks = [];
 
@@ -358,8 +359,8 @@ const touches = (p0, [c1, c2], p1, blocks) => {
 };
 
 // The sea is drawn again when the fonts and the names of the people arrive, often with nothing moved: then the voyage
-// is not worked out again. A voyage is its path (d) and, along it, how far it has come and the deepest it has been so
-// far (depths), which the ink follows.
+// is not worked out again. A voyage is its path (d), points along it (along), which the ink is drawn from, and the
+// deepest it has been so far (depths), which the ink follows.
 let lastVoyage = { key: "", voyage: null };
 const drawVoyage = (points, words, outlines, side) => {
   const key = JSON.stringify([points, words, outlines, side], (_, v) => (typeof v === "number" ? Math.round(v) : v));
@@ -435,19 +436,27 @@ const findVoyage = (points, words, outlines, side) => {
   }
   const pair = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
   const d = chain.slice(1).reduce((all, node, j) => `${all} C${pair(curves[j][0])} ${pair(curves[j][1])} ${pair(node.p)}`, `M${pair(chain[0].p)}`);
-  let [gone, last] = [0, chain[0].p];
-  const depths = [[0, last[1]]];
+  // Points along the line every 3 px or so, each with its way (a unit vector) and how far the line has come. The ink is
+  // drawn from them, and follows the deepest the line has been so far (depths).
+  const along = [];
   chain.slice(1).forEach((node, j) => {
     const [p0, [c1, c2], p1] = [chain[j].p, curves[j], node.p];
-    for (let k = 1; k <= 24; k += 1) {
-      const [s, u] = [k / 24, 1 - k / 24];
+    const rough = Math.hypot(c1[0] - p0[0], c1[1] - p0[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(p1[0] - c2[0], p1[1] - c2[1]);
+    const n = Math.max(8, Math.ceil(rough / 3));
+    for (let k = j ? 1 : 0; k <= n; k += 1) {
+      const [s, u] = [k / n, 1 - k / n];
       const q = [0, 1].map((a) => u * u * u * p0[a] + 3 * u * u * s * c1[a] + 3 * u * s * s * c2[a] + s * s * s * p1[a]);
-      gone += Math.hypot(q[0] - last[0], q[1] - last[1]);
-      depths.push([gone, Math.max(depths[depths.length - 1][1], q[1])]);
-      last = q;
+      const v = [0, 1].map((a) => 3 * u * u * (c1[a] - p0[a]) + 6 * u * s * (c2[a] - c1[a]) + 3 * s * s * (p1[a] - c2[a]));
+      const before = along[along.length - 1];
+      const size = Math.hypot(v[0], v[1]);
+      const way = size > 1e-6 ? [v[0] / size, v[1] / size] : before ? [before[2], before[3]] : [0, 1];
+      const gone = before ? before[4] + Math.hypot(q[0] - before[0], q[1] - before[1]) : 0;
+      along.push([q[0], q[1], way[0], way[1], gone]);
     }
   });
-  return { d, depths };
+  let deepest = -Infinity;
+  const depths = along.map(([, y, , , gone]) => [gone, (deepest = Math.max(deepest, y))]);
+  return { d, along, depths };
 };
 
 // --- the sea: latitude lines, the voyage, the readout -------------------------------------------------------
@@ -512,12 +521,11 @@ const drawSea = () => {
   const outlines = stops.map((stop, i) => moved(outlineOf(stop), ...points[i]));
   const voyage = drawVoyage(points, words, outlines, [4 - box.left, document.documentElement.clientWidth - box.left - 4]);
   el("path", { class: "voyage", d: voyage.d }, routes);
-  trail = el("path", { class: "trail", d: voyage.d }, routes);
-  length = trail.getTotalLength();
-  const scale = length / Math.max(1, voyage.depths[voyage.depths.length - 1][0]);
-  depths = voyage.depths.map(([gone, deepest]) => [gone * scale, deepest]);
+  trail = el("path", { class: "trail" }, routes);
+  fresh = el("path", { class: "trail" }, routes);
+  penOf(voyage.along);
+  depths = voyage.depths;
   evenOut(box.height);
-  trail.style.strokeDasharray = `${length}`;
   inked = null;
   onScroll();
 };
@@ -572,7 +580,86 @@ const evenFor = (depth) => {
   if (i < 0) return evened[0];
   return evened[i] + (at - i) * (evened[i + 1] - evened[i]);
 };
-const paint = () => { trail.style.strokeDashoffset = `${(length - inked).toFixed(1)}`; };
+
+// The ink is drawn as a pen line, not a stroke of even width: broad where the line goes across the pen's slanted nib
+// and narrow where it goes along it, a little uneven, coming in and out thin at the two ends, and wet at the nib while
+// the pen moves (owner, 30 Dec 2026: „meira eins og blek eins og það sé verið að teikna hana inn“). The ink is a shape,
+// the two sides of the line: the dry ink is drawn again only when the nib has gone a stretch on, and the ink near the
+// nib, which overlaps it a little, every frame.
+const NIB = 0.52; // the slant of the nib, in radians (30° up to the right): lines down to the right are broadest
+const THIN = 1.4; // px: the line along the nib
+const BROAD = 2.8; // px more for the line across the nib
+const ENDS = 40; // px over which the line comes in and goes out thin
+const WET = 16; // px of fresh ink behind the nib, broader while the pen moves
+const POOL = 0.45; // how much broader the ink is at the nib
+const DRY = 350; // ms for the ink at the nib to dry when the pen stops
+const STRETCH = 48; // px the nib goes on before the dry ink is drawn again
+let pen = []; // per point: x, y, the way across (unit), width, how far along
+let forth = []; // the one side of the line, point by point, as path text
+let back = []; // the other side, from the end back to the start
+let wet = 0;
+let dryTo = -1; // the last point of the dry ink
+
+// Smooth noise between 0 and 1, the same for the same g, so the line is uneven but never flickers.
+const grain = (g) => {
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const i = Math.floor(g);
+  const f = g - i;
+  const s = f * f * (3 - 2 * f);
+  return hash(i) * (1 - s) + hash(i + 1) * s;
+};
+const at = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+const penOf = (along) => {
+  length = along.length ? along[along.length - 1][4] : 0;
+  pen = along.map(([x, y, tx, ty, gone]) => {
+    const across = Math.abs(tx * Math.sin(NIB) + ty * Math.cos(NIB));
+    const uneven = 1 + 0.24 * (grain(gone / 47) - 0.5) + 0.1 * (grain(gone / 6 + 99) - 0.5);
+    const end = Math.min(1, Math.min(gone, length - gone) / ENDS);
+    return [x, y, -ty, tx, (THIN + BROAD * across) * uneven * (0.45 + 0.55 * end * (2 - end)), gone];
+  });
+  forth = pen.map(([x, y, nx, ny, w]) => at(x + (nx * w) / 2, y + (ny * w) / 2));
+  back = pen.map(([x, y, nx, ny, w]) => at(x - (nx * w) / 2, y - (ny * w) / 2)).reverse();
+  dryTo = -1;
+};
+// The first point at least g along the line.
+const penAt = (g) => {
+  let [lo, hi] = [0, pen.length - 1];
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (pen[mid][5] < g) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+};
+const paint = () => {
+  const n = pen.length;
+  if (n < 2 || inked <= 0) {
+    trail.setAttribute("d", "");
+    fresh.setAttribute("d", "");
+    dryTo = -1;
+    return;
+  }
+  const tip = Math.min(inked, length);
+  const i = Math.max(1, penAt(tip));
+  const [a, b] = [pen[i - 1], pen[i]];
+  const k = b[5] > a[5] ? Math.max(0, Math.min(1, (tip - a[5]) / (b[5] - a[5]))) : 1;
+  const nib = a.map((v, m) => v + (b[m] - v) * k);
+  const r0 = (pen[0][4] / 2).toFixed(1);
+  const dry = Math.min(i - 1, penAt(Math.floor((tip - WET) / STRETCH) * STRETCH));
+  if (dry !== dryTo) {
+    dryTo = dry;
+    trail.setAttribute("d", dry < 2 ? "" : `M${forth.slice(0, dry + 1).join(" L")} L${back.slice(n - 1 - dry).join(" L")} A${r0} ${r0} 0 0 0 ${forth[0]}Z`);
+  }
+  const from = dry < 2 ? 0 : dry - 1;
+  const width = (p) => p[4] * (1 + POOL * wet * Math.max(0, 1 - (tip - p[5]) / WET) ** 2);
+  const side = (p, s) => at(p[0] + (s * p[2] * width(p)) / 2, p[1] + (s * p[3] * width(p)) / 2);
+  const near = [...pen.slice(from, i), nib];
+  const there = near.map((p) => side(p, 1));
+  const home = near.map((p) => side(p, -1)).reverse();
+  const r = (width(nib) / 2).toFixed(1);
+  const start = from ? "" : ` A${r0} ${r0} 0 0 0 ${there[0]}`;
+  fresh.setAttribute("d", `M${there.join(" L")} A${r} ${r} 0 0 0 ${home[0]} L${home.join(" L")}${start}Z`);
+};
 const glide = (now) => {
   const dt = Math.min(0.1, Math.max(0, now - glidedAt) / 1000);
   glidedAt = now;
@@ -587,8 +674,10 @@ const glide = (now) => {
     inked = aim;
     speed = 0;
   } else inked = next;
+  wet += ((Math.abs(speed) > 20 ? 1 : 0) - wet) * (1 - Math.exp((-dt * 1000) / DRY));
+  if (inked === aim && wet < 0.02) wet = 0;
   paint();
-  gliding = inked === aim ? 0 : requestAnimationFrame(glide);
+  gliding = inked === aim && !wet ? 0 : requestAnimationFrame(glide);
 };
 
 const onScroll = () => {
@@ -600,6 +689,7 @@ const onScroll = () => {
   if (inked === null || still.matches) {
     inked = aim;
     speed = 0;
+    wet = 0;
     paint();
   } else if (!gliding && inked !== aim) {
     glidedAt = performance.now();
