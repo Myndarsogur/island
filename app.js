@@ -305,56 +305,152 @@ const shortest = (from, to, blocks, side) => {
   return way;
 };
 
-// The voyage through every island, north to south, as one smooth line. Where words leave little sea (on a phone),
-// it keeps closer to them, and then it may pass over an island it does not call at. A stretch that would graze words
-// once it is smoothed is drawn straight: the straight way is always clear.
+// The voyage through every island, north to south, as one flowing line. The owner, 30 Dec 2026: „á alltaf að vera
+// fallega aflíðandi“, it may swing wide but never break into corners. So from each island to the next it is a single
+// curve (a cubic Bézier), and at each island it goes on in the direction it came. Every island may turn that direction
+// a little from the plain one (from the island before towards the island after), and every curve may reach out far or
+// little; of all the ways that keep clear of the words, the one that bends least is drawn. Where no single curve gets
+// round the words, the line also passes a point or two beside them, and flows through those the same way.
+// Where words leave little sea (on a phone) it keeps closer to them, and then it may pass over an island it does not
+// call at.
 const TRIES = [[ROOM_VOYAGE, true], [ROOM_VOYAGE / 2, true], [ROOM_VOYAGE / 2, false], [3, false]];
+const TURNS = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map((k) => (k * Math.PI) / 12);
+const REACH = [0.3, 0.6, 1];
+const SAMPLES = 32;
+
+// How much a curve bends (a sharp turn costs far more than the same turn spread out), and a little for every bit it
+// is longer than the straight way; Infinity if it touches a block. It runs thousands of times, so it is plain sums.
+const bending = (p0, c1, c2, p1, chord, blocks) => {
+  const [x0, x1, x2, x3, y0, y1, y2, y3] = [p0[0], c1[0], c2[0], p1[0], p0[1], c1[1], c2[1], p1[1]];
+  const [l, r] = [Math.min(x0, x1, x2, x3), Math.max(x0, x1, x2, x3)];
+  const [t, b] = [Math.min(y0, y1, y2, y3), Math.max(y0, y1, y2, y3)];
+  const near = blocks.filter((k) => k.l < r && k.r > l && k.t < b && k.b > t);
+  let [lx, ly, ux, uy, un, bend, length] = [x0, y0, 0, 0, 0, 0, 0];
+  for (let k = 1; k <= SAMPLES; k += 1) {
+    const s = k / SAMPLES;
+    const u = 1 - s;
+    const [a, c, d, e] = [u * u * u, 3 * u * u * s, 3 * u * s * s, s * s * s];
+    const x = a * x0 + c * x1 + d * x2 + e * x3;
+    const y = a * y0 + c * y1 + d * y2 + e * y3;
+    if (k < SAMPLES) for (const n of near) if (x > n.l && x < n.r && y > n.t && y < n.b) return Infinity;
+    const [vx, vy] = [x - lx, y - ly];
+    const vn = Math.hypot(vx, vy);
+    if (un > 0 && vn > 0) bend += 2 * (1 - (ux * vx + uy * vy) / (un * vn));
+    [lx, ly, ux, uy, un] = [x, y, vx, vy, vn];
+    length += vn;
+  }
+  return bend + 0.4 * (length / Math.max(1, chord) - 1);
+};
+
+// The least bending way along a chain of points, each curve within the blocks of its own leg of the voyage.
+// Returns one [c1, c2] per curve, or the index of the first curve that cannot get through.
+// known: the curves already worked out for a stretch, so a second try (with points beside words) redoes only what
+// changed.
+const flow = (chain, known) => {
+  const plain = chain.map((_, j) => {
+    const a = chain[Math.max(0, j - 1)].p;
+    const b = chain[Math.min(chain.length - 1, j + 1)].p;
+    return Math.atan2(b[1] - a[1], b[0] - a[0]);
+  });
+  const unit = (angle) => [Math.cos(angle), Math.sin(angle)];
+  // For one stretch: the least bending curve for every way of leaving p0 and every way of arriving at p1.
+  const stretch = (j) => {
+    const [p0, p1] = [chain[j].p, chain[j + 1].p];
+    const key = [p0, p1, plain[j], plain[j + 1], chain[j].leg, chain[j].blocks.length].join();
+    if (known.has(key)) return known.get(key);
+    const chord = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    const reach = rect(Math.min(p0[0], p1[0]) - chord, Math.min(p0[1], p1[1]) - chord, Math.max(p0[0], p1[0]) + chord, Math.max(p0[1], p1[1]) + chord);
+    const blocks = chain[j].blocks.filter((b) => meets(reach, b, 0));
+    const table = TURNS.map((ts) => {
+      const u = unit(plain[j] + ts);
+      return TURNS.map((te) => {
+        const v = unit(plain[j + 1] + te);
+        let least = { cost: Infinity, curve: null };
+        for (const r1 of REACH) for (const r2 of REACH) {
+          const c1 = [p0[0] + u[0] * r1 * chord, p0[1] + u[1] * r1 * chord];
+          const c2 = [p1[0] - v[0] * r2 * chord, p1[1] - v[1] * r2 * chord];
+          const cost = bending(p0, c1, c2, p1, chord, blocks);
+          if (cost < least.cost) least = { cost, curve: [c1, c2] };
+        }
+        return least;
+      });
+    });
+    known.set(key, table);
+    return table;
+  };
+  let best = TURNS.map((turn) => ({ cost: 0.6 * turn * turn, curves: [] }));
+  for (let j = 0; j < chain.length - 1; j += 1) {
+    const table = stretch(j);
+    const next = TURNS.map(() => ({ cost: Infinity, curves: null }));
+    TURNS.forEach((_, si) => {
+      if (best[si].cost === Infinity) return;
+      TURNS.forEach((te, ei) => {
+        const total = best[si].cost + table[si][ei].cost + 0.6 * te * te;
+        if (total < next[ei].cost) next[ei] = { cost: total, curves: [...best[si].curves, table[si][ei].curve] };
+      });
+    });
+    if (next.every((n) => n.cost === Infinity)) return j;
+    best = next;
+  }
+  return best.reduce((a, b) => (b.cost < a.cost ? b : a)).curves;
+};
+
+// The sea is drawn again when the fonts and the names of the people arrive, often with nothing moved: then the voyage
+// is not worked out again.
+let lastVoyage = { key: "", d: "" };
 const drawVoyage = (points, words, outlines, side) => {
-  const way = [points[0]];
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const [from, to] = [points[i], points[i + 1]];
+  const key = JSON.stringify([points, words, outlines, side], (_, v) => (typeof v === "number" ? Math.round(v) : v));
+  if (key === lastVoyage.key) return lastVoyage.d;
+  lastVoyage = { key, d: findVoyage(points, words, outlines, side) };
+  return lastVoyage.d;
+};
+const findVoyage = (points, words, outlines, side) => {
+  const page = [rect(-1e5, -1e5, side[0], 1e5), rect(side[1], -1e5, 1e5, 1e5)];
+  const legs = points.slice(0, -1).map((from, i) => {
+    const to = points[i + 1];
     const top = Math.min(from[1], to[1]) - 600;
     const bottom = Math.max(from[1], to[1]) + 600;
     const others = outlines.filter((_, k) => k !== i && k !== i + 1).map((b) => grown(b, 6));
-    let found = null;
     const clear = (b) => !holds(b, from) && !holds(b, to);
+    let leg = null;
     for (const [room, roundIslands] of TRIES) {
       // Words that come right up to an island's middle are kept off without the extra sea.
       const kept = words.filter(Boolean).map((b) => (clear(grown(b, room)) ? grown(b, room) : b));
-      const blocks = [...kept, ...(roundIslands ? others : [])];
-      found = shortest(from, to, blocks.filter((b) => b.b > top && b.t < bottom && clear(b)), side);
-      if (found) break;
+      const blocks = [...kept, ...(roundIslands ? others : [])].filter(clear);
+      const way = shortest(from, to, blocks.filter((b) => b.b > top && b.t < bottom), side);
+      leg = { blocks: [...blocks, ...page], way: way || [from, to], room };
+      if (way) break;
     }
-    way.push(...(found || [from, to]).slice(1));
-  }
-  const grazes = (p0, c1, c2, p1) => {
-    for (let k = 1; k < 32; k += 1) {
-      const t = k / 32;
-      const u = 1 - t;
-      const at = [0, 1].map((a) => u * u * u * p0[a] + 3 * u * u * t * c1[a] + 3 * u * t * t * c2[a] + t * t * t * p1[a]);
-      if (words.some((b) => b && holds(b, at))) return true;
-    }
-    return false;
+    return leg;
+  });
+  // A point beside a corner the shortest way turns at, a little further out, so the curve has room to bend there.
+  const beside = (c, leg) => {
+    const b = leg.blocks.find((k) => (c[0] === k.l || c[0] === k.r) && (c[1] === k.t || c[1] === k.b));
+    if (!b) return c;
+    const out = leg.room + 6;
+    return [c[0] + (c[0] === b.l ? -out : out), c[1] + (c[1] === b.t ? -out : out)];
   };
-  const pair = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-  let d = `M${pair(way[0])}`;
-  for (let i = 0; i < way.length - 1; i += 1) {
-    const p0 = way[Math.max(0, i - 1)];
-    const p1 = way[i];
-    const p2 = way[i + 1];
-    const p3 = way[Math.min(way.length - 1, i + 2)];
-    const most = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 3;
-    const tangent = (a, b) => {
-      const v = [(b[0] - a[0]) / 6, (b[1] - a[1]) / 6];
-      const n = Math.hypot(...v);
-      return n > most ? v.map((c) => (c * most) / n) : v;
-    };
-    const [t1, t2] = [tangent(p0, p2), tangent(p1, p3)];
-    const c1 = [p1[0] + t1[0], p1[1] + t1[1]];
-    const c2 = [p2[0] - t2[0], p2[1] - t2[1]];
-    d += grazes(p1, c1, c2, p2) ? ` L${pair(p2)}` : ` C${pair(c1)} ${pair(c2)} ${pair(p2)}`;
+  const passing = legs.map(() => false);
+  const chainOf = () => points.flatMap((p, i) => {
+    if (i === points.length - 1) return [{ p, blocks: [] }];
+    const leg = legs[i];
+    const by = passing[i] ? leg.way.slice(1, -1).map((c) => beside(c, leg)) : [];
+    return [p, ...by].map((q) => ({ p: q, blocks: leg.blocks, leg: i }));
+  });
+  const known = new Map();
+  let chain = chainOf();
+  let curves = flow(chain, known);
+  // A leg no single curve gets through passes points beside the words. Should even that fail, that leg keeps only to
+  // the page, and at the very last to nothing, so there is always a line.
+  while (typeof curves === "number") {
+    const leg = legs[chain[curves].leg];
+    if (!passing[chain[curves].leg] && leg.way.length > 2) passing[chain[curves].leg] = true;
+    else leg.blocks = leg.blocks.length > page.length ? page : [];
+    chain = chainOf();
+    curves = flow(chain, known);
   }
-  return d;
+  const pair = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  return chain.slice(1).reduce((d, node, j) => `${d} C${pair(curves[j][0])} ${pair(curves[j][1])} ${pair(node.p)}`, `M${pair(chain[0].p)}`);
 };
 
 // --- the sea: latitude lines, the voyage, the readout -------------------------------------------------------
