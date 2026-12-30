@@ -101,6 +101,12 @@
         "url": "https://www.miratecarts.com/",
         "kind": "arts",
         "place": "Pico"
+      },
+      {
+        "name": "Atelier de Kaasfabriek",
+        "url": "https://www.facebook.com/AtelierdeKaasfabriek",
+        "kind": "centre",
+        "place": "São Jorge"
       }
     ],
     "y": 6.2,

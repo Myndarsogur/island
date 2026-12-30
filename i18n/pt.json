@@ -26,6 +26,7 @@
   "kind_publisher": "Editora de banda desenhada",
   "kind_association": "Associação e editora de banda desenhada",
   "kind_arts": "Associação cultural",
+  "kind_centre": "Centro cultural",
   "how_title": "Como funciona",
   "s1_t": "Diga olá",
   "s1_p": "Conte-nos quem é, em que ilha vive e o que faz com banda desenhada. Basta uma mensagem.",
@@ -113,7 +114,7 @@
   },
   "azores": {
    "name": "Açores",
-   "note": "Os nossos parceiros nos Açores são o {partner}, festival de banda desenhada em São Miguel, e a {partner2}, no Pico."
+   "note": "Os nossos parceiros nos Açores são o {partner}, festival de banda desenhada em São Miguel, a {partner2}, no Pico, e o {partner3}, em São Jorge."
   },
   "bermuda": {
    "name": "Bermudas"

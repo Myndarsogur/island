@@ -26,6 +26,7 @@
   "kind_publisher": "Editorial de cómic",
   "kind_association": "Asociación y editorial de cómic",
   "kind_arts": "Asociación cultural",
+  "kind_centre": "Centro cultural",
   "how_title": "Cómo funciona",
   "s1_t": "Saluda",
   "s1_p": "Cuéntanos quién eres, en qué isla vives y qué haces con el cómic. Basta con un mensaje.",
@@ -113,7 +114,7 @@
   },
   "azores": {
    "name": "Azores",
-   "note": "Nuestros socios en las Azores son {partner}, un festival de cómic en São Miguel, y {partner2}, en Pico."
+   "note": "Nuestros socios en las Azores son {partner}, un festival de cómic en São Miguel, {partner2}, en Pico, y {partner3}, en São Jorge."
   },
   "bermuda": {
    "name": "Bermudas"

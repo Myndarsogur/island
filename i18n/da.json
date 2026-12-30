@@ -26,6 +26,7 @@
   "kind_publisher": "Tegneserieforlag",
   "kind_association": "Tegneserieforening og forlag",
   "kind_arts": "Kunstforening",
+  "kind_centre": "Kulturcenter",
   "how_title": "Sådan foregår det",
   "s1_t": "Sig hej",
   "s1_p": "Fortæl os, hvem du er, hvilken ø du bor på, og hvad du laver med tegneserier. Én besked er nok.",
@@ -114,7 +115,7 @@
   },
   "azores": {
    "name": "Azorerne",
-   "note": "Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, og {partner2} på Pico."
+   "note": "Vores partnere på Azorerne er {partner}, en tegneseriefestival på São Miguel, {partner2} på Pico og {partner3} på São Jorge."
   },
   "bermuda": {
    "name": "Bermuda"

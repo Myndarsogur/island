@@ -26,6 +26,7 @@
   "kind_publisher": "Myndasöguforlag",
   "kind_association": "Myndasögufélag og útgáfa",
   "kind_arts": "Listafélag",
+  "kind_centre": "Menningarmiðstöð",
   "how_title": "Svona virkar þetta",
   "s1_t": "Heilsaðu",
   "s1_p": "Segðu okkur hver þú ert, á hvaða eyju þú býrð og hvað þú gerir með myndasögur. Ein skilaboð duga.",
@@ -114,7 +115,7 @@
   },
   "azores": {
    "name": "Asoreyjar",
-   "note": "Samstarfsaðilar okkar á Asoreyjum eru {partner}, myndasöguhátíð á São Miguel, og {partner2} á Pico."
+   "note": "Samstarfsaðilar okkar á Asoreyjum eru {partner}, myndasöguhátíð á São Miguel, {partner2} á Pico og {partner3} á São Jorge."
   },
   "bermuda": {
    "name": "Bermúdaeyjar"

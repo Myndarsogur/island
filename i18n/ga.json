@@ -26,6 +26,7 @@
   "kind_publisher": "Foilsitheoir greannán",
   "kind_association": "Cumann agus foilsitheoir greannán",
   "kind_arts": "Eagraíocht ealaíon",
+  "kind_centre": "Ionad cultúrtha",
   "how_title": "Conas a oibríonn sé",
   "s1_t": "Abair haló",
   "s1_p": "Inis dúinn cé thú féin, cén t-oileán ina gcónaíonn tú agus cad a dhéanann tú le greannáin. Is leor teachtaireacht amháin.",
@@ -114,7 +115,7 @@
   },
   "azores": {
    "name": "Na hAsóir",
-   "note": "Ár bpáirtithe sna hAsóir: {partner}, féile greannán ar São Miguel, agus {partner2} ar Pico."
+   "note": "Ár bpáirtithe sna hAsóir: {partner}, féile greannán ar São Miguel, {partner2} ar Pico, agus {partner3} ar São Jorge."
   },
   "bermuda": {
    "name": "Beirmiúda"

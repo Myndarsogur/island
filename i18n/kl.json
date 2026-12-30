@@ -26,6 +26,7 @@
   "kind_publisher": "Comics publisher",
   "kind_association": "Comics association and publisher",
   "kind_arts": "Arts organisation",
+  "kind_centre": "Cultural centre",
   "how_title": "Qanoq ingerlanneqarpa",
   "s1_t": "Inuulluaqqusigut",
   "s1_p": "Kinaasutit, qeqertami sumi najugaqarnerit titartakkanillu oqaluttuanik suliaqarnerit oqaluttuarisigut. Allagaq ataaseq naammappoq.",
@@ -114,7 +115,7 @@
   },
   "azores": {
    "name": "Azorerne",
-   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, and {partner2} on Pico."
+   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, {partner2} on Pico and {partner3} on São Jorge."
   },
   "bermuda": {
    "name": "Bermuda"

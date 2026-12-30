@@ -26,6 +26,7 @@
   "kind_publisher": "Comics publisher",
   "kind_association": "Comics association and publisher",
   "kind_arts": "Arts organisation",
+  "kind_centre": "Cultural centre",
   "how_title": "How it works",
   "s1_t": "Say hello",
   "s1_p": "Tell us who you are, which island you are on and what you do with comics. One message is enough.",
@@ -114,7 +115,7 @@
   },
   "azores": {
    "name": "Azores",
-   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, and {partner2} on Pico."
+   "note": "Our partners on the Azores are {partner}, a comics festival on São Miguel, {partner2} on Pico and {partner3} on São Jorge."
   },
   "bermuda": {
    "name": "Bermuda"

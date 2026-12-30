@@ -26,6 +26,7 @@
   "kind_publisher": "Teknirøðaforlag",
   "kind_association": "Teknirøðafelag og forlag",
   "kind_arts": "Listafelag",
+  "kind_centre": "Mentanarhús",
   "how_title": "Soleiðis virkar tað",
   "s1_t": "Sig hey",
   "s1_p": "Sig okkum, hvør tú ert, hvørjari oyggj tú býrt á, og hvat tú gert við teknirøðir. Eitt boð er nóg mikið.",
@@ -115,7 +116,7 @@
   },
   "azores": {
    "name": "Azorurnar",
-   "note": "Okkara samstarvsfelagar á Azorunum eru {partner}, ein teknirøðahátíð á São Miguel, og {partner2} á Pico."
+   "note": "Okkara samstarvsfelagar á Azorunum eru {partner}, ein teknirøðahátíð á São Miguel, {partner2} á Pico og {partner3} á São Jorge."
   },
   "bermuda": {
    "name": "Bermuda"
