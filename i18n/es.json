@@ -101,7 +101,8 @@
    "name": "Islas Feroe"
   },
   "shetland": {
-   "name": "Shetland"
+   "name": "Shetland",
+   "note": "Nuestro socio en Shetland es {partner}, un taller de artistas y una biblioteca de fanzines en Burra."
   },
   "orkney": {
    "name": "Orcadas"

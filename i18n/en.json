@@ -102,7 +102,8 @@
    "name": "Faroe Islands"
   },
   "shetland": {
-   "name": "Shetland"
+   "name": "Shetland",
+   "note": "Our partner in Shetland is {partner}, an artist workshop and zine library on Burra."
   },
   "orkney": {
    "name": "Orkney"

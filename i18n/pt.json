@@ -101,7 +101,8 @@
    "name": "Ilhas Faroé"
   },
   "shetland": {
-   "name": "Shetland"
+   "name": "Shetland",
+   "note": "A nossa parceira nas Shetland é a {partner}, oficina de artistas e biblioteca de fanzines em Burra."
   },
   "orkney": {
    "name": "Órcadas"

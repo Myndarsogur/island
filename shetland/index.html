@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- Smíðað með tools/build.py úr tools/eyja.html, data/islands.json og i18n/en.json. Breyttu þar, ekki hér. -->
+<!-- Fólkið kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk); eyja.js setur það á síðuna. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Shetland · Island Comics</title>
+    <meta name="description" content="Our partner in Shetland is Gaada, an artist workshop and zine library on Burra." />
+    <meta property="og:title" content="Shetland · Island Comics" />
+    <meta property="og:description" content="Our partner in Shetland is Gaada, an artist workshop and zine library on Burra." />
+    <meta property="og:url" content="https://islandcomics.org/shetland/" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f2eee3" />
+    <link rel="canonical" href="https://islandcomics.org/shetland/" />
+    <link rel="alternate" hreflang="en" href="https://islandcomics.org/shetland/" />
+    <link rel="alternate" hreflang="is" href="https://islandcomics.org/is/shetland/" />
+    <link rel="alternate" hreflang="da" href="https://islandcomics.org/da/shetland/" />
+    <link rel="alternate" hreflang="fo" href="https://islandcomics.org/fo/shetland/" />
+    <link rel="alternate" hreflang="kl" href="https://islandcomics.org/kl/shetland/" />
+    <link rel="alternate" hreflang="ga" href="https://islandcomics.org/ga/shetland/" />
+    <link rel="alternate" hreflang="pt" href="https://islandcomics.org/pt/shetland/" />
+    <link rel="alternate" hreflang="es" href="https://islandcomics.org/es/shetland/" />
+    <link rel="alternate" hreflang="x-default" href="https://islandcomics.org/shetland/" />
+    <link rel="preload" href="/assets/fonts/lif-latina.ttf?v=0781" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=14" />
+  </head>
+  <body data-island="shetland" data-island-name="Shetland">
+    <a class="skip-link" href="#people">People</a>
+    <header class="isle-top">
+      <nav class="langs wrap" aria-label="Language">
+        <ul>
+          <li><a href="/shetland/" hreflang="en" lang="en" aria-current="page">English</a></li>
+          <li><a href="/is/shetland/" hreflang="is" lang="is">Íslenska</a></li>
+          <li><a href="/da/shetland/" hreflang="da" lang="da">Dansk</a></li>
+          <li><a href="/fo/shetland/" hreflang="fo" lang="fo">Føroyskt</a></li>
+          <li><a href="/kl/shetland/" hreflang="kl" lang="kl">Kalaallisut</a></li>
+          <li><a href="/ga/shetland/" hreflang="ga" lang="ga">Gaeilge</a></li>
+          <li><a href="/pt/shetland/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/es/shetland/" hreflang="es" lang="es">Español</a></li>
+        </ul>
+      </nav>
+      <div class="wrap isle-top__inner">
+        <a class="isle-back" href="/#shetland">Island Comics<small>Back to the sea</small></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="isle-hero" aria-labelledby="isle-name">
+        <div class="wrap isle-hero__inner">
+          <svg class="isle-hero__shape" viewBox="0 0 561 1063" aria-hidden="true" focusable="false"><path d="M445 149 441 165 448 180 443 195 425 176 417 175 435 211 425 216 415 211 421 224 433 227 430 231 437 239 437 248 433 255 425 257 433 277 432 295 412 293 407 292 405 286 401 294 405 303 393 300 384 291 379 275 374 204 377 188 390 186 389 199 393 208 398 213 402 211 395 178 399 162 396 150 398 136 406 121 411 121 415 134 419 125 426 123 442 124 440 144 445 149Z M479 153 468 155 457 149 459 134 456 122 463 128 465 122 461 102 467 99 471 89 471 78 466 66 479 56 487 32 491 32 496 48 495 56 483 72 484 74 494 67 508 30 527 41 531 56 521 61 531 66 514 82 516 96 509 97 516 101 516 107 499 127 509 152 501 159 492 153 479 153Z M200 1022 203 1009 210 1002 226 999 226 1003 217 1008 216 1014 221 1014 221 1020 203 1033 200 1022Z M522 207 531 213 531 228 522 236 501 227 490 228 496 243 486 241 465 203 465 198 508 197 512 199 513 212 522 207Z M328 796 331 796 332 801 322 833 321 809 320 818 309 833 320 796 317 785 328 780 325 800 328 796Z M52 552 54 571 48 580 39 576 30 564 31 559 39 551 52 552Z M438 567 443 563 442 579 434 609 431 611 416 598 417 573 411 564 411 556 419 555 425 558 432 549 436 567 438 567Z M474 379 477 382 474 386 453 414 438 418 431 414 441 392 450 390 456 383 474 379Z M408 355 416 334 431 329 425 342 397 379 400 387 409 374 418 370 421 378 418 397 414 401 380 407 388 414 406 419 416 426 393 449 394 460 399 458 411 463 389 481 383 479 376 463 373 463 371 472 375 483 363 488 363 493 378 493 370 514 377 504 386 499 373 535 379 526 387 523 391 526 386 540 399 550 399 555 388 555 391 566 385 561 377 570 370 570 376 576 374 582 365 587 365 591 376 596 370 605 373 615 384 622 382 633 376 638 363 637 373 669 370 677 353 669 354 700 345 725 343 720 347 737 343 755 348 767 343 776 335 761 332 769 329 768 333 750 327 745 315 748 309 745 305 736 312 726 309 714 312 708 316 704 325 704 325 700 315 689 315 684 325 684 322 670 332 646 338 610 347 581 345 561 339 558 337 550 344 528 334 535 328 532 335 506 345 483 338 483 322 514 311 484 304 476 291 473 291 479 305 489 314 509 312 520 301 509 296 509 294 533 291 535 289 524 284 529 282 545 279 550 275 550 251 530 248 523 255 510 271 504 257 485 249 508 245 509 240 495 224 504 212 504 209 495 198 492 195 488 188 453 195 442 207 434 220 432 234 448 241 448 238 437 251 443 248 432 265 430 271 436 271 458 279 453 273 437 281 437 279 427 287 423 297 426 305 436 309 453 319 437 309 427 317 407 327 411 322 403 347 401 319 387 316 371 305 382 297 375 296 368 301 350 290 350 281 344 279 298 266 324 260 322 259 316 266 304 247 305 241 298 237 307 232 310 219 309 218 305 227 283 238 284 241 263 249 250 254 249 263 273 275 286 289 291 301 284 297 280 282 278 272 265 266 263 276 242 291 232 286 227 290 218 289 211 298 207 308 209 327 222 329 217 323 209 323 202 332 185 335 218 333 226 329 227 332 244 319 268 327 268 319 273 327 278 319 304 332 294 334 298 328 314 329 324 322 328 307 366 316 366 324 360 324 347 334 339 357 335 334 314 343 304 346 306 347 319 363 294 374 306 372 314 381 320 385 335 383 340 387 344 383 348 375 344 362 361 375 355 370 360 370 366 382 358 387 361 387 376 390 376 392 368 398 366 405 344 408 355Z" vector-effect="non-scaling-stroke" /></svg>
+          <div>
+            <p class="eyebrow">60°N</p>
+            <h1 id="isle-name">Shetland</h1>
+
+            <p class="isle-hero__lead">Our partner in Shetland is <a href="https://www.gaada.org/" rel="noopener">Gaada</a>, an artist workshop and zine library on Burra.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="isle-section wrap" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">People</h2>
+        <ul class="people" data-people>
+          <li class="person person--open" data-people-open>
+            <div class="person__body">
+              <h3 class="person__name">Do you draw or write here?</h3>
+              <p class="person__words">Tell us about yourself and send us some of your work, and you will be here too, alongside the others.</p>
+              <button class="button button--ink" type="button" data-send-open>Bring your work</button>
+            </div>
+          </li>
+        </ul>
+        <p class="isle-error" data-people-error hidden>The people on this island could not be loaded. Please try again later.</p>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="partners-title">
+        <h2 id="partners-title">Partners</h2>
+        <ul class="groups">
+          <li class="group">
+            <h3><a href="https://www.gaada.org/" rel="noopener">Gaada</a></h3>
+            <p class="group__kind">Arts organisation · Burra</p>
+          </li>
+        </ul>
+      </section>
+      <section class="isle-section wrap" aria-labelledby="near-title">
+        <h2 id="near-title">Neighbours across the sea</h2>
+        <div class="near">
+          <div class="near__island">
+            <h3>Iceland</h3>
+            <ul class="near__list" data-near="iceland">
+              <li class="near__card"><span class="near__name">Myndarsögur</span><span class="near__role">Comics association and publisher · Reykjavík</span></li>
+              <li class="near__card"><span class="near__name">Siglufjörður Comics Festival</span><span class="near__role">Comics festival · Siglufjörður</span></li>
+            </ul>
+            <a class="near__go" href="/iceland/">Go ashore</a>
+          </div>
+          <div class="near__island">
+            <h3>Azores</h3>
+            <ul class="near__list" data-near="azores">
+              <li class="near__card"><span class="near__name">FLOP</span><span class="near__role">Comics festival · São Miguel</span></li>
+              <li class="near__card"><span class="near__name">MiratecArts</span><span class="near__role">Arts organisation · Pico</span></li>
+              <li class="near__card"><span class="near__name">Atelier de Kaasfabriek</span><span class="near__role">Cultural centre · São Jorge</span></li>
+            </ul>
+            <a class="near__go" href="/azores/">Go ashore</a>
+          </div>
+        </div>
+      </section>
+      <div class="isle-end"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>Island Comics · Myndarsögur, Reykjavík</p>
+        <p>Island outlines from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Not to scale.</p>
+      </div>
+    </footer>
+
+    <dialog class="send send--wide sheet" data-sheet aria-labelledby="sheet-name">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-sheet-close>Close</button>
+        <h2 id="sheet-name" data-sheet-name></h2>
+        <div data-sheet-body></div>
+      </div>
+    </dialog>
+
+    <dialog class="send" data-send aria-labelledby="send-title">
+      <div class="send__sheet">
+        <button class="send__close" type="button" data-send-close>Close</button>
+        <form class="send__form" data-send-form>
+          <h2 id="send-title">Bring your island</h2>
+          <p class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="nafn" required maxlength="120" autocomplete="name" />
+          </p>
+          <p class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="netfang" type="email" required maxlength="200" autocomplete="email" />
+          </p>
+          <p class="field">
+            <label for="f-island">Your island</label>
+            <input id="f-island" name="eyja" maxlength="120" list="f-islands" autocomplete="off" />
+            <datalist id="f-islands" data-island-list></datalist>
+          </p>
+          <p class="field">
+            <label for="f-what">What would you like to do?</label>
+            <textarea id="f-what" name="hvad" required maxlength="5000" rows="5"></textarea>
+          </p>
+          <fieldset class="field work">
+            <legend>Your work</legend>
+            <input class="work__input" id="f-files" type="file" multiple data-files-input
+              accept="image/jpeg,image/png,image/webp,image/gif,image/tiff,image/heic,image/heif,application/pdf,.heic,.heif,.tif,.tiff" />
+            <label class="button button--small" for="f-files">Add files</label>
+            <span class="work__note">Images or PDF, up to 90 MB each.</span>
+            <ul class="files" data-files></ul>
+            <label for="f-link">Link to your work</label>
+            <input id="f-link" name="hlekkur" inputmode="url" maxlength="600" placeholder="https://" autocomplete="url" />
+          </fieldset>
+          <p class="trap" aria-hidden="true">
+            <label>Website <input name="vefsida" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <p class="send__error" data-send-error role="alert" hidden></p>
+          <div class="send__actions">
+            <button class="button button--ink" type="submit" data-send-button>Send</button>
+            <progress class="send__progress" data-send-progress max="1" value="0" hidden></progress>
+          </div>
+        </form>
+        <div class="send__done" data-send-done hidden>
+          <h2 tabindex="-1">Thank you!</h2>
+          <p data-send-thanks></p>
+          <p class="send__error" data-send-partial hidden></p>
+          <button class="button" type="button" data-send-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="strings">{"lang":"en","path":"/","email":"myndarsogur@gmail.com","t":{"title":"Island Comics · Comics from the islands of the Atlantic","description":"Island Comics is looking for comics partners, at least one on every island of the Atlantic, to make an anthology with a story from each island.","skip":"Skip to the islands","eyebrow":"An Atlantic comics collaboration","lead":"Comics from the islands of the Atlantic, drawn by the people who live on them.","goal":"We are looking for comics partners, at least one on every island: artists, writers, publishers, festivals, libraries and schools. Together we will make an anthology with a story from each island. When an island joins, we ink it in.","bring":"Bring your island","sail":"Sail down the Atlantic","islands_title":"The islands","home":"Partner on board","connected":"Connected","open":"Looking for a partner","tally":"{n} islands. Partner on board: {home}. Connected: {connected}. Looking for a partner: {open}.","missing":"Is your island missing? {link:Write to us} and we will add it to the map.","partners_open":"Our partners","partners_title":"Partners in Island Comics","partners_lead":"Festivals, publishers, libraries and associations around the Atlantic who work with us. We look for at least one partner on every island, and the more the better.","partners_more":"Do you know a festival, library, publisher or artist on your island? {link:Write to us}.","kind_festival":"Comics festival","kind_publisher":"Comics publisher","kind_association":"Comics association and publisher","kind_arts":"Arts organisation","kind_centre":"Cultural centre","how_title":"How it works","s1_t":"Say hello","s1_p":"Tell us who you are, which island you are on and what you do with comics. One message is enough.","s2_t":"Swap a few comics","s2_p":"We send a handful of comics from Iceland and you pick a few from your island, so we all see what the others are making.","s3_t":"Draw your island","s3_p":"Artists on each island make a short comic about a place they know: a story, a legend or an ordinary day.","s4_t":"One book, many islands","s4_p":"The stories come together in the Island Comics anthology, with one from every island.","proj_title":"A partner project","proj_name":"The 1627 Corsair Raid","proj_p":"Comics about the corsair raid on Iceland in 1627, out on 4 July 2027. We would like to make them with artists from the places the ships came from and the places they reached.","proj_link":"About the project","about_title":"Who we are","about_p1":"Island Comics is run by {myndarsogur}, an independent comics association and publisher in Reykjavík, Iceland. Our sister project, {arctic}, gathers comics from the North.","about_p2":"Write to us at {email}.","footer_right":"Island outlines from {ne} and {osm}. Not to scale.","lang_label":"Language","write_home":"Write to us","write_island":"Write to us about {name}","equator":"Equator","load_error":"The islands could not be loaded. Please try again later.","form_title":"Bring your island","f_name":"Your name","f_email":"Email","f_island":"Your island","f_what":"What would you like to do?","f_work":"Your work","f_files":"Add files","f_files_note":"Images or PDF, up to 90 MB each.","f_link":"Link to your work","f_remove":"Remove","f_send":"Send","f_close":"Close","thanks_t":"Thank you!","thanks_p":"Your message has reached us. We will write back to {address}.","err_send":"Something went wrong. Please try again, or write to {email}.","err_big":"That is too much. Files can be up to 90 MB each and 300 MB in all.","err_type":"Please send images (JPG, PNG, WebP, GIF, TIFF, HEIC) or PDF files.","err_count":"You can send up to 8 files.","err_often":"Many messages have come from here in the last hour. Please try again a little later.","err_link":"Please check the link.","err_partial":"Your message reached us, but not all the files did. You can send a link instead.","isle_back":"Back to the sea","isle_people":"People","isle_partners":"Partners","isle_near":"Neighbours across the sea","isle_go":"Go ashore","isle_open_title":"Do you draw or write here?","isle_open_text":"Tell us about yourself and send us some of your work, and you will be here too, alongside the others.","isle_open_button":"Bring your work","isle_more":"See the work","isle_original":"Read the original","isle_translation":"Read the translation","isle_lang":"Original language: {lang}","isle_load_error":"The people on this island could not be loaded. Please try again later.","role_illustration":"Illustration","role_script":"Script","role_writing":"Writing","role_comics":"Comics","role_editing":"Editing"},"islands":{"greenland":{"name":"Greenland","note":"Our partner on Greenland is {partner}, the national library's comics festival in Nuuk in autumn 2027."},"iceland":{"name":"Iceland","note":"Island Comics starts here, with {partner} in Reykjavík and {partner2}."},"faroe":{"name":"Faroe Islands"},"shetland":{"name":"Shetland","note":"Our partner in Shetland is {partner}, an artist workshop and zine library on Burra."},"orkney":{"name":"Orkney"},"achill":{"name":"Achill"},"aran":{"name":"Aran Islands"},"azores":{"name":"Azores","note":"Our partners on the Azores are {partner}, a comics festival on São Miguel, {partner2} on Pico and {partner3} on São Jorge."},"bermuda":{"name":"Bermuda"},"madeira":{"name":"Madeira","note":"Our partner on Madeira is {partner}, a comics publisher in Funchal."},"canary":{"name":"Canary Islands"},"cabo-verde":{"name":"Cabo Verde","note":"Our partner in Cabo Verde is {partner}, a publisher in Mindelo."},"sao-tome":{"name":"São Tomé and Príncipe"},"falklands":{"name":"Islas Malvinas"}}}</script>
+    <script src="/app.js?v=23" defer></script>
+    <script src="/eyja.js?v=1" defer></script>
+  </body>
+</html>

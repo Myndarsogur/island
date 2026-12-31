@@ -53,7 +53,15 @@
   },
   {
     "id": "shetland",
-    "status": "open",
+    "status": "home",
+    "partner": [
+      {
+        "name": "Gaada",
+        "url": "https://www.gaada.org/",
+        "kind": "arts",
+        "place": "Burra"
+      }
+    ],
     "y": 3.0,
     "x": 62,
     "xm": 70,

@@ -103,7 +103,8 @@
    "name": "Føroyar"
   },
   "shetland": {
-   "name": "Hetland"
+   "name": "Hetland",
+   "note": "Okkara samstarvsfelagi í Hetlandi er {partner}, ein verkstaður fyri listafólk og eitt zine-bókasavn á Burra."
   },
   "orkney": {
    "name": "Orknoyggjar"
