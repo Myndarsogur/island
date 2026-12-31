@@ -16,6 +16,9 @@ Eyjusíður (/azores/, /is/azores/ …) smíðast úr tools/eyja.html fyrir hver
 kemur úr gagnagrunni Island Comics (thjonn/, /v1/folk) og eyja.js setur það á síðuna; hér er það sem breytist
 sjaldan: útlínan, breiddargráðan, texti eyjunnar, samstarfsaðilarnir og nágrannaeyjarnar.
 
+sitemap.xml (vefkort fyrir leitarvélar, robots.txt vísar á það) telur upp allar birtu síðurnar og smíðast
+hér úr sama lista, svo nýjar eyjur, mál og verkefnasíður fara sjálfkrafa inn. Drög fara aldrei inn.
+
 Í textunum: {myndarsogur}, {arctic}, {email}, {ne} og {osm} verða tenglar, {link:Texti} opnar
 innsendingargluggann. {n}, {home}, {name}, {address} o.s.frv. fyllir app.js inn í vafranum.
 """
@@ -340,10 +343,20 @@ def smida_eyju(d, e, birt, eyjur, utlinur):
     return ut
 
 
+def vefkort(slodir):
+    """Vefkort leitarvéla (Search Console, 31. des. 2026). hreflang er í síðunum sjálfum."""
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{html.escape(SLOD + s)}</loc></url>\n" for s in slodir)
+        + "</urlset>\n"
+    )
+
+
 def main():
     drog = "--drog" in sys.argv
     mal = lesa()
     birt = [d for d in mal.values() if d.get("birt")]
+    slodir = [d["path"] for d in birt]
     for d in mal.values():
         if d.get("birt"):
             ut = ROT / d["path"].strip("/") / "index.html" if d["path"] != "/" else ROT / "index.html"
@@ -360,6 +373,7 @@ def main():
             ut = ROT / d["path"].strip("/") / e["id"] / "index.html"
             ut.parent.mkdir(parents=True, exist_ok=True)
             ut.write_text(smida_eyju(d, e, birt, eyjur, utlinur), encoding="utf-8")
+            slodir.append(eyju_slod(d, e["id"]))
         print(f"{d['lang']}: {len(med_sidu(eyjur))} eyjusíður")
     for v in VERKEFNI:
         sidur = lesa_verkefni(v)
@@ -368,6 +382,9 @@ def main():
             ut.parent.mkdir(parents=True, exist_ok=True)
             ut.write_text(smida_verkefni(v, d, sidur, mal), encoding="utf-8")
             print(f"{v}/{d['lang']}: {ut.relative_to(ROT)}")
+            slodir.append(d["path"])
+    (ROT / "sitemap.xml").write_text(vefkort(slodir), encoding="utf-8")
+    print(f"sitemap.xml: {len(slodir)} síður")
 
 
 if __name__ == "__main__":
